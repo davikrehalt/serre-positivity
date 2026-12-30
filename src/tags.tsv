@@ -334,3 +334,34 @@ tag	kind	title	parent
 0BIM	Lemma	The product formula with an associative algebra	
 0XPR	Proposition	Compatibility of the two external products	
 1BOX	Equation	Compatibility with external products	0XPR
+CLIN	Construction	Free continuous modules	
+CMOD	Definition	Continuous modules	
+CSUB	Proposition	Independence of the subdivision	
+CEXT	Proposition	Finite change of scalars	
+CREG	Lemma	The continuous factor over a field	
+CRNK	Proposition	Classification of finite projectives by dimension	
+CXPR	Construction	Independent factors	
+CDIM	Lemma	Dimension on arbitrary modules	
+CLEN	Definition	Continuous length	
+CCOM	Proposition	Completion for cyclic length	
+CINS	Lemma	Descending intersections and images	
+CSUP	Proposition	Continuous length of supported perfect modules	
+CREP	Definition	Continuous representations finite over a regular ring	
+CRED	Lemma	A residue criterion for perfectness	
+CCOH	Proposition	Independence of the regular ring	
+CSUM	Proposition	Products of summable families	
+CPRO	Lemma	Base change and adjoining an independent factor	
+CCMR	Definition	Cohen–Macaulay continuous representations	
+CCRK	Proposition	The Cohen–Macaulay condition is intrinsic	
+CCMP	Theorem	Proper intersection of Cohen–Macaulay continuous representations	
+CROT	Construction	The action of parameter roots on a line	
+CTWR	Proposition	Realization of normalized length	
+CARP	Construction	The representation attached to a finite domain	
+CISO	Lemma	Independence of the precision of the functions	
+CFRE	Theorem	A continuous Cohen–Macaulay representation	
+CVAL	Proposition	The length function of the representation	
+CCOV	Construction	Passing to a normal cover	
+CTST	Theorem	Testing a representation by supported perfect modules	
+CPAI	Proposition	The intersection pairing	
+CTWO	Proposition	Removing the two representations	
+CNUM	Theorem	Positivity by continuous representations	

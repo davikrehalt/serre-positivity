@@ -19,6 +19,7 @@ The main proof starts with two complementary prime quotients in positive residue
 | Tag | Entry | Source |
 | --- | --- | --- |
 | [`0PSC`](https://davikrehalt.github.io/serre-positivity/#0PSC) | Positivity by integration | [The main proof](src/sections/positive.tex) |
+| [`CNUM`](https://davikrehalt.github.io/serre-positivity/#CNUM) | [Continuous representations](https://davikrehalt.github.io/serre-positivity/#representations) and [their proof map](https://davikrehalt.github.io/serre-positivity/#map/CNUM) | [Supported descent](src/sections/continuous-intersection.tex) |
 | [`0TOR`](https://davikrehalt.github.io/serre-positivity/#0TOR) | Vanishing of higher Tor | [Concentration in degree zero](src/sections/concentration.tex) |
 | [`0TOP`](https://davikrehalt.github.io/serre-positivity/#0TOP) | The second comparison | [Comparison in the two factors](src/sections/transport.tex) |
 | [`0DIA`](https://davikrehalt.github.io/serre-positivity/#0DIA) | Base change of the relative Fontaine map | [Relative Witt vectors](src/sections/diagonal.tex) |

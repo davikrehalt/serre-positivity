@@ -21,6 +21,9 @@ const positions=load('positions-reference',{});
 const mathCache=new Map(), groupKeys=Object.keys(groups), totalTags=Object.keys(addressable).length;
 const closureResults=['0GAL','0IND','0SYM','0HSM','0BOX','0BAL'];
 const proofGroups = [
+ [['CNUM','Positivity'],['CCMP','Intersection'],['CTWO','Comparison']],
+ [['CROT','Root action'],['CARP','Representation'],['CFRE','Freeness']],
+ [['CLIN','Continuous line'],['CMOD','Modules'],['CRNK','Dimension']],
  [['0NUM','Positivity'],['0FST','First comparison'],['0SEC','Second comparison']],
  [['0RFT','Fontaine map'],['0DIA','Base change'],['0DSP','Support']],
  [['0NCP','Normal cover'],['0AVG','Invariant maps'],['0EUL','Euler characteristic']],
@@ -42,7 +45,7 @@ function proofLinks(tag){
  return '<nav class="proof-pages" aria-label="Three results in the proof">'+mainProof.map(([t,label])=>'<a data-full href="#'+t+'" '+(tag===t?'aria-current="page"':'')+'>'+code(t)+'<span>'+label+'</span></a>').join('')+'</nav>';
 }
 const theoryGroups=['lengths','coefficients','products','tensor','abelian'];
-const selectedTags=['0PSC','0TOP','0VDS','0DCT','0DIA','0DSP','0EDG','0NUM','0SEC','0NCP','0FST','0OMG','0ORI','0PEV','0RKV','0PUS','0INS','0SQP','0KEX','0QEI','0MIN','0POS','0INT','0GAL','0CLS','0ONE','0IND','0SYM','0FIN','0SCM','0LEN','0PRD'];
+const selectedTags=['0PSC','CNUM','CTST','0TOP','0VDS','0DCT','0DIA','0DSP','0EDG','0NUM','0SEC','0NCP','0FST','0OMG','0ORI','0PEV','0RKV','0PUS','0INS','0SQP','0KEX','0QEI','0MIN','0POS','0INT','0GAL','0CLS','0ONE','0IND','0SYM','0FIN','0SCM','0LEN','0PRD'];
 const owner=t=>eqs[t]?.owner||t;
 const sectionLink=id=>link('section/'+id,groups[id].title);
 function textTitle(d){return d.title.replace(/^The (.*)$/,(m,x)=>x[0].toUpperCase()+x.slice(1))}
@@ -129,7 +132,7 @@ function menu(open) {
  content.inert=on;right.inert=on;
  if(on){
    left.innerHTML=`<p class="mobile-head">Contents ${tool('hideMenu','x','Close contents')}</p>
-    <div class="mobile-nav"><a href="#map/0PSC">Proof map</a><a href="#index">Table of contents</a><a href="#0PSC">Positivity by integration</a><a href="#0VDS">Two maps to V</a><a href="#0DIA">Base change of the Fontaine map</a><a href="#0NUM">Numerical proof</a><a href="#0INT">Intersection formula</a><a href="#0FIN">Cone over R</a><a href="#lengths">Lengths and products</a><a href="#references">Bibliography</a>
+    <div class="mobile-nav"><a href="#map/0PSC">Proof map</a><a href="#index">Table of contents</a><a href="#0PSC">Positivity by integration</a><a href="#0VDS">Two maps to V</a><a href="#0DIA">Base change of the Fontaine map</a><a href="#0NUM">Numerical proof</a><a href="#0INT">Intersection formula</a><a href="#0FIN">Cone over R</a><a href="#representations">Continuous representations</a><a href="#lengths">Lengths and products</a><a href="#references">Bibliography</a>
     <a href="#index/symbols">Symbols</a><a href="#index/equations">Equations</a>
     <button data-do="shelf">Bookmarks</button><button data-do="prefs">Reading settings</button></div>
     <h2>Sections</h2>${groupKeys.map(sectionLink).join('')}`;
@@ -140,8 +143,8 @@ function hideMenu(){menu(false)}
 function nav(){
  for(const a of $$('[data-nav]')){
   const which=a.dataset.nav;
-  if(which==='map')a.href='#'+(view==='read'?'map/'+focus:landing);
-  if(which===view||which==='lengths'&&['read','section'].includes(view)&&theoryGroups.includes(items[focus]?.group))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+  if(which==='map')a.href='#'+(view==='read'||view==='representations'?'map/'+focus:landing);
+  if(which===view||which==='representations'&&['read','section'].includes(view)&&continuousGroups.includes(items[focus]?.group)||which==='lengths'&&['read','section'].includes(view)&&theoryGroups.includes(items[focus]?.group))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
  }
 }
 function crumbs(...parts){
@@ -256,7 +259,7 @@ function showEntry(d,eq){
  view='read';focus=d.tag;
  document.body.dataset.view='read';
  document.title=d.kind+' '+d.tag+' · '+d.title+' — '+bookName;
- crumbs(theoryGroups.includes(d.group)?link('lengths','Length theory'):'',sectionLink(d.group),`${d.kind} <a href="#${d.tag}">${d.tag}</a>${eq?' / Equation '+link(eq,eq):''} (<button data-do="cite" data-id="${eq||d.tag}">cite</button>)`);
+ crumbs(continuousGroups.includes(d.group)?link('representations','Representations'):theoryGroups.includes(d.group)? link('lengths','Length theory'):'',sectionLink(d.group),`${d.kind} <a href="#${d.tag}">${d.tag}</a>${eq?' / Equation '+link(eq,eq):''} (<button data-do="cite" data-id="${eq||d.tag}">cite</button>)`);
  draw(content,`<h1 class="sr-only">${escape(d.title)}</h1><div class="mobile-actions">${actions(d)}</div>${proofLinks(d.tag)}`+article(d)+actionList(d));
  right.innerHTML=connections(d);
  if(eq) {
@@ -270,7 +273,7 @@ function showSection(id,key){
  const g=groups[id];view='section';focus=g.items.includes(key)?key:g.items[0];
  document.body.dataset.view='section';
  document.title=g.title+' — '+bookName;
- crumbs(theoryGroups.includes(id)?link('lengths','Length theory'):'',escape(g.title));
+ crumbs(continuousGroups.includes(id)?link('representations','Representations'):theoryGroups.includes(id)?link('lengths','Length theory'):'',escape(g.title));
  draw(content,`<h1>${escape(g.title)}</h1>`+g.items.map(k=>article(items[k])).join(''));
  right.innerHTML=`<div class="rail-group"><h2>In this section</h2>${g.items.map(t=>`<a class="in-section" href="#section/${id}/${t}">${code(t)}<span>${escape(textTitle(items[t]))}</span></a>`).join('')}</div>
  <div class="rail-group"><button class="link-button" data-do="section-proofs">Hide proofs</button></div>`;
@@ -327,6 +330,17 @@ function showMissing(){
 /* MAP */
 
 
+const continuousGroups=['continuous-intersection','arithmetic','representations','continuous','dimension'];
+function showRepresentations(){
+ view='representations';document.body.dataset.view=view;focus='CNUM';
+ document.title='Continuous representations — '+bookName;
+ crumbs('Continuous representations');
+ const entry=t=>'<article class="entry" data-tag="'+t+'"><div class="prose statement assertion">'+prepend(items[t].body,heading(items[t]))+'</div></article>';
+ const blocks=continuousGroups.map(id=>'<section class="index-block" id="continuous-'+id+'"><h2>'+sectionLink(id)+'</h2>'+indexRows(groups[id].items)+'</section>');
+ draw(content,'<h1>Continuous representations</h1><div class="entry-tools"><a href="#map/CNUM">Proof map</a><a href="#CNUM">Positivity</a><a href="#CLIN">Construction of the line</a></div>'+entry('CTWO')+blocks.join(''));
+ right.innerHTML='<div class="rail-group"><h2>In this chapter</h2><div class="jumps">'+continuousGroups.map(id=>'<button data-do="jump" data-id="continuous-'+id+'">'+escape(groups[id].title)+'</button>').join('')+'</div></div>'+
+ section('The two comparisons',['CTST','CTWO','0DSN','0TOP'])+section('Other proofs',['0PSC','0NUM','0SCM','0POS']);
+}
 function showLengths(){
  view='lengths';document.body.dataset.view=view;focus='0PRD';
  document.title='Lengths and tensor products — '+bookName;
@@ -418,6 +432,7 @@ function render(state=null){
  else if(name==='map'&&(!id||Object.hasOwn(items,id)))showMap(id||home,restore?state.gstate:null,sub,route.split('/at/')[1]);
  else if(name==='index')showIndex(id);
  else if(name==='lengths')showLengths();
+ else if(name==='representations')showRepresentations();
  else if(name==='section'&&Object.hasOwn(groups,id))showSection(id,sub);
  else if(name==='references')showRefs(id);
  else showMissing();
@@ -575,7 +590,7 @@ function updateQuery(){
  const raw=query.value.replace(/^#?(tag\s+)?/i,''),q=norm(raw),words=q.split(' '),symbol=symbolKey(raw);
  let entries,head;
  if(!q){
-  let keys=[...new Set([...recent.slice(0,3),'0PSC','0TOP','0VDS','0DCT','0DIA','0EDG','0PUS','0SQP','0NUM','0INT','0BOX','0RPL','0FIN','0LEN','0REL'])];
+  let keys=[...new Set([...recent.slice(0,3),'0PSC','CNUM','CARP','0TOP','0VDS','0DCT','0DIA','0EDG','0PUS','0SQP','0NUM','0INT','0BOX','0RPL','0FIN','0LEN','0REL'])];
   entries=keys.map(t=>searchIndex.find(o=>o.t===t));head='Reading history and main entries'
  } else {
   entries=searchIndex.map(o=>[score(o,q,words,symbol),o]).filter(i=>i[0]>0).sort((a,b)=>b[0]-a[0]).map(i=>i[1]);

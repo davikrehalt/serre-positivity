@@ -1,0 +1,131 @@
+\section{arithmetic}{The arithmetic representation}
+
+\entry{CROT}{Construction}{The action of parameter roots on a line}
+\uses{CLIN 0SCL}
+\related{CARP CTWR}
+\keywords{noncentral embedding tower multiplication monomial basis compatible roots}
+Let \((J,\n,k)\) have the form in Construction~\ref{0TWR}, of dimension \(d>0\). Use the residue characteristic \(p\) for subdivision. Choose compatible roots and write
+\[
+ J_j=J[x_i^{1/p^j}:1\le i\le d],\quad
+ P_0=\bigcup_j J_j,\quad P=\widehat{P_0}_p.
+\]
+In characteristic \(p\) this completion is \(P_0\) itself. The regular actions of the \(J_j\) define a homomorphism
+\[
+ \iota:P\longrightarrow S_J=\operatorname{End}(\ell_J).
+\]
+
+\para{Construction}
+For \(q=p^j\) take the \(J\)-basis \(x^{a/q}\), \(0\le a_i<q\), of \(J_j\). Write \(v_i=x_i^{1/pq}\). The inclusion \(J_j\to J_{j+1}\) is the summand indexed by \(r=0\) in
+\[
+ J_{j+1}=\bigoplus_{0\le r_i<p}J_jv^r .
+\]
+Extend a \(J\)-linear endomorphism \(Z\) of \(J_j\) by
+\[
+ \widetilde Z\left(\sum_r z_r v^r\right)=\sum_r Z(z_r)v^r.
+\]
+Order the new basis by the old basis index followed by \(r\). Then the extension has matrix \(Z\otimes 1_{p^d}\). For multiplication by \(u\in J_j\) it is multiplication by \(u\) on the larger ring. These are stages \(jd\) in Construction~\ref{CLIN}. The action extends to \(P\) since \(p^b S_J\subset\n^b S_J\) and \(S_J\) is complete.
+
+\para{Remark}
+The image commutes with \(J\). A nontrivial root generally moves one basis vector to another and does not commute with the coordinate projections.
+\endentry
+
+\entry{CTWR}{Proposition}{Realization of normalized length}
+\uses{CROT CEXT 0FLT CCOM}
+\related{CARP CVAL}
+\keywords{Faltings normalized length realization functor discrete modules}
+Let \((J,\n,k)\), \(J_j\), \(P_0\) and \(\iota\) be as in Construction~\ref{CROT}. For \(b\ge1\), the functor on discrete \(P_0/\n^b P_0\)-modules
+\[
+ \mathcal R_b(V)=
+ \left(V\otimes_{P_0,\iota} S_{J/\n^b}\right)^{\mathrm{sep}}
+ \ \in\ \operatorname{CMod}(J/\n^b)^\heartsuit
+\]
+is exact. If the normalized length \(\lambda_{P_0}(V)\) of Construction~\ref{0SCL} is finite, then
+\[
+ \ell_{\mathrm c}(\mathcal R_b(V))=\lambda_{P_0}(V).
+\]
+For \(c\ge b\) the functor \(\mathcal R_c\) followed by reduction modulo \(\n^b\) agrees with \(\mathcal R_b\) applied after reduction.
+
+\proof{proof}{Proof}
+Put \(A=J/\n^b\) and \(m=p^{jd}\), where \(d=\dim J\). As a left module over \(M_m(A)\), \(S_A\) is the column module \(A^m\) tensored over \(A\) with \(e_{11}S_A\). The latter is \(A\)-flat by Proposition~\ref{CEXT}. On restriction to \(J_j/\n^b J_j\), the column module is its regular module. This proves flatness at every stage, hence over the union by the finite relations criterion. Proposition~\ref{CCOM} gives exactness and compatibility with reduction.
+
+Before completion the continuous length of the tensor defines a length on \(P_0/\n^b P_0\)-modules. For the residue field at stage \(j\) extended to the union, the tensor is \(e_{11}S_A/\n e_{11}S_A\), of dimension \(1/m\). Composition series give the prescribed length on all extensions from stage \(j\). Proposition~\ref{0FLT} gives equality for arbitrary modules. Now use Proposition~\ref{CCOM}.
+\endentry
+
+\entry{CARP}{Construction}{The representation attached to a finite domain}
+\uses{0TWR 0EMB CTWR}
+\related{CFRE CVAL CNUM}
+\keywords{arithmetic continuous representation embedding algebra discrete action finite precision}
+Let \(F\) be a positive-dimensional complete Noetherian local domain with algebraically closed residue field \(k\) of characteristic \(p>0\). Choose \(J\subset F\) as in Construction~\ref{0TWR}, the roots of Construction~\ref{CROT} and an algebraic closure \(\Omega\) of \(\Frac J\) containing \(\Frac F\). Put \(\n=\m_J\) and \(\Gamma=\operatorname{Aut}_{\Frac P_0}(\Omega)\).
+
+We define a discrete right \(S_F\)-module \(M_F\). The choices of \(J\) and roots are retained. Write \(I_F=\operatorname{Hom}_{J\text{-alg}}(F,J^+)\), and take
+\[
+ B_{F,b}=\im\left(
+ \operatorname{Map}_\Gamma(I_F,J^+/p^{b+1}J^+)
+ \longrightarrow \operatorname{Map}_\Gamma(I_F,J^+/p^b J^+)\right).
+\]
+Here \(\Gamma\) acts on embeddings by postcomposition. The action of \(t\in F\) is multiplication by \(\sigma\mapsto\sigma(t)\). With the functor of Proposition~\ref{CTWR} put
+\[
+ M_{F,b}=\mathcal R_b(B_{F,b}/\n^b B_{F,b}),\qquad
+ M_F=\lim_b M_{F,b}.
+\]
+The limit is taken in discrete modules using reduction of functions and of matrices. The left \(F\)-action and the right \(S_J\)-action give the right \(S_F\)-action by Proposition~\ref{CEXT}.
+
+If \(g\) is a \(J\)-automorphism of \(F\), the rule \((gz)(\sigma)=z(\sigma\circ g)\) acts on the functions. It induces an \(S_J\)-linear automorphism on \(M_F\) satisfying \(g(tv)=g(t)g(v)\). For an inclusion \(F\subset T\) finite and generically separable over the same \(J\), pullback on functions induces \(M_F\to M_T|_F\).
+\endentry
+
+\entry{CISO}{Lemma}{Independence of the precision of the functions}
+\uses{0LIN 0SEP 0ORD CTWR}
+\related{0DEG CARP}
+\keywords{canonical comparison inverse limit Artinian precision}
+Let \(J\subset F\) and \(B_{F,b}\) be as in Construction~\ref{CARP}, with \(\n=\m_J\). For \(c\ge b\) the reduction of functions induces an isomorphism
+\[
+ \mathcal R_b(B_{F,c}/\n^b B_{F,c})
+ \longrightarrow
+ \mathcal R_b(B_{F,b}/\n^b B_{F,b}).
+\]
+
+\proof{proof}{Proof}
+For every \(\epsilon>0\) choose an interpolating function at precision \(c\) whose discriminant \(\Delta\) has order \(<\min(\epsilon,1)\), by Lemma~\ref{0SEP}. Reduce the interpolation maps of Lemma~\ref{0LIN} for \(J\subset F\) modulo \(\n^b\). At both precisions the free term is \((P_0/\n^b)^{[F:J]}\), by Lemma~\ref{0FIX}. Interpolate from the target into this free term and evaluate back at precision \(c\). Both composites with the reduction map are multiplication by \(\Delta\), by compatibility of the polynomial formulas.
+
+Thus kernel and cokernel are killed by scalars of arbitrarily small order. A span of \(m\) vectors in either has normalized length at most \(m\ell_J(J/\n^b)\epsilon\) by Lemma~\ref{0ORD}. Taking directed unions gives length zero. Propositions~\ref{CTWR} and~\ref{CCOM} give the isomorphism.
+\endentry
+
+\entry{CFRE}{Theorem}{A continuous Cohen–Macaulay representation}
+\uses{CARP CISO 0DEG CRNK}
+\related{CCMR CCMP CTST CVAL}
+\keywords{arithmetic representation finite projective free rank Cohen Macaulay}
+Let \(F\) be a complete Noetherian local domain of positive dimension with algebraically closed residue field \(k\) of characteristic \(p>0\). Choose \(J\subset F\) and compatible roots as in Construction~\ref{CARP}. Then \(M_F\) is a discrete coherent continuous representation of \(F\). Its restriction admits an isomorphism
+\[
+ M_F|_{S_J}\simeq\ell_J^{\oplus[F:J]} .
+\]
+In particular \(M_F\) is nonzero and Cohen–Macaulay. It carries the semilinear action of \(\operatorname{Aut}_J(F)\) of Construction~\ref{CARP}.
+
+\proof{proof}{Proof}
+Write \(r=[F:J]\), \(\n=\m_J\). By Proposition~\ref{0DEG} applied to \(J\subset F\) and \(P_0/\n^b P_0\), and Proposition~\ref{CTWR},
+\[
+ \ell_{\mathrm c}(M_{F,b})=r\ell_J(J/\n^b).
+\]
+Lemma~\ref{CISO} identifies \(M_{F,c}/\n^b M_{F,c}\) with \(M_{F,b}\) for \(c\ge b\). At \(b=1\), Proposition~\ref{CCOM} gives a finite projective of dimension \(r\), free by Proposition~\ref{CRNK}. Choose a basis and lift it compatibly. The resulting maps \(S_{J/\n^b}^{\oplus r}\to M_{F,b}\) are surjective by nilpotence. Both sides have the displayed length, so their kernels vanish by Proposition~\ref{CCOM}. Take inverse limits.
+
+\para{Remark}
+The choice of basis is used to prove freeness. Neither the action nor the module requires this choice. Over \(F\) the object is coherent in the sense of Proposition~\ref{CCOH}. Freeness is asserted over \(S_J\).
+\endentry
+
+\entry{CVAL}{Proposition}{The length function of the representation}
+\uses{CFRE 0MTR CTWR}
+\related{0PNT 0HKM}
+\keywords{Hilbert Kunz length tensor function parameter independence}
+Let \(F\) and \(M_F\) be as in Construction~\ref{CARP}. For every finite length discrete \(F\)-module \(V\), with ordinary tensor products,
+\[
+ \ell_{\mathrm c}(M_F\otimes_F V)
+ =\Lambda_F(F^+\otimes_F V)=h_F(V).
+\]
+Here \(\Lambda_F\) is the length of Theorem~\ref{0LEN}. In particular the left side is independent of the chosen regular subring and its parameter roots.
+
+\proof{proof}{Proof}
+Take \(b\) with \(\n^b V=0\), where \(\n=\m_J\) for the chosen subring. By Theorem~\ref{CFRE} one may reduce the representation modulo \(\n^b\). A finite presentation of \(V\) over \(F\) and exactness give
+\[
+ M_F\otimes_F V\simeq\mathcal R_b(B_{F,b}\otimes_F V).
+\]
+The argument of \(\mathcal R_b\) has finite normalized length, being a quotient of finitely many copies of \(B_{F,b}/\n^b B_{F,b}\). Now apply Proposition~\ref{CTWR} and Proposition~\ref{0MTR} with the intermediate domain equal to \(F\).
+\endentry

@@ -1071,3 +1071,155 @@ notes = {
     "0SCX": "Forgetting the finite normal extension preserves perfectness."
   }
 }
+
+notes.update({
+  "CMOD": {
+    "CLIN": "The endomorphisms of one line determine all maps between finite sums of lines."
+  },
+  "CSUB": {
+    "CLIN": "Completed matrices are limits for all the normalized image lengths at once."
+  },
+  "CEXT": {
+    "CLIN": "At each precision the matrix distance is the normalized length of an image."
+  },
+  "CREG": {
+    "CLIN": "At a field the distance is normalized matrix rank."
+  },
+  "CRNK": {
+    "CREG": "An image of a finite matrix splits over the residue factor.",
+    "CEXT": "Reduction of the continuous line gives the continuous line of the residue field."
+  },
+  "CXPR": {
+    "CLIN": "Repetitions can be made separately on two sets of coordinates.",
+    "CRNK": "The dimension of a projective is its rank after reduction."
+  }
+})
+
+notes.update({
+  "CDIM": {
+    "CRNK": "Finite projectives over the residue factor have a dimension.",
+    "CREG": "Every finite span in a finite projective is a summand."
+  },
+  "CLEN": {
+    "CDIM": "Dimension on the residue field is additive even for arbitrary subquotients.",
+    "CEXT": "The residue ring of the continuous line is the continuous factor over the residue field."
+  },
+  "CCOM": {
+    "CLEN": "The size of a vector is the continuous length of its cyclic submodule.",
+    "CDIM": "The closure of a submodule of a finite projective over the residue factor splits.",
+    "CRNK": "Projectives of prescribed dimensions can be placed in a common free module."
+  },
+  "CINS": {
+    "CCOM": "A short vector in a quotient admits a lift of controlled size."
+  },
+  "CSUP": {
+    "CCOM": "The complete finite length modules are closed under kernels, cokernels and extensions.",
+    "CEXT": "The continuous line is flat over the local ring."
+  }
+})
+
+notes.update({
+  "CREP": {
+    "CMOD": "The ambient category is the derived category of right modules over the endomorphisms of a line.",
+    "CEXT": "Finite change of scalars identifies an action with a module over the larger ring."
+  },
+  "CRED": {
+    "CRNK": "A finite projective over the residue factor lifts to the complete local ring.",
+    "CREG": "Finite matrices over the residue factor have split kernels and images.",
+    "CEXT": "The continuous line is flat and its derived residue is the residue line."
+  },
+  "CCOH": {
+    "CREP": "A representation is required to be perfect after restriction to a regular ring.",
+    "CRED": "Perfectness can be checked on derived completion and residue."
+  },
+  "CSUM": {
+    "CRED": "Derived completeness and finite projective residue suffice for perfectness.",
+    "CDIM": "A finite dimensional submodule of the residue line has a closed summand as its closure.",
+    "CRNK": "Projectives of summable dimensions fit in a finite free module."
+  },
+  "CPRO": {
+    "CXPR": "External product multiplies dimensions on the residue field.",
+    "CSUP": "The homology of a supported perfect module has a finite filtration by residue projectives.",
+    "CEXT": "Each label set admits finite change of scalars."
+  },
+  "CCMR": {
+    "CREP": "A discrete representation has commuting actions of the finite algebra and the continuous line."
+  },
+  "CCRK": {
+    "0NIL": "A parameter system can be removed from a Koszul object with nilpotent action.",
+    "CCOH": "Restriction to any finite regular subring is perfect.",
+    "CRED": "Concentration of the residue in degree zero detects finite projectivity.",
+    "CEXT": "Finite projective continuous modules are flat over the scalar ring."
+  },
+  "CCMP": {
+    "CCRK": "A parameter list cuts each representation in degree zero.",
+    "CPRO": "Two independent matrix factors give a product and commute with passage to the residue field.",
+    "CCOH": "The representations are perfect over the continuous line of the ambient regular ring.",
+    "0NIL": "Removing each nilpotent Koszul factor lowers the upper bound on homology by one.",
+    "CSUP": "The resulting discrete supported object has finite, faithful continuous length."
+  }
+})
+
+notes.update({
+  "CROT": {
+    "CLIN": "A map at one stage acts on all later stages by repetition.",
+    "0SCL": "Adjoining simultaneous roots gives a finite free regular ring at each level."
+  },
+  "CTWR": {
+    "CROT": "Each regular action is given by multiplication on a free monomial basis.",
+    "CEXT": "The endomorphisms of the line are flat at each Artinian precision.",
+    "0FLT": "Normalized length is determined on modules extended from finite stages.",
+    "CCOM": "Separated completion is exact and preserves finite continuous length."
+  },
+  "CARP": {
+    "0TWR": "Choose a finite generically separable inclusion from a regular local ring.",
+    "0EMB": "The algebra of functions at each precision carries an action of the finite domain.",
+    "CTWR": "Extension along the root action followed by separated completion realizes a discrete module."
+  },
+  "CISO": {
+    "0LIN": "Interpolation maps at different precisions commute with reduction.",
+    "0SEP": "Their scalar composites can have arbitrarily small order.",
+    "0ORD": "Small scalar order bounds normalized colength.",
+    "CTWR": "A kernel or cokernel of normalized length zero disappears under realization."
+  },
+  "CFRE": {
+    "CARP": "The finite precision algebras define a module with the action of the domain.",
+    "CISO": "The transition maps identify every reduction with the prescribed lower precision.",
+    "0DEG": "The normalized length at each precision is the generic degree times ordinary length.",
+    "CRNK": "Integer dimension on the residue field characterizes a free module."
+  },
+  "CVAL": {
+    "CFRE": "Reduction of the representation is the realized algebra at each finite precision.",
+    "0MTR": "The length on the absolute integral closure can be evaluated on these functions.",
+    "CTWR": "Realization carries normalized length to continuous length."
+  }
+})
+
+notes.update({
+  "CCOV": {
+    "0TWR": "The generic extension of the regular subring is separable.",
+    "CFRE": "The arithmetic representation on a finite cover is free over the continuous line of the regular ring."
+  },
+  "CTST": {
+    "0ORB": "The Galois group acts transitively on every geometric fiber.",
+    "0DSN": "Rational descent applies also with an independent associative matrix factor.",
+    "0AVG": "An invariant homomorphism is determined on the image of extension.",
+    "CPRO": "Adjoining one independent continuous line preserves the supported Euler characteristic.",
+    "CSUP": "The two alternating sums are defined and additive."
+  },
+  "CPAI": {
+    "CCOH": "Both restrictions to the regular ambient ring are perfect.",
+    "CPRO": "Products preserve perfectness and scalar extension preserves Euler characteristic.",
+    "CSUP": "The homology of the product is measured by an additive length."
+  },
+  "CTWO": {
+    "CTST": "Use a continuous test in the first application and an ordinary test in the second.",
+    "CCOV": "Each cover carries the required semilinear action and has the prescribed rank.",
+    "CCOH": "The representation in the test is perfect on restriction to the ambient regular ring.",
+    "0RNK": "Ordinary intersection with a finite cover multiplies by its generic degree."
+  },
+  "CNUM": {
+    "CCMP": "Proper intersection of the representations is discrete and has strictly positive length.",
+    "CTWO": "Supported descent computes that length by removing one representation at a time."
+  }
+})

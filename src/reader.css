@@ -490,3 +490,14 @@ dialog[open]::backdrop{background:#0d192635}
 .square-edge .edge-tag{font:550 max(10px,.66em)/1.1 var(--font);letter-spacing:.02em}
 .square-edge:is(:hover,:focus-visible){background:var(--accent);color:var(--strong);text-decoration:none}
 @media print{.intersection-square .faces{display:none}.square-body{font-size:1em;break-inside:avoid}}
+
+@media(min-width:776px) and (max-width:1110px){
+ .search-button{background:none;border:0;padding:5px;margin-right:1px;color:var(--link)}
+ .search-button span{display:none}
+}
+@media(min-width:776px) and (max-width:880px){
+ .brand{font-size:18px;white-space:nowrap}
+ .bar,#navigation{gap:11px}
+ #navigation{font-size:13px;white-space:nowrap}
+ .bar .brand svg{display:none}
+}

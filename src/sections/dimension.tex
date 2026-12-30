@@ -1,0 +1,90 @@
+\section{dimension}{Dimension and exact completion}
+
+\entry{CDIM}{Lemma}{Dimension on arbitrary modules}
+\uses{CRNK CREG}
+\related{CCOM CSUM}
+\keywords{von Neumann dimension closure rank metric zero dimension}
+Let \(k\) be a field. For a discrete right \(S_k\)-module \(M\) put
+\[
+ \delta(M)=\sup_{P\subset M}\delta(P)
+\]
+over all finite projective submodules \(P\). Dimension is additive on short exact sequences and commutes with directed unions. For a submodule \(W\) of a finite projective \(V\), its closure in the column rank metric is a summand of dimension \(\delta(W)\).
+
+\proof{proof}{Proof}
+Choose increasing finite spans \(W_i\subset W\) whose dimensions tend to \(\delta(W)\). By Lemma~\ref{CREG} they split. Take projections \(e_i\) onto them, splitting each increment in the previous complement. The rank of \(e_j-e_i\) for \(j\ge i\) is the difference of the dimensions. Thus \(e_i\) tends to a projection \(e\). For \(w\in W\), the submodule \(W_i+wS_k\) shows that the rank of \((1-e_i)w\) is at most \(\delta(W)-\delta(W_i)\). Hence \(ew=w\). Conversely \(ev=\lim_i e_i v\) lies in the closure for every \(v\).
+
+For \(N\subset M\) lift each finite projective submodule of \(M/N\) and add any finite projective submodule of \(N\). This gives \(\delta(M)\ge\delta(N)+\delta(M/N)\). For the reverse inequality take a finite projective \(V\subset M\). A complement in \(V\) to the closure of \(V\cap N\) embeds in \(M/N\). Take the supremum over \(V\). The assertion on unions follows from finite generation.
+\endentry
+
+\entry{CLEN}{Definition}{Continuous length}
+\uses{CDIM CEXT}
+\related{CCOM CSUP}
+\keywords{cyclic length pseudometric adic layers}
+Let \((A,\m,k)\) be a complete Noetherian local ring. For a discrete right \(S_A\)-module \(M\) killed by a power of \(\m\) put
+\[
+ \ell_{\mathrm c}(M)=
+ \sum_{j\ge0}\delta(\m^j M/\m^{j+1} M),\qquad
+ d_M(v,w)=\ell_{\mathrm c}((v-w)S_A).
+\]
+Write \(M^{\mathrm{sep}}\) for the separated completion for this pseudometric.
+
+\para{Properties}
+Any finite filtration by \(S_k\)-modules gives the same sum by common refinement and Lemma~\ref{CDIM}. In particular the length is additive, commutes with directed unions and is preserved by restriction along finite local maps inducing the identity on \(k\). For Artinian \(A\) and finite projective \(P\) over \(S_A\), flatness over \(A\) gives
+\[
+ \ell_{\mathrm c}(P)=\ell_A(A)\delta(P).
+\]
+The triangle inequality follows by containment of one cyclic module in the sum of two others. Maps of modules and right multiplication by a fixed scalar are contractions.
+\endentry
+
+\entry{CCOM}{Proposition}{Completion for cyclic length}
+\uses{CLEN CDIM CRNK}
+\related{CSUP CINS}
+\keywords{exact completion Cauchy finite length separated faithful summand abelian heart}
+Let \((A,\m,k)\) be Artinian local. On discrete right \(S_A\)-modules the functor \(M\mapsto M^{\mathrm{sep}}\) of Definition~\ref{CLEN} is exact. It preserves finite continuous length and commutes with passage to \(M/IM\) for an ideal \(I\subset A\).
+
+The separated complete modules of finite continuous length are precisely the modules admitting a finite filtration by finite projective \(S_k\)-modules. They form an abelian extension-closed full subcategory. In this subcategory \(\ell_{\mathrm c}(M)=0\) implies \(M=0\).
+
+\proof{proof}{Proof}
+Given a surjection \(M\to N\) and \(w\in N\), let \(K\subset S_A\) be its right annihilator and \(\bar K\) its image in \(S_k\). The dimension of the top quotient of \(wS_A\) is \(1-\delta(\bar K)\). For \(\epsilon>0\) take an idempotent in \(\bar K\) of rank at least \(\delta(\bar K)-\epsilon\), using a finite span inside \(\bar K\). Lift to an idempotent \(e\in K\) by the polynomial in Proposition~\ref{CRNK}, whose constant coefficient is zero. Multiplying any lift of \(w\) on the right by \(1-e\) gives a lift \(v\) with
+\[
+ d_M(v,0)\le\ell_A(A)\big(d_N(w,0)+\epsilon\big).
+\]
+Summable increments thus lift with summable sizes. This proves surjectivity after completion. A sequence mapping to zero can be corrected into the kernel by subtracting lifts tending to zero. Inclusions are isometries. Exactness and a finite generating list for \(I\) give the quotient assertion.
+
+Over \(k\) the distance on a finite free module is column rank. The completion of \(S_k^u/W\) is \(S_k^u/\overline W\), a finite projective of the same dimension by Lemma~\ref{CDIM}. For a module of finite dimension choose increasing finite spans with dimensions tending to the supremum. Their union is dense by the lifting estimate for the quotients. Their completions split successively. Embed them compatibly in \(S_k^u\), for \(u\) larger than the supremum, by placing each increment in the remaining summand using Proposition~\ref{CRNK}. The closure is a summand of the required dimension.
+
+Complete the \(\m\)-adic filtration to obtain the assertion over \(A\). Modules with the indicated filtration are complete by exactness and induction. Exactness applied to a map of two such modules shows that its kernel and cokernel are complete as well. Faithfulness of length follows on the successive quotients.
+\endentry
+
+\entry{CINS}{Lemma}{Descending intersections and images}
+\uses{CCOM}
+\related{CLEN}
+\keywords{closed image descending chain inverse limit intersection complete modules}
+Let \(A\) be Artinian local and \(V\) a separated complete right \(S_A\)-module of finite continuous length. Every decreasing sequence of nonempty cosets of closed submodules of \(V\) has nonempty intersection. Consequently a homomorphism of such modules commutes with decreasing countable intersections of closed submodules. For \(V_1\supseteq V_2\supseteq\cdots\) closed in \(V\),
+\[
+ \ell_{\mathrm c}\left(\bigcap_i V_i\right)=\lim_i\ell_{\mathrm c}(V_i).
+\]
+
+\proof{proof}{Proof}
+For cosets \(v_i+V_i\), the difference of consecutive representatives lies in \(V_i\). Its image in \(V_i/V_{i+1}\) has size at most \(\ell_{\mathrm c}(V_i)-\ell_{\mathrm c}(V_{i+1})\). Adjust representatives successively by elements of \(V_{i+1}\) using the lifting estimate in Proposition~\ref{CCOM}, with summable errors. Their limit belongs to every coset. Apply this to the fibers over a point in every image.
+
+An element of \(V_i\) can be corrected into \(\bigcap_j V_j\) at cost at most \(\ell_A(A)(\ell_{\mathrm c}(V_i)-\lim_j\ell_{\mathrm c}(V_j))\) plus any positive error.
+
+For every \(i\) the module \(V_i/\bigcap_j V_j\) is complete and finitely generated. The number of generators can be bounded independently of \(i\) by any integer strictly larger than \(\ell_{\mathrm c}(V_1)\). Indeed its top quotient has dimension at most this number, so Proposition~\ref{CRNK} and nilpotence lift such a generating list. Apply the correction estimate to lifts of these generators. The length of \(V_i/\bigcap_j V_j\) tends to zero.
+\endentry
+
+\entry{CSUP}{Proposition}{Continuous length of supported perfect modules}
+\uses{CCOM CEXT}
+\related{CPRO CTST}
+\keywords{Euler characteristic alternating sum Koszul homology closed point}
+Let \((A,\m,k)\) be complete Noetherian local. Write \(\Perf_{\m}(S_A)\) for the perfect right \(S_A\)-modules \(X\) with \(X[1/x]=0\) for every \(x\in\m\). Their homology modules have finite filtrations by finite projective \(S_k\)-modules. The rule
+\[
+ \chi_{\mathrm c}(X)=\sum_i(-1)^i\ell_{\mathrm c}(\pi_i X)
+\]
+defines a homomorphism on \(K_0(\Perf_{\m}(S_A))\).
+
+\proof{proof}{Proof}
+Choose generators of \(\m\). For each generator \(x\), compactness applied to the telescope inverting \(x\) gives a path \(x^b\id_X\simeq0\) for some common exponent \(b\). This path extends \(\id_X\) to a retraction of \(X\to\operatorname{cofib}(x^b:X\to X)\), including the homotopy of the composite to \(\id_X\). Tensoring these retractions shows that \(X\) is a retract of its tensor with the Koszul chain complex on the powered generators.
+
+The latter object belongs to the thick subcategory generated by that Koszul chain complex tensored with \(S_A\). Its generator has the asserted property by flatness and ordinary composition series. Proposition~\ref{CCOM} applied over sufficiently large Artinian quotients shows that the property passes through cofibers and retracts. Additivity follows from the homology exact sequence.
+\endentry

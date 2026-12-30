@@ -164,3 +164,9 @@ The original tags `1BAS`, `1PRF`, `1PRD`, `1FLD`, `1NAT` and `1BOX` open the cor
 Arrows on the proof map run from an input to the result that uses it. Select a result to read its statement and proof below the graph. The adjoining list records what each input supplies. Use the link icon beside the tag count to copy the address of the chosen result within the graph. Back and Forward restore selections. The subject index and the section links are independent of the graph. Use **One level deeper** or **Expand all** to explore. **Take as given** stops expansion at one result. On the integration map, **Assume dimension and normalization** takes 0FRY and 0ORI as inputs. The comparison of alternating sums remains visible. In the numerical proof, **Assume length theory** stops at results in the general sections on lengths, including scalar extension and finite abelian categories. The construction of the lengths on absolute integral closures remains a separate argument.
 
 The diagram records the dependencies specified in the sources. It omits routine deductions. Statements imported from the literature carry citations. The map records logical dependencies. The build checks cross-references and rendering, and does not certify mathematical correctness.
+
+## Continuous representations
+
+The [chapter](representations.html) includes the construction of the continuous line, its dimension, the action of parameter roots and the arithmetic representation.
+
+The [proof map](continuous-map.html) separates the [intersection of two Cohen–Macaulay representations](index.html#CCMP) from the [two comparisons](index.html#CTWO). The [supported test](index.html#CTST) uses rational descent with associative coefficients. [CVAL](index.html#CVAL) identifies the length function of a representation with the one obtained from the absolute integral closure.

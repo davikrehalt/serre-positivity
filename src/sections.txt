@@ -30,3 +30,8 @@ glue
 consequences
 layers
 abelian
+continuous
+dimension
+representations
+arithmetic
+continuous-intersection

@@ -1,0 +1,139 @@
+\section{continuous}{The continuous line}
+
+\entry{CLIN}{Construction}{Free continuous modules}
+\related{CMOD CSUB CREG CEXT}
+\keywords{rank completion matrices subdivision normalized length continuous line}
+Let \((A,\m,k)\) be a complete Noetherian local ring. Fix an integer \(p\ge 2\). At stage \(j\ge 0\) the free module on \(u\) lines is \(A^{u p^j}\). A matrix \(X\) from \(u\) lines to \(v\) lines passes to \(X\otimes 1_{A^p}\) at the next stage. Complete the groups of maps for the family of distances
+\[
+ d_b(X,Y)=p^{-j}\ell_A\big(\im((X-Y)\bmod \m^b)\big),
+ \qquad b\ge 1.
+\]
+Here matrices are compared at a common stage \(j\). Repetition preserves each distance. Composition on either side decreases distances, so it extends to the completions.
+
+Denote the line by \(\ell_A\) and its endomorphism ring by \(S_A\). Thus
+\[
+ S_A=\varprojlim_b S_{A/\m^b},\qquad
+ S_{A/\m^b}=\widehat{\bigcup_{j\ge 0} M_{p^j}(A/\m^b)}.
+\]
+The hat on the right denotes completion for normalized image length. Indeed matrices at every finite precision lift, so the finite matrices are dense in the inverse limit. The ring \(A\) acts centrally on \(S_A\).
+\endentry
+
+\entry{CMOD}{Definition}{Continuous modules}
+\uses{CLIN}
+\related{CRNK CREP CXPR}
+\keywords{CMod stable infinity category continuous vector spaces discrete irreducible free projective}
+Let \(A\) be a complete Noetherian local ring and \(S_A\) the ring of Construction~\ref{CLIN}. Put
+\[
+ \operatorname{CMod}(A)=\operatorname{Mod}(S_A),\qquad
+ \operatorname{CMod}(A)^\heartsuit=\operatorname{Mod}(S_A)^\heartsuit .
+\]
+These are the stable \(\infty\)-category of right modules and its heart of discrete right modules. The continuous line is the free right module \(\ell_A=S_A\). A discrete module is free of rank \(r\in\mathbf N\) if it admits an isomorphism with \(\ell_A^{\oplus r}\). It is finite projective if it is a retract of such a module.
+
+\para{Remark}
+The additive category of finite projectives is obtained by splitting the idempotents in Construction~\ref{CLIN}. Evaluation at the line identifies additive presheaves of abelian groups on this category with discrete right \(S_A\)-modules. Passing to the derived \(\infty\)-category gives the displayed stable category. An object of the heart need not be complete for a metric on its elements.
+\endentry
+
+\entry{CSUB}{Proposition}{Independence of the subdivision}
+\uses{CLIN}
+\keywords{dyadic p-adic subdivision isometry powers continuous factors}
+Let \(A\) be a complete Noetherian local ring. For any two integers \(p,q\ge2\), the categories of Construction~\ref{CLIN} admit an \(A\)-linear equivalence preserving the line and all the distances \(d_b\).
+
+\proof{proof}{Proof}
+Choose sizes \(r_i\) alternately from powers of \(p\) and of \(q\), increasing so fast that \(\sum_i r_i/r_{i+1}<\infty\). Write \(F_i\) for exact repetition from \(r_i\) to \(r_{i+2}\). From \(r_i\) to \(r_{i+1}\) use \(\lfloor r_{i+1}/r_i\rfloor\) copies, filling the remaining coordinates by zero. Call this additive, multiplicative operation \(C_i\). It is contractive for every \(d_b\).
+
+Choose the ordering in \(C_{i+1}\) so that the complete blocks of \(C_{i+1}C_i\) agree with blocks of \(F_i\). This amounts to matching ordered sets of \(r_i\) coordinates in one line. For an input on \(u\) lines,
+\[
+ d_b(C_{i+1}C_i X,F_i X)
+ \le u\,\ell_A(A/\m^b)
+ \left(\frac{r_i}{r_{i+1}}+\frac{r_{i+1}}{r_{i+2}}\right).
+\]
+For an element of one system pass to its exact repetitions \(X_i\) and take the limit of \(C_i X_i\) in the other. The triangle inequality applied twice gives the Cauchy bound by the tail of the displayed summable series. These maps extend to contractions on the completions. Their composites are the identity by the same tail bound. The proportion of coordinates omitted by \(C_i\) tends to zero, so identities are preserved.
+
+\para{Remark}
+The equivalence uses orderings of blocks. No action of a ring of parameter roots is part of the assertion.
+\endentry
+
+\entry{CEXT}{Proposition}{Finite change of scalars}
+\uses{CLIN}
+\related{CREP CRED}
+\keywords{flatness extension of scalars base change continuous line monadic}
+Let \(A\to B\) be a finite local homomorphism of complete Noetherian local rings. Then \(S_A\) is faithfully flat over \(A\), and the map induced by extension of finite matrices is an equivalence
+\[
+ B\Lot_A S_A\longrightarrow S_B .
+\]
+Consequently \(\operatorname{CMod}(B)\simeq\operatorname{Mod}_B(\operatorname{CMod}(A))\) over \(\operatorname{CMod}(A)\). The continuous line restricts to \(B\Lot_A\ell_A\).
+
+\proof{proof}{Proof}
+For a finite discrete \(A\)-module \(W\), form \(C(W)\) by the same construction with maps \(A^{p^j}\to W^{p^j}\). Scalar multiplication gives \(W\otimes_A S_A\to C(W)\).
+
+First let \(A\) be Artinian. For a surjection \(W\to W''\), a matrix into \(W''\) with image of length \(h\) lifts with image of length at most \(h\ell_A(A)\). Lift a generating set for the image and the expressions for the columns. Thus summable differences lift to summable differences. The kernel after completion is the completed kernel, since a matrix with small image in the quotient can be corrected by such a lift. Inclusions are isometries. This proves exactness.
+
+For general \(A\) take inverse limits over the quotients by powers of \(\m_A\). For a submodule \(W'\subset W\) use the induced filtration \(W'\cap\m_A^bW\), cofinal with the adic filtration by Artin–Rees. The transition maps on completed kernels are surjective by the Artinian case. Thus \(C\) is exact on finite modules. A finite presentation now identifies the scalar multiplication map with an isomorphism. The ideal criterion gives flatness, and \(S_A/\m_A S_A=S_k\ne0\) gives faithfulness, where \(k=A/\m_A\).
+
+Apply the calculation to \(W=B\). The adic filtrations are cofinal and the lengths on finite length \(B\)-modules differ by the residue field degree. Thus \(C(B)=S_B\) via the map on matrices, compatibly with multiplication. The equivalence of categories is the universal property of the tensor product of algebras over \(A\).
+\endentry
+
+\entry{CREG}{Lemma}{The continuous factor over a field}
+\uses{CLIN}
+\related{CRNK CSUB}
+\keywords{continuous von Neumann factor inner inverse rank regular}
+Let \(k\) be a field. Write \(\rho\) for the extension of \(p^{-j}\operatorname{rank}_k\) to rectangular matrices over \(S_k\). For every such matrix \(X\) there exists a matrix \(Y\) with \(XYX=X\). In particular, every finitely generated submodule of a finite free right \(S_k\)-module is a summand.
+
+\proof{proof}{Proof}
+Approximate \(X\) by finite matrices \(X_i\) with summable successive distances. Start with an inner inverse \(Y_i\) of \(X_i\). At a common finite stage choose any inner inverse \(C\) of \(X_{i+1}\) and set
+\[
+ E=X_{i+1}-X_{i+1}Y_iX_{i+1},\qquad
+ Y_{i+1}=Y_i+CEC .
+\]
+One has \(X_{i+1}CECX_{i+1}=E\). Subtracting \(X_i-X_iY_iX_i=0\) gives \(\rho(E)\le3\rho(X_{i+1}-X_i)\). The limit of the \(Y_i\) is an inner inverse. The idempotent \(XY\) has the image of \(X\).
+
+\para{Reference}
+For the classical continuous factor obtained by rank completion see \cite{AraC}.
+\endentry
+
+\entry{CRNK}{Proposition}{Classification of finite projectives by dimension}
+\uses{CREG CEXT}
+\related{CDIM CLIN}
+\keywords{K zero K0 continuous rank positive cone dimension projective}
+Let \((A,\m,k)\) be a complete Noetherian local ring. For a finite projective right \(S_A\)-module \(P=eS_A^u\) put
+\[
+ \delta(P)=\rho(e\bmod\m).
+\]
+Two such modules admit an isomorphism precisely when their dimensions agree. Dimension induces an isomorphism of ordered groups \(K_0(\Perf(S_A))\simeq\R\), carrying \([\ell_A]\) to \(1\).
+
+\proof{proof}{Proof}
+Over \(k\), isomorphic images have equal rank by the rank inequality for compositions. Block sums add ranks. Every number in \([0,1]\) occurs by taking a limit of projections onto the first \(\lfloor t p^j\rfloor\) coordinates, for \(0\le t\le1\).
+
+For idempotents \(e,f\), the supremum of \(\rho(fXe)\) over rectangular \(X\) is \(\min(\rho(e),\rho(f))\). Indeed approximate \(e,f\) by finite matrices, use the formula over a field, and bound the error by the sum of the two distances, independently of \(X\). By Lemma~\ref{CREG} a map attaining at least half this bound splits off isomorphic summands on each side. For equal ranks repeat on the complements. The sums of the partial isomorphisms and of their inverses converge since the remaining dimensions decrease geometrically. Their products are \(e\) and \(f\).
+
+By Proposition~\ref{CEXT}, \(S_A\) is complete for \(\m S_A\) with reduction \(S_k\). Idempotents lift by iterating \(x\mapsto 3x^2-2x^3\), which squares the error ideal. Isomorphisms of reductions of finite projectives lift since the composites of lifts of inverse maps are invertible by geometric series. The assertion follows by group completion.
+
+\para{Example}
+The first coordinate at stage \(j=1\) defines a summand of dimension \(1/p\). Its \(p\)-fold direct sum is free of rank one.
+\endentry
+
+\entry{CXPR}{Construction}{Independent factors}
+\uses{CLIN CRNK}
+\related{CPRO CCMP}
+\keywords{external product dimension multiplicativity labels independence}
+Let \((A,\m,k)\) be a complete Noetherian local ring. For a finite set of labels \(I\), use the lines
+\[
+ \bigotimes_{i\in I} A^{p^{j_i}},\qquad (j_i)\in\mathbf N^I
+\]
+in Construction~\ref{CLIN}, dividing lengths by \(p^{\sum_i j_i}\). Write \(S_I(A)\) for the resulting ring. For the empty set it is \(A\). For nonempty \(I\), the diagonal sequence is cofinal and gives subdivision by \(p^{|I|}\). Subscripts \(1,2,12\) denote the sets \(\{1\},\{2\},\{1,2\}\).
+
+For disjoint \(I,K\) the two maps into \(S_{I\sqcup K}(A)\) have commuting images. They extend from finite stages since each preserves every distance. For right modules over the respective rings put
+\[
+ M\boxtimes_A N=
+ (M\Lot_A N)
+ \Lot_{S_I(A)\otimes_A S_K(A)} S_{I\sqcup K}(A).
+\]
+The formula agrees with ordinary derived tensor if one label set is empty. Reordering and regrouping the tensor factors give the symmetry and associativity equivalences, with their coherences inherited from tensor product.
+
+\para{Dimension}
+For finite projectives \(P,Q\) the result is finite projective and
+\[
+ \delta(P\boxtimes_A Q)=\delta(P)\delta(Q).
+\]
+Indeed the product of the two defining idempotents has this rank. Reduce modulo \(\m\), calculate for finite matrices by the tensor product formula for ranks and pass to limits. When both label sets are empty, \(\delta\) means ordinary rank. A single projection of dimension \(1/p\) has square of dimension \(1/p\) within one ring. Its external square has dimension \(1/p^2\).
+\endentry

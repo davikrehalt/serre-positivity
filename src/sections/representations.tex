@@ -1,0 +1,114 @@
+\section{representations}{Coherent continuous representations}
+
+\entry{CREP}{Definition}{Continuous representations finite over a regular ring}
+\uses{CMOD CEXT}
+\related{CCOH CCMR CARP}
+\keywords{continuous representation Rep discrete heart coefficient action bimodule coherent perfect free}
+Let \(J\to F\) be a finite local map of complete Noetherian local rings inducing the identity on the residue field. Suppose \(J\) is regular. A coherent continuous representation of \(F\) over \(J\) is a perfect right \(S_J\)-module with a \(J\)-linear left \(F\)-action. Its stable \(\infty\)-category is
+\[
+ \operatorname{Rep}_{\mathrm c,J}(F)
+ =\{X\in\operatorname{CMod}(F):X|_{S_J}\in\Perf(S_J)\}.
+\]
+Here Proposition~\ref{CEXT} identifies \(S_F\) with \(F\Lot_J S_J\). An action on the right by the commutative ring \(F\) is written on the left.
+
+For a bounded \(F\)-module \(V\) with finite homology modules write
+\[
+ \operatorname{ext}_F(V)=V\Lot_F S_F\simeq V\Lot_J S_J.
+\]
+This gives an exact functor from \(\operatorname{Coh}(F)\) to \(\operatorname{Rep}_{\mathrm c,J}(F)\), since \(V\) is perfect over \(J\). In particular \(\operatorname{ext}_F(F)=\ell_F\). Along finite maps the functor commutes with restriction of scalars.
+\endentry
+
+\entry{CRED}{Lemma}{A residue criterion for perfectness}
+\uses{CRNK CREG CEXT}
+\related{CCOH CSUM}
+\keywords{derived completeness Nakayama finite projectivity}
+Let \((J,\n,k)\) be a complete regular local ring and \(X\) a right \(S_J\)-module. Then \(X\) is perfect if and only if it is derived \(\n\)-complete and \(\pi_i(X\Lot_J k)\) are finite projective \(S_k\)-modules, zero for all but finitely many \(i\). If the residue is concentrated in degree zero, such an \(X\) is discrete finite projective.
+
+\proof{proof}{Proof}
+The conditions hold for the line and pass to its thick closure by Lemma~\ref{CREG}. For the converse, a lower bound \(i\) for the degrees of the residue is a lower bound for \(X\). Indeed the same bound holds after tensoring with every finite length \(J\)-module, by a composition series. The transition maps on \(\pi_i(X\Lot_J J/\n^b)\) are surjective by the bound for their kernels before tensoring. Take the derived limit, using the Milnor sequence and derived completeness \cite[Tags~091N and 0BKH]{Stacks}. This also proves the assertion for zero residue.
+
+Take the lowest degree \(i\) of nonzero residue. Lift its homology to a finite projective \(P\) by Proposition~\ref{CRNK}. Since \(\pi_i(X\Lot_J k)=\pi_i(X)/\n\pi_i(X)\), projectivity gives a map \(P[i]\to X\) realizing the chosen isomorphism on bottom residue homology. Its cofiber is complete and its residue has exactly the remaining homology groups. Induction proves the result.
+\endentry
+
+\entry{CCOH}{Proposition}{Independence of the regular ring}
+\uses{CREP CRED}
+\related{CPRO CCRK}
+\keywords{pseudocoherent intrinsic coherent continuous category independence}
+Let \(J\to F\) be a finite local map of complete Noetherian local rings with the same residue field \(k\), with \(J\) regular. The full subcategory \(\operatorname{Rep}_{\mathrm c,J}(F)\) of \(\operatorname{CMod}(F)\) consists of the objects with bounded homology admitting a bounded-below chain complex of finite projective right \(S_F\)-modules in homological degrees. Write it as \(\operatorname{Rep}_{\mathrm c}(F)\). If \(F\) is regular it is \(\Perf(S_F)\).
+
+\proof{proof}{Proof}
+The module \(S_F\) is perfect over \(S_J\) by Proposition~\ref{CEXT}. For \(X\) perfect over \(S_J\), its lowest nonzero homology module is finitely generated over \(S_J\), by splitting the acyclic bottom of a bounded projective chain complex. It is therefore finitely generated over \(S_F\). Map a finite free \(S_F\)-module onto this bottom homology in its degree. The cofiber remains perfect over \(S_J\) and the lower bound increases.
+
+Explicitly, if \(P\to X\) has cofiber \(Z\) and \(V[i]\to Z\) is the next such map, form \(X\times_Z V[i]\), with its specified homotopy between the two composites to \(Z\). The new approximation extends \(P\) by \(V[i]\) and has error \(\operatorname{cofib}(V[i]\to Z)\). The errors become arbitrarily connective. The resulting attachments give the asserted chain complex, finite in each degree.
+
+Conversely each term of such a chain complex is perfect over \(S_J\). Any homology module agrees with that of a finite segment retaining both neighboring terms, hence is derived complete. Completeness is detected on homology \cite[Tag~091N]{Stacks}. The residue over \(J\) is bounded because \(k\) is perfect over \(J\). In any given degree its homology can be computed by stopping the chain complex one degree higher, by connectivity of derived tensor. This finite segment is perfect over \(S_J\). Apply Lemma~\ref{CRED}. Taking \(J=F\) gives the last statement.
+\endentry
+
+\entry{CSUM}{Proposition}{Products of summable families}
+\uses{CRED CDIM CRNK}
+\related{CCOM CRNK}
+\keywords{infinite biproduct product compact representations Fubini Eilenberg swindle}
+Let \(J\to F\) be finite local with \(J\) complete regular local and common residue field \(k\). Let \(X_j\in\operatorname{Rep}_{\mathrm c}(F)\) for \(j\ge0\). Suppose \(X_j\Lot_J k\) have homology in a fixed finite interval and
+\[
+ \sum_{j\ge0}\sum_i\delta\big(\pi_i(X_j\Lot_J k)\big)<\infty .
+\]
+Then \(\prod_j X_j\), formed in \(\operatorname{CMod}(F)\), belongs to \(\operatorname{Rep}_{\mathrm c}(F)\).
+
+\proof{proof}{Proof}
+Over \(k\), place projectives of summable dimensions in a finite free module as mutually orthogonal summands, using Proposition~\ref{CRNK}. Their projections sum in rank to an idempotent. Its image maps isomorphically onto the product by the coordinate projections. Indeed any tuple sums in column rank since the size of each coordinate is bounded by its dimension. Applying the partial sums of projections gives the inverse identity.
+
+The product restricted to \(S_J\) is derived complete. Its derived residue is the product of the residues since \(k\) is perfect over \(J\). Products of discrete modules are exact, so the field calculation and Lemma~\ref{CRED} apply.
+\endentry
+
+\entry{CPRO}{Lemma}{Base change and adjoining an independent factor}
+\uses{CXPR CSUP CEXT}
+\related{CCMP CTST}
+\keywords{external product Euler characteristic continuous length independent factor}
+Let \(A\to B\) be a finite local homomorphism of complete Noetherian local rings with common residue field \(k\). For disjoint labels the product of Construction~\ref{CXPR} preserves perfect modules in the two variables together and satisfies
+\[
+ (X\boxtimes_A Y)\Lot_A B\simeq
+ (X\Lot_A B)\boxtimes_B(Y\Lot_A B).
+\]
+If \(A\) is regular, extending a perfect module supported at the closed point from \(S_I(A)\) to \(S_{I\sqcup K}(A)\) preserves \(\chi_{\mathrm c}\). For \(I=\varnothing\) use ordinary Euler characteristic on the source.
+
+\proof{proof}{Proof}
+The product is exact in both variables and sends two free lines to a free line. The base change formula is associativity of derived tensor and Proposition~\ref{CEXT}. For the last assertion decompose the source by its homology and the filtrations in Proposition~\ref{CSUP}. A finite projective over \(S_I(k)\) is perfect over \(S_I(A)\) by regularity. Its extension is the corresponding residue projective tensored externally with a line. Its dimension is unchanged by Construction~\ref{CXPR}.
+\endentry
+
+\entry{CCMR}{Definition}{Cohen–Macaulay continuous representations}
+\uses{CREP}
+\related{CCMP CARP}
+\keywords{depth balanced big Cohen Macaulay finite projective condition}
+Let \(J\subset F\) be a finite local inclusion of complete Noetherian local domains with \(J\) regular and common residue field \(k\). A discrete right \(S_F\)-module \(M\) is Cohen–Macaulay over \(J\) if its restriction to \(S_J\) is finite projective. It is nonzero precisely when the dimension of this projective is positive. Freeness over \(J\) in this assertion would mean freeness over \(S_J\). No projectivity over \(S_F\) is assumed.
+\endentry
+
+\entry{CCRK}{Proposition}{The Cohen–Macaulay condition is intrinsic}
+\uses{0NIL CCOH CRED CEXT}
+\related{CCMP}
+\keywords{balanced big Cohen Macaulay regular sequence parameters}
+Let \(F\) be a complete Noetherian local domain finite over a complete regular local subring \(J\) with the same residue field. Let \(M\) be a nonzero discrete continuous representation of \(F\), finite projective over \(S_J\). Then every system of parameters of \(F\) is a regular sequence on \(M\), with nonzero final quotient. In particular, \(M\) is finite projective over the continuous line of every such regular subring.
+
+\proof{proof}{Proof}
+The parameters of \(J\) act regularly by flatness and have nonzero quotient by Proposition~\ref{CRNK}. Since \(\m_F^b\subset\m_JF\) for some \(b\), the quotient \(M/\m_FM\) is nonzero. The module is derived \(\m_F\)-complete by cofinality.
+
+Let \(x\) be any parameter list of \(F\) of length \(d\), and \(y\) the parameters of \(J\). The Koszul object \(K(x,y;M)\) is concentrated in degrees \(0,\ldots,d\) by taking \(y\) first. Each \(y_i\) acts nilpotently on the homology of \(K(x;M)\), since \((x)\) is primary to the maximal ideal. The same holds with any additional Koszul factors. Removing the \(d\) factors for \(y\) by Lemma~\ref{0NIL} leaves \(K(x;M)\) in degree zero.
+
+Remove the factors for \(x\) in reverse order. If a prefix followed by one more factor is concentrated in degree zero, multiplication by that last parameter is surjective on all positive homology of the prefix. These modules are derived complete. A derived complete discrete module on which an element of the ideal acts surjectively is zero, since otherwise compatible divisions give a nonzero map from the localization. The homology exact sequence gives injectivity on degree zero. Finally apply Proposition~\ref{CCOH} and Lemma~\ref{CRED} over the new regular ring.
+\endentry
+
+\entry{CCMP}{Theorem}{Proper intersection of Cohen–Macaulay continuous representations}
+\uses{CCRK CPRO CCOH 0NIL CSUP}
+\related{0SCM 0TOR CNUM}
+\keywords{continuous small Cohen Macaulay proper intersection Tor positivity}
+Let \((R,\m,k)\) be complete regular local of dimension \(n\). Let \(F,G\) be complete local domains finite over \(R\), with residue field \(k\), such that \(F\otimes_R G\) is Artinian and \(\dim F+\dim G=n\). Assume both are finite over complete regular local subrings with residue field \(k\). For nonzero discrete Cohen–Macaulay continuous representations \(M\) of \(F\) and \(N\) of \(G\) in the sense of Definition~\ref{CCMR}, use independent labels \(1,2\). Then \(M\boxtimes_R N\) is discrete and
+\[
+ 0<\ell_{\mathrm c}(M\boxtimes_R N)<\infty .
+\]
+
+\proof{proof}{Proof}
+By Proposition~\ref{CCOH} both restrictions to \(R\) are perfect over their respective continuous lines. The product is perfect over \(S_{12}(R)\) and is supported at the closed point, since \(F\otimes_R G\) acts on its homology.
+
+Write \(d=\dim F\). Tensor \(M\) with the Koszul chain complex on regular parameters of \(R\), then with the Koszul chain complex on parameters of \(F\). In the opposite order the first step gives a discrete module by Proposition~\ref{CCRK}. Hence the result has no homology above \(n\). Each parameter of \(F\) acts nilpotently on the homology after the \(R\)-parameters have been imposed, since \(F/\m F\) is Artinian. Remove the \(d\) factors by Lemma~\ref{0NIL}. Thus \(M\Lot_R k\) has degrees in \([0,n-d]\), with nonzero degree zero. The same argument bounds \(N\Lot_R k\) by \([0,d]\).
+
+By Lemma~\ref{CPRO} the residue of the product is the external product of the residues. These split as sums of shifted residue projectives by Lemma~\ref{CREG}. The tensor product formula for dimensions gives nonzero degree zero and the upper bound \(n\). Remove the \(n\) parameters of \(R\) by Lemma~\ref{0NIL}, using support. The product was connective, so only degree zero remains. Proposition~\ref{CSUP} and Proposition~\ref{CCOM} now give the strict inequalities.
+\endentry

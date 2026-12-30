@@ -1,0 +1,109 @@
+\section{continuous-intersection}{Positivity by continuous representations}
+
+\entry{CCOV}{Construction}{Passing to a normal cover}
+\uses{0TWR CFRE}
+\related{CTST CNUM}
+\keywords{normal Galois hull finite extension generic degree}
+Let \(F\) be a complete Noetherian local domain of positive dimension with algebraically closed residue field \(k\) of characteristic \(p>0\). Choose \(J_F\subset F\) as in Construction~\ref{0TWR} and a finite Galois extension of \(\Frac J_F\) containing \(\Frac F\). Denote the integral closure of \(J_F\) in it by \(T_F\), and put \(a_F=[\Frac T_F:\Frac F]\). The ring \(T_F\) is finite by excellence and local by completeness and the domain hypothesis. Its residue field is \(k\).
+
+Choose compatible parameter roots for \(J_F\). Apply Construction~\ref{CARP} to \(J_F\subset T_F\). The discrete module \(M_{T_F}\) is free of rank \([T_F:J_F]\) over \(S_{J_F}\). On restriction to \(F\) it is a Cohen–Macaulay continuous representation, with the same restriction to \(S_{J_F}\).
+\endentry
+
+\entry{CTST}{Theorem}{Testing a representation by supported perfect modules}
+\uses{0ORB 0DSN 0AVG CPRO CSUP}
+\related{CNUM CFRE 0TOP}
+\keywords{Galois test comparison associative coefficients supported rational descent}
+Let \((J,\n,k)\) be a complete regular local ring of residue characteristic \(p>0\), and let \(T\) be its integral closure in a finite Galois extension with group \(G\). Suppose the residue field of \(T\) is \(k\). Let \(M\) be a discrete right \(S_1(T)\)-module with an \(S_1(J)\)-linear action of \(G\) such that \(g(tm)=g(t)g(m)\). Suppose \(M\) is free of rank \([T:J]\) over \(S_1(J)\).
+
+Take \(I=\varnothing\) or \(I=\{2\}\), with \(S_\varnothing(T)=T\). For every \(V\in\Perf_{\n}(S_I(T))\),
+\[
+ \chi_{\mathrm c}(V\boxtimes_T M)
+       =\chi_{\mathrm c}(V|_{S_I(J)}).
+\]
+The left side is measured over \(S_{I\sqcup\{1\}}(J)\). On the right use ordinary Euler characteristic if \(I=\varnothing\).
+
+\proof{proof}{Proof}
+Restriction takes perfect objects to perfect objects since \(S_I(T)=T\Lot_J S_I(J)\) and \(T\) is perfect over \(J\). To check perfectness on the left it suffices to evaluate on \(S_I(T)\). One obtains
+\[
+ M\Lot_{S_1(T)}S_{I\sqcup\{1\}}(T)
+ \simeq M\Lot_{S_1(J)} S_{I\sqcup\{1\}}(J)
+\]
+by Proposition~\ref{CEXT}. Both operations preserve closed support by central localization. Proposition~\ref{CSUP} gives two homomorphisms on rational supported \(K_0\).
+
+Twisting \(V\) by \(g\) leaves the right side unchanged. On the left the semilinear action on \(M\) gives the identification after restriction to \(J\). The equality \(T^G=J\) and Lemma~\ref{0ORB} allow Theorem~\ref{0DSN} with coefficients \(S_I(J)\) and support \(\n\). Taking \(\pi_0\) commutes with these finite homotopy fixed points rationally. By Lemma~\ref{0AVG} it suffices to take
+\[
+ V=P\Lot_J T,\qquad P\in\Perf_{\n}(S_I(J)).
+\]
+The right side is \([T:J]\chi_{\mathrm c}(P)\), since \([T]=[T:J][J]\) in \(K_0(\Perf(J))\) by regularity and generic rank. On the left, cancellation of the free \(T\)-action gives \(P\boxtimes_J M|_{S_1(J)}\). Now freeness and Lemma~\ref{CPRO} give the same value.
+
+\para{Remark}
+The case \(I=\{2\}\) allows the other input of an intersection to be a continuous representation. The case \(I=\varnothing\) alone only compares ordinary tests.
+\endentry
+
+\entry{CPAI}{Proposition}{The intersection pairing}
+\uses{CCOH CPRO CSUP}
+\related{CNUM}
+\keywords{bilinear K group pairing evaluation continuous representation coherent}
+Let \((R,\m,k)\) be complete regular local. Let \(D,E\) be complete local rings finite over \(R\) with residue field \(k\) and \(D\otimes_R E\) Artinian. Using disjoint labels for the two inputs gives a bilinear map
+\[
+ \begin{aligned}
+ K_0(\operatorname{Rep}_{\mathrm c}(D))\times
+ K_0(\operatorname{Rep}_{\mathrm c}(E))&\longrightarrow\R,\\
+ ([M],[N])&\longmapsto\chi_{\mathrm c}(M\boxtimes_R N).
+ \end{aligned}
+\]
+On \(\operatorname{ext}_D(V),\operatorname{ext}_E(W)\) for finite discrete modules this equals \(\chi_R(V,W)\).
+
+\proof{proof}{Proof}
+By Proposition~\ref{CCOH} restriction gives perfect modules over \(S_1(R)\) and \(S_2(R)\). The product is perfect over \(S_{12}(R)\) by Lemma~\ref{CPRO}. Its homology is a module over \(D\otimes_R E\) and is therefore killed by a power of \(\m\). The pairing follows from exactness and Proposition~\ref{CSUP}. On the indicated inputs the product is
+\[
+ (V\Lot_R W)\Lot_R S_{12}(R)
+\]
+by finite change of scalars. Apply Lemma~\ref{CPRO} with initially empty label set.
+\endentry
+
+\entry{CTWO}{Proposition}{Removing the two representations}
+\uses{CTST CCOV CCOH 0RNK}
+\related{CNUM 0TOP 0EDG}
+\keywords{second comparison independent factors supported tensor product}
+Let \(R\) be complete regular local with algebraically closed residue field \(k\) of characteristic \(p>0\). Let \(D,E\) be positive-dimensional domain quotients with Artinian tensor product and \(\dim D+\dim E=\dim R\). Choose covers \(T_F\) and arithmetic representations \(M_{T_F}\) as in Construction~\ref{CCOV} for \(F=D,E\). Write \(a_F=[T_F:F]\). Then
+\[
+ \begin{aligned}
+ \chi_{\mathrm c}(M_{T_D}\boxtimes_R M_{T_E})
+   &=\chi_{\mathrm c}(T_D\Lot_R M_{T_E})\\
+   &=\chi_R(T_D,T_E)\\
+   &=a_Da_E\,\chi_R(D,E).
+ \end{aligned}
+\]
+
+\proof{proof}{Proof}
+For \(J_D\subset T_D\) apply Theorem~\ref{CTST} with label set \(\{2\}\) to
+\[
+ V=T_D\Lot_R M_{T_E}\in\Perf_{\m_{J_D}}(S_2(T_D)).
+\]
+Indeed \(M_{T_E}\) is perfect over \(S_2(R)\) by Proposition~\ref{CCOH}. Extend scalars by Proposition~\ref{CEXT}. The support lies over the closed point since the homology is a module over \(T_D\otimes_R T_E\), finite over \(D\otimes_R E\). Associativity gives
+\[
+ (T_D\Lot_R M_{T_E})\boxtimes_{T_D} M_{T_D}
+ \simeq M_{T_D}\boxtimes_R M_{T_E}
+\]
+on restriction to \(S_{12}(R)\). Both lengths agree by restriction from \(S_{12}(T_D)\) along the two finite local maps, by Definition~\ref{CLEN}. This proves the first equality.
+
+For \(J_E\subset T_E\) use the empty label set and the ordinary test \(T_D\Lot_R T_E\). It is perfect over \(T_E\) by regularity of \(R\) and has the same closed support. Cancelling \(T_E\) proves the second equality. Apply Lemma~\ref{0RNK} once to each cover.
+\endentry
+
+\entry{CNUM}{Theorem}{Positivity by continuous representations}
+\uses{CCMP CTWO}
+\related{0PSC 0POS CCOV CARP CTST 0SCM}
+\keywords{alternative proof Serre positivity continuous Cohen Macaulay supported descent}
+Let \((R,\m,k)\) be a complete regular local ring with \(k\) algebraically closed of characteristic \(p>0\). Let \(D,E\) be positive-dimensional domain quotients with \(D\otimes_R E\) Artinian and \(\dim D+\dim E=\dim R\). Then \(\chi_R(D,E)>0\).
+
+\proof{proof}{Proof}
+For \(F=D,E\) choose a normal cover \(T_F\) of degree \(a_F=[T_F:F]\) and its arithmetic representation \(M_{T_F}\) by Construction~\ref{CCOV}. The two representations are nonzero and Cohen–Macaulay. Their product uses independent matrix factors. By Theorem~\ref{CCMP} it is discrete, with strictly positive finite continuous length. By Proposition~\ref{CTWO},
+\[
+ a_D a_E\,\chi_R(D,E)
+     =\ell_{\mathrm c}(M_{T_D}\boxtimes_R M_{T_E})>0 .
+\]
+
+\para{Remark}
+The reduction in Corollary~\ref{0POS} gives the assertion for arbitrary regular local rings and complementary finite modules. The comparison above uses supported descent only on the two tests of Proposition~\ref{CTWO}.
+\endentry

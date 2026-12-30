@@ -2,6 +2,14 @@
 // Each vertex is a tag. The graph is assembled from the proof dependencies,
 // retaining a single vertex for a result used in several arguments.
 const compactNames={
+ CNUM:'Continuous positivity',CTWO:'Two comparisons',CCMP:'CM intersection',
+ CTST:'Testing by descent',CCOV:'Normal cover',CFRE:'Freeness',CARP:'Arithmetic module',
+ CLIN:'Continuous line',CROT:'Action of the roots',CEXT:'Finite base change',
+ CCOH:'Coherent objects',CSUP:'Euler characteristic',CPRO:'Base change',CXPR:'Independent factors',
+ CCRK:'Parameter sequences',CPAI:'Intersection pairing',CDIM:'Module dimension',
+ CLEN:'Continuous length',CRED:'Perfectness',CINS:'Closed intersections',CSUM:'Summable products',
+ CCOM:'Exact completion',CRNK:'Projectives by rank',CREP:'Representations',CMOD:'Modules',
+ CTWR:'Realizing length',CVAL:'Tensor function',CREG:'Regularity',CSUB:'Subdivision',CISO:'Finite precision',
  "0KEX": "From perfect modules",
  "0QEI": "Equivariant sums",
  "0QTO": "Smooth homology",
@@ -177,6 +185,7 @@ function traceMap(root,open,includeHeld=false){
 function defaultOpen(t){
  const set=new Set([t]);
  if(mobile.matches||window.innerHeight<660)return set;
+ if(t==='CNUM'){set.add('CTWO');set.add('CCOV')}
  if(t==='0POS')set.add('0NUM');
  if(t==='0INT')set.add('0TOR');
  if(t==='0TPR')set.add('0PRD');
@@ -297,7 +306,8 @@ function readInGraph(g,d,eligible,held){
   ${['0DIA','0SEC','0DSP','0RFT','0NCP','0TOP','0FST','0VDS','0DCT'].includes(tag)?edgeList('Positivity',['0NUM','0PSC'].filter(k=>!usedHere.includes(k)).map(k=>jumpTo(k))):''}
   ${tag==='0PSC'?edgeList('Definitions and normalization',['0VEC','0OMG','0PEV','0RKV','0PUS','0INS','0ORI'].map(k=>jumpTo(k))):''}
   ${tag==='0PSC'?edgeList('Consequences',['0KEX','0QEI','0MIN','0POS'].map(k=>jumpTo(k))):''}
-  ${tag==='0PSC'?edgeList('Other proofs',['0NUM','0INT'].map(k=>jumpTo(k))):''}
+  ${tag==='0PSC'?edgeList('Other proofs',['CNUM','0NUM','0INT'].map(k=>jumpTo(k))):''}
+  ${tag==='CNUM'?edgeList('Continuous representations',['CLIN','CARP','CFRE','CTST','0PSC'].map(k=>jumpTo(k))):''}
   ${tag==='0NUM'?edgeList('Related proofs',['0PSC','0INT','0POS'].map(k=>jumpTo(k))):''}
   ${tag==='0INT'?edgeList('Related formulas',['0NUM','0IND','0SYM','0JLB','0FIN'].map(k=>jumpTo(k))):''}
   ${edgeList(outgoing.length?'Also used in':'Used in',otherUses.map(k=>jumpTo(k)))}
