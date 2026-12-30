@@ -1,0 +1,77 @@
+\section{perfectoid-model}{Comparison with perfectoidization}
+
+\entry{CEVA}{Lemma}{Detection by the embeddings}
+\uses{0PFD 0ORB}
+\related{CSEP CARP}
+\keywords{injective evaluation perfectoid valuation points}
+Let \(J\subset F\) be finite generically separable as in Construction~\ref{0TWR}. Choose \(P_0\subset J^+\) as in Construction~\ref{CROT} and put \(P=\widehat{P_0}_p\). For \(I_F=\operatorname{Hom}_{J\text{-alg}}(F,J^+)\) and \(\Gamma=\operatorname{Aut}_{P_0}(J^+)\), evaluation is injective
+\[
+ (P\otimes_J F)_{\pfd}
+    \longrightarrow\operatorname{Map}_{\Gamma}(I_F,\widehat{J^+}_p).
+\]
+The group acts on embeddings by postcomposition.
+
+\proof{proof}{Proof}
+Maps from a perfectoid ring to \(p\)-complete valuation rings of rank at most one with algebraically closed fraction field jointly detect elements \cite[Remark~8.9 and Proposition~8.10]{BS}. Given such a map to \(V\), extend \(P_0\to V\) to \(J^+\to V\) by lying over and integral closedness of \(V\). It extends to \(\widehat{J^+}_p\) by completeness.
+
+The given \(F\to V\) is the composite of some \(\sigma\in I_F\) with this extension. Indeed, extend both maps to the normalization of \(J\) in a common finite Galois extension. Lemma~\ref{0ORB} identifies their maps to \(\operatorname{Frac}V\) after a Galois automorphism. By the universal property of perfectoidization the original map to \(V\) factors through evaluation at \(\sigma\).
+\endentry
+
+\entry{CSEP}{Lemma}{Comparison with a free module}
+\uses{CEVA 0FIX}
+\related{0SEP CFRE CRES}
+\keywords{interpolation power basis discriminant small scalar composites}
+Let \(J\subset F\) and \(P\) be as in Construction~\ref{CARP}. Write \(r=[\Frac F:\Frac J]\) and \(W_F=(P\otimes_J F)_{\pfd}\). For every \(0<\epsilon<1\) there is an element \(y\in W_F\) whose discriminant
+\[
+ \Delta(y)=\prod_{\{\sigma,\tau\}\subset I_F,\ \sigma\ne\tau}
+       (y(\sigma)-y(\tau))^2\in P
+\]
+has order \(v(\Delta(y))<\epsilon\). Here \(I_F\) is the embedding set of Lemma~\ref{CEVA}, and \(v\) is the normalized order of Lemma~\ref{0ORD}, extended to the completed valued field. There are \(P\)-linear maps
+\[
+ P^{\oplus r}\xrightarrow{(1,y,\ldots,y^{r-1})} W_F
+             \longrightarrow P^{\oplus r}
+\]
+whose two composites are multiplication by \(\Delta(y)\).
+
+\proof{proof}{Proof}
+Fix two distinct embeddings. Let \(a\) be the infimum over \(x\in W_F\) of \(v(x(\sigma)-x(\tau))\). It is finite since some element of \(F\) separates the embeddings. Write \(x=z^p+pu\) in \(W_F\). The binomial formula gives
+\[
+                         a\ge\min(pa,1+a),
+\]
+so \(a=0\). This works also in characteristic \(p\). Take one element for each pair with difference of order \(<\epsilon/r^2\). A linear combination with coefficients lifted from \(k\) attains the minimum for every pair at once. Cancellation of the initial term excludes only a finite union of proper linear subspaces over the infinite field \(k\). For \(r=1\) take \(y=0\).
+
+Interpolate the values \(x(\sigma)\) at the points \(y(\sigma)\) and multiply the coefficients by \(\Delta(y)\). All denominators cancel in the polynomial formulas. The coefficients and \(\Delta(y)\) are fixed by \(\Gamma\), hence belong to \(P\) by Lemma~\ref{0FIX}. The two composite identities follow from the polynomial identities for the Vandermonde matrix and its adjugate, using Lemma~\ref{CEVA} for the identity on \(W_F\).
+\endentry
+
+\entry{CPFD}{Proposition}{Three formulas for the arithmetic representation}
+\uses{CSEP CISO 0LIN CTWR}
+\related{CARP CVAL CRES}
+\keywords{arithmetic representation perfectoidization absolute integral closure functions fixed points}
+Let \(J\subset F\) and \(P_0\subset F^+\) be as in Construction~\ref{CARP}. Write \(P=\widehat{P_0}_p\), \(\Gamma=\operatorname{Aut}_{P_0}(F^+)\) and \(I=\operatorname{Hom}_{J\text{-alg}}(F,F^+)\). Evaluation and the comparison of equivariant functions with completed tensors give natural isomorphisms of discrete continuous representations of \(F\)
+\[
+ \begin{aligned}
+  (P\otimes_J F)_{\pfd}\widehat\otimes_P\ell_J
+     &\xrightarrow{\ \sim\ }
+       \operatorname{Map}_\Gamma(I,\widehat{F^+}_p)
+                      \widehat\otimes_P\ell_J\\
+     &\xrightarrow{\ \sim\ }
+       \operatorname{Map}_\Gamma(I,F^+\widehat\otimes_{P_0}\ell_J)
+       =M_F .
+ \end{aligned}
+\]
+The completed tensor product is Definition~\ref{CTEN}.
+
+\proof{proof}{Proof}
+Put \(\n=\m_J\). At precision \(b\) consider the two homomorphisms of \(P\)-algebras
+\[
+ (P\otimes_J F)_{\pfd}\longrightarrow
+ \operatorname{Map}_\Gamma(I,\widehat{F^+}_p)
+ \longrightarrow B_{F,b}
+\]
+of Lemmas~\ref{CEVA} and~\ref{CISO}. Reduce all three terms modulo \(\n^b\). Use a single \(y\) of Lemma~\ref{CSEP} and its images to interpolate in each term. The free module of coefficients is \((P/\n^b P)^{\oplus[F:J]}\) in each case by Lemma~\ref{0FIX}. The interpolation maps commute with both homomorphisms by the polynomial formulas of Lemma~\ref{0LIN}.
+
+For either arrow interpolate in the target and evaluate in the source. This gives a reverse map with both composites multiplication by \(\Delta(y)\). Its order can be arbitrarily small. The kernel and cokernel of the arrow therefore have normalized length zero by Lemma~\ref{0ORD}. Proposition~\ref{CTWR} makes both arrows isomorphisms after realization. Apply Lemma~\ref{CISO} to the last term and pass to the inverse limit in \(b\).
+
+\para{Remark}
+The assertion is about the completed tensors. It gives no identification of the two algebras before applying the functor.
+\endentry

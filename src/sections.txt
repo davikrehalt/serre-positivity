@@ -35,3 +35,9 @@ dimension
 representations
 arithmetic
 continuous-intersection
+scalar-ideals
+valuation-lines
+fundamental
+perfectoid-model
+alterations
+tangent-cones

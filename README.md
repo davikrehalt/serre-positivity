@@ -20,6 +20,9 @@ The main proof starts with two complementary prime quotients in positive residue
 | --- | --- | --- |
 | [`0PSC`](https://davikrehalt.github.io/serre-positivity/#0PSC) | Positivity by integration | [The main proof](src/sections/positive.tex) |
 | [`CNUM`](https://davikrehalt.github.io/serre-positivity/#CNUM) | [Continuous representations](https://davikrehalt.github.io/serre-positivity/#representations) and [their proof map](https://davikrehalt.github.io/serre-positivity/#map/CNUM) | [Supported descent](src/sections/continuous-intersection.tex) |
+| [`CARP`](https://davikrehalt.github.io/serre-positivity/#CARP) | The representation from an absolute integral closure | [Equivariant functions](src/sections/arithmetic.tex) |
+| [`CPOS`](https://davikrehalt.github.io/serre-positivity/#CPOS) | [Comparison before pairing](https://davikrehalt.github.io/serre-positivity/#map/CPOS) | [The class on a finite cover](src/sections/fundamental.tex) |
+| [`LPOS`](https://davikrehalt.github.io/serre-positivity/#LPOS) | [Lau’s proof by alterations](https://davikrehalt.github.io/serre-positivity/#alterations) and [its map](https://davikrehalt.github.io/serre-positivity/#map/LPOS) | [Gabber’s formula](src/sections/alterations.tex) and [tangent cones](src/sections/tangent-cones.tex) |
 | [`0TOR`](https://davikrehalt.github.io/serre-positivity/#0TOR) | Vanishing of higher Tor | [Concentration in degree zero](src/sections/concentration.tex) |
 | [`0TOP`](https://davikrehalt.github.io/serre-positivity/#0TOP) | The second comparison | [Comparison in the two factors](src/sections/transport.tex) |
 | [`0DIA`](https://davikrehalt.github.io/serre-positivity/#0DIA) | Base change of the relative Fontaine map | [Relative Witt vectors](src/sections/diagonal.tex) |

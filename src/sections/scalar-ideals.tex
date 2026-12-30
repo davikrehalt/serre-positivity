@@ -1,0 +1,240 @@
+\section{scalar-ideals}{Scalar ideals on the representation}
+
+\entry{CSTG}{Lemma}{Restriction to a finite root stage}
+\uses{CCRK CCOH CRED 0ORD}
+\related{CROT CARP}
+\keywords{parameter tower flatness small scalar kernel cokernel normalized order}
+Let \((J,\n,k)\), the parameter rings \(J_j\) and \(P_0=\bigcup_j J_j\) be as in Construction~\ref{CROT}. Write \(d=\dim J\). Suppose \(M\) is a finite projective right \(S_J\)-module of dimension \(r\) with a commuting left \(P_0\)-action extending that of \(J\). Over \(S_{J_j}\) it is finite projective of dimension \(r/p^{jd}\).
+
+Put \(M_b=M/\n^b M\). For a scalar \(u\in P_0\) of normalized order \(v(u)<1\) as in Lemma~\ref{0ORD}, and closed right submodules \(W\subset V\subset M_b\) preserved by \(u\), one has
+\[
+ \ell_{\mathrm c}(\ker(u|_{V/W}))
+ =\ell_{\mathrm c}(\coker(u|_{V/W}))
+ \le r\ell_J(J/\n^b)v(u).
+\]
+
+\proof{proof}{Proof}
+The \(J_j\)-action gives a module over \(S_{J_j}\) by Proposition~\ref{CEXT}. Apply Proposition~\ref{CCRK} to \(J\subset J_j\), or take \(M=0\) separately. Over \(S_{J_j}\) the module is thus finite projective by Proposition~\ref{CCOH} and Lemma~\ref{CRED}. For any finite length discrete \(J_j\)-module \(V'\), composition series give
+\[
+ \ell_{\mathrm c}(V'\otimes_{J_j} M)=
+ \ell_{J_j}(V')\delta_{J_j}(M).
+\]
+Take \(V'=J_j/\n J_j\) of length \(p^{jd}\). The left side is \(r\), giving the dimension.
+
+For \(u\in J_j\) take \(V'=J_j/(\n^b,u)J_j\) and use Lemma~\ref{0ORD}. Kernel and cokernel lengths agree for every endomorphism here by additivity and finiteness. Passing to \(V\) decreases the kernel bound, and passing from \(V\) to \(V/W\) decreases the cokernel bound.
+\endentry
+
+\entry{CLIM}{Lemma}{Closed submodules at all precisions}
+\uses{CINS CCOM}
+\related{CIDS CDIV}
+\keywords{inverse limit closed images row maps compactness}
+Let \(J\) be complete Noetherian local with maximal ideal \(\n\). Give a finite projective right \(S_J\)-module \(M\) the inverse limit topology of the cyclic length metrics on \(M/\n^b M\). A decreasing sequence of nonempty cosets of closed submodules has nonempty intersection. A homomorphism between such finite projectives, or a reduction map to a finite precision, carries closed submodules to closed submodules and commutes with decreasing countable intersections.
+
+\proof{proof}{Proof}
+For a closed coset take the closures of its projections at each level. The transition maps on these cosets are surjective, since the images are closed by Proposition~\ref{CCOM} and contain the dense projected cosets. The given coset is the inverse limit by closedness. Now intersect a decreasing sequence levelwise. These intersections are nonempty by Lemma~\ref{CINS} and transition maps remain surjective by applying the same lemma to the fibers. Taking the inverse limit proves the first assertion.
+
+For a map and a closed submodule, the finite level images are closed by Proposition~\ref{CCOM}. Membership in their inverse limit gives nonempty decreasing cosets of lifts at all precisions. The first assertion gives an actual lift. The same argument in the fiber over a fixed target element proves compatibility with intersections.
+\endentry
+
+\entry{CIDS}{Construction}{Modules attached to scalar ideals}
+\uses{CSTG CLIM}
+\related{CDIV CCAN CFIN CMUL}
+\keywords{integral closure ideals scalar action arithmetic module}
+Let \((J,\n,k)\) and \(P_0\) be as in Construction~\ref{CROT}. Let \(M\) be finite projective over \(S_J\) with a commuting \(P_0\)-action over \(J\), for instance \(M_T\) of Construction~\ref{CARP}. Give it the topology of Lemma~\ref{CLIM}. For an ideal \(W\subseteq J\) containing a power of \(\n\), and then for an arbitrary nonzero ideal \(H\subseteq J\), put
+\[
+ M(W)=\operatorname{cl}\left(\sum_{j\ge0}\overline{WJ_j}\,M\right),
+ \qquad
+ M(H)=\bigcap_{a\ge1} M(H+\n^a).
+\]
+The bar denotes integral closure of an ideal in \(J_j\). The definitions agree for \(W\) containing a power of \(\n\). Every \(M(H)\) is a closed \(P_0\)-stable right submodule. Write \(M(H)_b\) for its image in \(M_b=M/\n^bM\). Multiplication at a common stage gives \(I M(H)\subseteq M(IH)\) for nonzero scalar ideals \(I,H\).
+
+\para{Finite precision}
+On discrete \(P_0/\n^b P_0\)-modules the functor
+\[
+ V\longmapsto (V\otimes_{P_0} M_b)^{\mathrm{sep}}
+\]
+is exact. Indeed \(M_b\) is flat over each \(J_j/\n^b J_j\) by Lemma~\ref{CSTG} and Proposition~\ref{CEXT}. Apply the finite relations criterion and Proposition~\ref{CCOM}. For \(W\supseteq\n^b\), the ideal \((\bigcup_j\overline{WJ_j})/\n^b P_0\) is sent to \(M(W)_b\), since completion of a submodule inside a complete module gives its closure. If \(W\) contains \(\n^a\) with \(a>b\), compute first at \(a\) and then take the image at \(b\).
+\endentry
+
+\entry{CRTP}{Lemma}{Approximation of a primary ideal by a power}
+\uses{0PWR 0SCL}
+\related{CDIV}
+\keywords{integral closure Briancon Skoda parameters powers finite stages}
+Let \((J,\n,k)\) and \(J_j\) be as in Construction~\ref{CROT}. Let \(W=(f_1,\ldots,f_h)\) contain \(x_1^c\), with \(x_1^c\) included in the list, and suppose \(W\) contains a power of \(\n\). Set \(\xi=p^{1/p}\) in mixed characteristic and \(\xi=0\) in characteristic \(p\). For any \(q=p^j>1\) there exist \(u_1,\ldots,u_h\) in some common stage such that, writing \(U=(u_1,\ldots,u_h)\), in that and every later stage \(J_m\),
+\[
+ \overline{U^q}=\overline{WJ_m},\qquad
+ f_i-u_i^q\in\xi\,\overline{WJ_m}.
+\]
+For generators that are powers of parameters one may take exact roots.
+
+\proof{proof}{Proof}
+In characteristic \(p\) take exact roots. In mixed characteristic \(x_1=p\). Apply Lemma~\ref{0PWR} with cutoff \(c\). For any real valuation \(w\) nonnegative on \(J_m\), extended to the tower, with \(w(p)=1\), the errors have value at least \(1/p+\min(c,w(f_i))\). In particular \(w(U^q)=w(W)\). At the prime generated by the root of \(p\) this bound gives divisibility of each error by \(\xi\). Indeed \(\xi\) is a power of that prime element. At valuations with \(w(p)=0\) both ideals have value zero and \(\xi\) is a unit. The assertions follow by the valuative criterion for integral closure \cite[Chs.~6 and 10]{HS}.
+\endentry
+
+\entry{CDIV}{Lemma}{Division on the continuous representation}
+\uses{CIDS CRTP CSTG CLIM}
+\related{CCAN CKOS}
+\keywords{division Skoda integral closure Koszul two generators}
+Let \(M\) be a finite projective right \(S_J\)-module with the action of the parameter tower of Construction~\ref{CIDS}. For nonzero ideals \(H,I\subseteq J\), with \(I=(f_1,\ldots,f_l)\),
+\[
+                   M(HI^l)=I M(HI^{l-1}).
+\]
+
+\proof{proof}{Proof}
+The inclusion from right to left follows from multiplication. Suppose \(I\) is proper. Fix a precision \(b\) and, for \(q=p^j\), put
+\[
+ Z_q=(x_1^{bq},\ldots,x_d^{bq}),\qquad I'=I+Z_q,\qquad H'=H+Z_q,
+ \quad d=\dim J.
+\]
+Use Lemma~\ref{CRTP} for \(I'\) and \(H'\) with the displayed extra generators, using \(1\) for the unit ideal. Denote the root ideals by \(U_I,U_H\). Their product \(U=U_H U_I^l\) has a generating list of length \(m\) independent of \(q\). Form \(\beta\in U\) from the approximate root of a fixed nonzero generator of \(H\) and \(l\) copies of the approximate root of a fixed nonzero \(f_i\). Then \(v(\beta)=O(1/q)\) by the order valuation, since the cutoff \(bq\) eventually exceeds both orders.
+
+For \(q\ge m\), in every sufficiently late regular stage \(J_n\), the Briançon–Skoda theorem \cite[Thm.~13.3.3]{HS} gives
+\[
+ \beta^{m-1}\overline{H'(I')^lJ_n}
+   =\beta^{m-1}\overline{U^q}
+   \subseteq\beta^{m-1}U^{q-m+1}\subseteq U^q .
+\]
+A monomial of degree \(lq\) in the generators of \(U_I\) either has an extra factor \(x_s^b\) or contains \(u_i^q\) for one of the \(l\) original generators. The extra factor vanishes at precision \(b\). In the other case replace \(u_i^q\) by \(f_i\) plus an error in \(\xi\overline{I'J_n}\). The remaining product, including the \(H'\)-factor, lies in \(\overline{H'(I')^{l-1}J_n}\). Pass to closed spans to get
+\[
+ \begin{aligned}
+ \beta^{m-1}M(H'(I')^l)_b
+ \ \subseteq\ & I M(H'(I')^{l-1})_b\\
+ &+\xi M(H'(I')^l)_b .
+ \end{aligned}
+\]
+The quotient by the first summand is killed by \(\beta^{(m-1)pb}\), since \(\xi^{pb}=0\) at this precision. Its length tends to zero by Lemma~\ref{CSTG}.
+
+Fix \(a\). For all large \(q\), \(H'(I')^{l-1}\subseteq HI^{l-1}+\n^a\). Thus the image of \(M(HI^l)_b\) modulo \(I M(HI^{l-1}+\n^a)_b\) has length zero. It is closed, hence zero by Proposition~\ref{CCOM}. Intersect over \(a\), then over \(b\), applying Lemma~\ref{CLIM} to the row of generators of \(I\).
+\endentry
+
+\entry{CCAN}{Lemma}{Cancellation of a scalar ideal}
+\uses{CDIV CIDS}
+\related{CKOS CSEC}
+\keywords{valuative criterion Rees valuations colon closure}
+Let \((J,\n,k)\) and \(M\) satisfy Construction~\ref{CIDS}. For nonzero ideals \(I,H\subseteq J\),
+\[
+ \{z\in\Frac J\otimes_J M: Iz\subseteq M(IH)\}=M(H).
+\]
+
+\proof{proof}{Proof}
+By Lemma~\ref{CDIV}, \(M(sH)=sM(H)\) for \(0\ne s\in J\). Multiplying by a common denominator and replacing \(H\) by \(sH\) reduces to \(z\in M\). The case \(H=J\) is then immediate.
+
+Fix \(b\) and put \(V=H+\n^b\). Choose \(a\ge b\) such that \(a w(\n)\ge w(I)+w(V)\) for all Rees valuations \(w\) of \(V\). These are finitely many and centered at \(\n\) since \(V\) is primary to \(\n\). We claim that for every stage
+\[
+          (\overline{(IH+\n^a)J_j}:I)\subseteq\overline{VJ_j}.
+\]
+An element on the left has value at least \(w(V)\) at every extension of every indicated \(w\). The coefficient of index \(i\) of its characteristic polynomial over \(J\) therefore has value at least \(i w(V)\), by taking the conjugates with their multiplicities. It belongs to \(\overline{V^i}\) by the Rees criterion \cite[Ch.~10]{HS}. Testing the characteristic equation at any valuation on \(J_j\) proves the claim.
+
+Reduce modulo \(\n^a\). The colon is the kernel of the column of generators of \(I\) with targets the quotients by the indicated integral closure. Pass to the union and apply the exact functor of Construction~\ref{CIDS}. It follows that \(z\in M(V)\), since \(\n^aM\subset M(V)\). Intersect over \(b\). The converse is multiplication.
+\endentry
+
+\entry{CFIN}{Lemma}{A finite precision for the first quotient}
+\uses{CIDS CSTG CLIM}
+\related{CPER}
+\keywords{finite projective first quotient Rees valuations closed images}
+Let \((J,\n,k)\) and \(M\) satisfy Construction~\ref{CIDS}. For each nonzero ideal \(H\subseteq J\) there exists \(c\ge1\) such that
+\[
+ M(H)\cap\n^c M\subseteq M(\n H).
+\]
+Consequently \(M(H)/M(\n H)\) is finite projective over \(S_k\).
+
+\proof{proof}{Proof}
+Write \(I=\n H\). Choose \(c\) with \(c w(\n)\ge w(I)\) at all Rees valuations of \(I\) positive on \(\n\). For every \(l\ge1\) this gives
+\[
+ H^l\cap\n^{cl}\subseteq\overline{I^l},
+\]
+since \(w(H)=w(I)\) when \(w(\n)=0\). The inclusion extends to every \(J_j\) by flatness.
+
+Fix \(b\ge c\), take \(q>1\) a power of \(p\), and set \(a=b^2q\). In each stage containing \(x_1^{1/q}\) one has
+\[
+ x_1^{1/q}\big(\overline{(H+\n^a)J_j}\cap\n^c J_j\big)
+ \subseteq\overline{(I+\n^b)J_j}.
+\]
+Indeed if \(z\) belongs to the intersection, its monic integral equation gives a fixed \(h\ge0\) with
+\[
+ z^{aN+h}\in (H+\n^a)^{aN}J_j
+       \subseteq H^{(a-b)N}J_j+\n^{abN}J_j
+ \quad(N\ge1).
+\]
+The first component of such a decomposition belongs to \(\n^{c(a-b)N}J_j\) by subtraction, hence to \(\overline{I^{(a-b)N}J_j}\). Testing the sum at an arbitrary nonnegative real valuation \(w\) and letting \(N\) increase gives
+\[
+ w(z)\ge(1-b/a)w(I+\n^b).
+\]
+The deficit is at most \(w(\n)/q\), supplied by \(x_1^{1/q}\). This proves the inclusion.
+
+Transfer it at precision \(a\) by Construction~\ref{CIDS}. The image of \(M(H)\cap\n^cM\) modulo \(M(I+\n^b)\) is killed by \(x_1^{1/q}\) for all \(q\). It is a closed subquotient at precision \(b\) by Lemma~\ref{CLIM}, so it vanishes by Lemma~\ref{CSTG} and Proposition~\ref{CCOM}. Intersect over \(b\). Thus \(M(H)/M(I)\simeq M(H)_c/M(I)_c\). The latter is complete of finite length and killed by \(\n\). Apply Proposition~\ref{CCOM}.
+\endentry
+
+\entry{CMUL}{Lemma}{Multiplication by elements integral over an ideal}
+\uses{CISO 0LIN 0SEP CIDS CSTG}
+\related{CSEC}
+\keywords{integral dependence multiplication scalar twist}
+Let \(J\subset T\) and \(M_T\) be as in Construction~\ref{CARP}. For each nonzero \(H\subseteq J\) use \(M_T(H)\) of Construction~\ref{CIDS} with the parameter root action on the values of the functions. If \(I\subseteq J\) is a nonzero ideal, then
+\[
+             \overline{IT}\,M_T(H)\subseteq M_T(IH).
+\]
+
+\proof{proof}{Proof}
+Fix \(t\in\overline{IT}\). We first prove \(t M_T\subseteq M_T(I)\). Fix \(a\ge1\), and let \(c\ge a\). Compute \(M_T/\n^c M_T\) by Lemma~\ref{CISO} with the ring of functions \(B_{T,c}\). For \(z\in B_{T,c}\) interpolate \(tz\) at \(y\in B_{T,c}\) of discriminant \(\Delta\). This gives
+\[
+ \Delta\,t z=\sum_{l=0}^{[T:J]-1} b_l y^l,\qquad
+ b_l\in P_0/p^cP_0 .
+\]
+By the adjugate formula in Lemma~\ref{0LIN}, \(b_l\) in \(J^+/p^cJ^+\) is a linear combination of the values \(\sigma(t)z(\sigma)\). Each \(\sigma(t)\) belongs to \(\overline{IJ^+}\). Consequently any lift of \(b_l\bmod p^c\) to \(P_0\) belongs to \(\overline{(I+\n^a)J^+}\). In a stage \(J_j\) containing the lift it belongs to \(\overline{(I+\n^a)J_j}\). Here integral closure of an ideal contracts under an injective integral extension, by transitivity applied to the Rees algebras.
+
+The vectors \(z\otimes 1\) span a dense submodule of \(M_{T,c}=M_T/\n^c M_T\). Thus \(\Delta t M_{T,c}\subseteq M_T(I+\n^a)_c\). The order of \(\Delta\) can be arbitrarily small by Lemma~\ref{0SEP}. The image of \(tM_{T,c}\) in the quotient is closed and stable under \(P_0\). Apply Lemma~\ref{CSTG} and Proposition~\ref{CCOM}. This gives the desired inclusion first at each \(c\ge a\), and then after intersection over \(a\).
+
+The actions of \(t\) and \(P_0\) commute. At each common stage the product of the integral closures of \(HJ_j+\n^aJ_j\) and \(IJ_j+\n^aJ_j\) lies in the integral closure of \((IH+\n^a)J_j\). Taking closed spans and intersecting proves the assertion for \(H\).
+\endentry
+
+\entry{CKOS}{Lemma}{Exactness of the twisted Koszul chain complex}
+\uses{CDIV CCAN}
+\related{CPER CSEC}
+\keywords{Koszul twisted list ideals tournament homotopy square}
+Let \(M\) have the action of the tower in Construction~\ref{CIDS}. Let \(H,I\subseteq J\) be nonzero ideals and \(I=(f_1,\ldots,f_l)\), with each \(f_i\ne0\). The following chain complex of right \(S_J\)-modules is exact. Its term in cohomological degree \(j\), \(0\le j\le l\), and differential are
+\[
+ M(HI^j)\otimes_J\bigwedge^j J^l,\qquad
+ d(v)=\left(\sum_i f_i e_i\right)\wedge v .
+\]
+
+\proof{proof}{Proof}
+One generator gives the principal identity of Lemma~\ref{CDIV}. For \(I=(a,b)\) the sequence is
+\[
+ 0\to M(H)\xrightarrow{(a,b)} M(HI)^{\oplus 2}
+        \xrightarrow{(-b,a)}M(HI^2)\to0 .
+\]
+The first map is injective by flatness over \(J\). The last is surjective by Lemma~\ref{CDIV}. A pair in the middle kernel has the form \((az,bz)\) in \(\Frac J\otimes_J M\). Lemma~\ref{CCAN} puts \(z\) in \(M(H)\).
+
+\para{Passage from pairs to all lists}
+Use the category of nonzero ideals \(H\) of \(J\) with arrows \(H\to H'\) the scalars \(s\in J\) such that \(sH\subseteq H'\). For an ideal \(D\ne0\), denote by \(S_D\) precomposition with \(H\mapsto DH\). The displayed chain complexes form a diagram \(C\) in the derived category of right \(S_J\)-modules. All scalars act by actual multiplication. They define the diagram since \(s M(H)\subseteq M(sH)\) for \(s\ne0\).
+
+For each \(D=(a,b)\) with nonzero entries the square
+\[
+ \begin{matrix}
+ C &\xrightarrow{a}& S_D C\\
+ {\scriptstyle b}\downarrow &&\downarrow{\scriptstyle b}\\
+ S_D C&\xrightarrow{a}& S_D^2 C
+ \end{matrix}
+\]
+is bicartesian, by the two-generator assertion on every term. Each \(f_i:C\to S_I C\) is nullhomotopic. Contraction by \(e_i^\vee\) is the specified chain homotopy, natural in \(H\).
+
+We use the following observation for a diagram with these squares. Take a finite list of pairs \(D_j=(a_j,b_j)\). If every product selecting one entry from each pair acts nullhomotopically to the shift by \(\prod_j D_j\), the diagram is zero. Induct on the number of pairs, the empty product being the identity. Take the cofiber of the first \(a_j\) to its shift. Multiplication by the corresponding \(b_j\) on that cofiber is an equivalence by the square. The remaining products act nullhomotopically there, since the nullhomotopies for their products with \(b_j\) are homotopies of diagrams and pass to the cofiber. Induction kills the cofiber. Now the first \(a_j\) acts by an equivalence on the original diagram, and induction applies again.
+
+For \(l\ge2\) use all pairs \((f_i,f_j)\) with \(i<j\), and write \(D\) for their product ideal. For each product \(u\) of choices orient the edge from the chosen index to the other. A vertex \(i\) of maximal outdegree reaches every vertex in at most two steps. Otherwise a missed vertex would point to \(i\) and all its outgoing neighbors. Reversing the choices along a path from \(i\) to \(j\) shows that \(u f_j/f_i\in D\). Thus \(u/f_i\in J\) carries \(I\) into \(D\), and the map for \(u\) factors through \(f_i:C\to S_I C\) with the contraction homotopy above. The observation proves exactness.
+\endentry
+
+\entry{CPER}{Proposition}{Perfectness of all scalar twists}
+\uses{CKOS CFIN CCOM CRED}
+\related{CSEC CGLB}
+\keywords{ideal Koszul fiber residue perfection perfectness}
+Let \(J\) be a complete regular local ring as in Construction~\ref{CROT}, with maximal ideal \(\n\) and residue field \(k\). Give the finite projective right \(S_J\)-module \(M\) a commuting \(P_0\)-action extending that of \(J\). For every nonzero ideal \(H\subseteq J\) the module \(M(H)\) of Construction~\ref{CIDS} is perfect over \(S_J\).
+
+\proof{proof}{Proof}
+The module \(M(H)\) is the inverse limit of its images at finite precisions, with surjective transitions, by Lemma~\ref{CLIM}. It is therefore derived \(\n\)-complete.
+
+Let \(x_1,\ldots,x_d\) be regular parameters of \(J\). Use exterior multiplication by the parameter vector in the Koszul resolution of \(k\), placing exterior degree \(j\) in cohomological degree \(j-d\). After tensoring with \(M(H)\), the subchain complex with coefficients \(M(H\n^j)\) is exact by Lemma~\ref{CKOS}. Thus \(M(H)\Lot_J k\), on restriction to \(S_J\), is represented by the quotient chain complex with terms
+\[
+ \frac{M(H)}{M(H\n^j)}\otimes_J\bigwedge^j J^d,\qquad 0\le j\le d .
+\]
+Filter each coefficient by the intermediate \(M(H\n^i)\). The successive quotients are finite projective over \(S_k\) by Lemma~\ref{CFIN}. Proposition~\ref{CCOM} gives finite complete homology, and the residue homology is killed by \(\n\). It is thus finite projective over \(S_k\). Apply Lemma~\ref{CRED}.
+\endentry

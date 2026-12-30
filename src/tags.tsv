@@ -356,12 +356,59 @@ CCRK	Proposition	The Cohen–Macaulay condition is intrinsic
 CCMP	Theorem	Proper intersection of Cohen–Macaulay continuous representations	
 CROT	Construction	The action of parameter roots on a line	
 CTWR	Proposition	Realization of normalized length	
-CARP	Construction	The representation attached to a finite domain	
-CISO	Lemma	Independence of the precision of the functions	
+CTEN	Definition	Tensoring with the continuous line	
+CARP	Construction	The arithmetic representation	
+CFIX	Lemma	Fixed vectors and separated completion	
+CTRC	Lemma	A trace of arbitrarily small order	
+CINV	Proposition	Exactness of fixed vectors after realization	
+CSET	Theorem	Finite sets give free continuous modules	
 CFRE	Theorem	A continuous Cohen–Macaulay representation	
+CLRG	Example	The whole absolute integral closure has infinite rank	
+CISO	Lemma	Computing the representation at finite precision	
 CVAL	Proposition	The length function of the representation	
 CCOV	Construction	Passing to a normal cover	
 CTST	Theorem	Testing a representation by supported perfect modules	
 CPAI	Proposition	The intersection pairing	
 CTWO	Proposition	Removing the two representations	
 CNUM	Theorem	Positivity by continuous representations	
+CSTG	Lemma	Restriction to a finite root stage	
+CLIM	Lemma	Closed submodules at all precisions	
+CIDS	Construction	Modules attached to scalar ideals	
+CRTP	Lemma	Approximation of a primary ideal by a power	
+CDIV	Lemma	Division on the continuous representation	
+CCAN	Lemma	Cancellation of a scalar ideal	
+CFIN	Lemma	A finite precision for the first quotient	
+CMUL	Lemma	Multiplication by elements integral over an ideal	
+CKOS	Lemma	Exactness of the twisted Koszul chain complex	
+CPER	Proposition	Perfectness of all scalar twists	
+CSPA	Definition	The integral sheaf on a valuation space	
+CCHT	Lemma	Sections on a chart	
+CNOR	Lemma	A scalar ideal for a finite cover	
+CVEC	Lemma	Coherence on the valuation space	
+CGEN	Proposition	Generation by scalar lines	
+CSHE	Construction	Extending the arithmetic representation to valuations	
+CSEC	Lemma	Sections of scalar twists	
+CACY	Proposition	Acyclicity of scalar twists	
+CGLB	Theorem	A functor on perfect sheaves with continuous values	
+CACT	Lemma	Two actions on a perfect sheaf	
+CCLS	Theorem	The full class on a normal cover	
+CPOS	Corollary	Positivity from the class on a cover	
+CSQR	Lemma	A square of summable errors	
+CRES	Theorem	Restriction along a finite cover	
+CFUN	Theorem	A continuous representative of the fundamental class	
+CGEO	Corollary	The intersection of the two arithmetic representations	
+CEVA	Lemma	Detection by the embeddings	
+CSEP	Lemma	Comparison with a free module	
+CPFD	Proposition	Three formulas for the arithmetic representation	
+LAPP	Input	Geometric approximation	
+LDEF	Lemma	Specialization to the normal cone	
+LGEN	Lemma	Evaluation at the generic section	
+LALT	Construction	The normal bundle and the special fiber	
+LGAB	Theorem	Gabber’s generic-fiber formula	
+LLIN	Lemma	The normal line over the exceptional fiber	
+LLFT	Lemma	Lifting the section of the normal bundle	
+LDOM	Proposition	Lau’s criterion for positivity	
+LSYM	Lemma	Moving one tangent space by a permutation	
+LCOV	Proposition	A regular symmetric cover	
+LPOS	Theorem	Serre positivity by alterations	
+LEXM	Example	Two curves with a common tangent	

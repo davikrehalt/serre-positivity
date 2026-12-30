@@ -1,0 +1,174 @@
+\section{fundamental}{The class before intersection}
+
+\entry{CACT}{Lemma}{Two actions on a perfect sheaf}
+\uses{CVEC 0ORB}
+\related{CCLS}
+\keywords{graph ideals two actions Postnikov filtration averaging}
+Let \(J\) be a Noetherian normal domain, \(T\) its finite integral closure in a Galois extension with group \(G\), and \(X=\operatorname{Spa}(\Frac T,T)\) with \(\mathcal O=\mathcal O_X^+\). Write \(\mathcal C\) for the stable \(\infty\)-category of perfect \(\mathcal O\)-modules equipped with one \(J\)-linear \(T\)-action. For \(\mathscr W\in\mathcal C\), write \(\beta\) for this action and \(\alpha\) for multiplication through \(T\to\mathcal O\). Then in \(K_0(\mathcal C)\),
+\[
+ \sum_{g\in G}[\mathscr W_{\alpha\circ g}]
+  =\sum_{g\in G}[\mathscr W_{\beta\circ g}].
+\]
+The subscript specifies the single action retained on the underlying sheaf.
+
+\proof{proof}{Proof}
+The two actions together give an action of \(T\Lot_J T\). Take the finite Postnikov filtration with this action. Its layers are perfect after forgetting the action by Lemma~\ref{CVEC}. On each homology sheaf the actions factor through the ordinary ring \(T\otimes_J T\).
+
+Let \(I_g\) be the kernel of \(T\otimes_J T\to T\), \(s\otimes t\mapsto s g(t)\). The product of all \(I_g\) lies in every prime by Lemma~\ref{0ORB} since \(J=T^G\). It is nilpotent by Noetherianity. On each homology sheaf take successive images under the ideals \(I_g\), cycling through \(G\) until zero. They are coherent by finite generation and Lemma~\ref{CVEC}. Each subquotient is annihilated by some \(I_g\). On it \(\beta=\alpha\circ g\), so the two sums coincide by reindexing. Additivity on the two filtrations proves the formula.
+\endentry
+
+\entry{CCLS}{Theorem}{The full class on a normal cover}
+\uses{CACT CGLB CFRE}
+\related{CTST CRES CFUN}
+\keywords{full K0 integral annihilator valuation cover regular representation}
+Let \(J\) be a complete regular local ring as in Construction~\ref{0TWR}, with compatible parameter roots. Let \(T\) be its normalization in a finite Galois extension of degree \(r\). For the arithmetic representation of Construction~\ref{CARP},
+\[
+ r^2\big([M_T]-[\ell_T]\big)=0
+ \quad\text{in } K_0(\operatorname{Rep}_{\mathrm c}(T)).
+\]
+Here \(\ell_T=T\Lot_J S_J\) has its regular \(T\)-action. The group is formed before any pairing or quotient by numerical equivalence.
+
+\proof{proof}{Proof}
+On \(X=\operatorname{Spa}(\Frac T,T)\), with \(\mathcal O=\mathcal O_X^+\), take
+\[
+ \mathscr W=\mathcal O\Lot_J T .
+\]
+This is perfect since \(J\) is regular and \(T\) is finite. Give it the action \(\alpha\) through \(\mathcal O\) and the action \(\beta\) by multiplication on the second factor.
+
+Apply Lemma~\ref{CACT} and then the functor \(\Phi\) of Theorem~\ref{CGLB} with the retained \(T\)-action. The target is \(\operatorname{Rep}_{\mathrm c}(T)\) by Definition~\ref{CREP}. For \(\alpha\), the second factor contributes \([T]=r[J]\) in \(K_0(\Perf(J))\). The first contributes \([M_T]\). Each twist of \(M_T\) is isomorphic to \(M_T\) via its semilinear action. Thus the sum has value \(r^2[M_T]\).
+
+For \(\beta\), the second factor passes through \(\Phi\) with its action by \(J\)-linearity and perfectness over \(J\). This gives \(T\Lot_J(M_T|_{S_J})\) with the regular action. Theorem~\ref{CFRE} identifies its class with \(r[\ell_T]\). Twisting this regular action gives an isomorphic object by applying the field automorphism to \(T\). The sum is \(r^2[\ell_T]\).
+
+\para{Remark}
+This proves equality over \(\Q\). The argument does not give an isomorphism of the representations, or cancellation of the integer \(r^2\) in the integral group.
+\endentry
+
+\entry{CPOS}{Corollary}{Positivity from the class on a cover}
+\uses{CCLS CPAI CCMP 0RNK}
+\related{CNUM CFUN CTWO}
+\keywords{alternative proof positivity by class before pairing normal cover}
+Let \(R\) be a complete regular local ring with algebraically closed residue field of characteristic \(p>0\). Let \(D,E\) be positive-dimensional domain quotients with \(D\otimes_R E\) Artinian and \(\dim D+\dim E=\dim R\). Then \(\chi_R(D,E)>0\).
+
+\proof{proof}{Proof}
+Choose \(T_F\) over \(F\) of generic degree \(a_F\) for \(F=D,E\) as in Construction~\ref{CCOV}. For each \(T_F\), Theorem~\ref{CCLS} gives \([M_{T_F}]=[\ell_{T_F}]\) in rational \(K_0\) of coherent continuous representations. Apply the pairing of Proposition~\ref{CPAI} over \(R\) to the two equalities. Theorem~\ref{CCMP} and Lemma~\ref{0RNK} give
+\[
+ \begin{aligned}
+ 0&<\ell_{\mathrm c}(M_{T_D}\boxtimes_R M_{T_E})\\
+  &=\chi_R(T_D,T_E)=a_Da_E\chi_R(D,E).
+ \end{aligned}
+\]
+
+\para{Remark}
+This route uses a calculation of classes on the valuation space in place of the supported descent theorem. No class comparison on \(D\) or \(E\) is needed for positivity.
+\endentry
+
+\entry{CSQR}{Lemma}{A square of summable errors}
+\uses{CSUM}
+\related{CRES}
+\keywords{summable total cofiber Grothendieck group double sequence homotopy}
+Let \(F\) be finite local over a complete regular local ring \(J\) with common residue field \(k\). Take \(A,B,C,D\) in \(\operatorname{Rep}_{\mathrm c}(F)\). For \(i,j\ge0\) suppose given commutative squares, including homotopies,
+\[
+ \begin{matrix}
+ A&\xrightarrow{u_i}&B\\
+ {\scriptstyle v_j}\downarrow&&\downarrow{\scriptstyle w_j}\\
+ C&\xrightarrow{s_i}&D .
+ \end{matrix}
+\]
+For each of the four sequences of arrows \(f_n\), assume
+\[
+ \sum_n\sum_l\delta\big(\pi_l(\operatorname{cofib}(f_n)\Lot_J k)\big)<\infty .
+\]
+Then \([A]-[B]-[C]+[D]=0\) in \(K_0(\operatorname{Rep}_{\mathrm c}(F))\).
+
+\proof{proof}{Proof}
+Write \(Q_{ij}\) for the total cofiber. It is the cofiber of the map of horizontal cofibers and also that of the map of vertical cofibers, using the given homotopy. Compute products in \(\operatorname{CMod}(F)\). The products of the individual edge cofibers are coherent by Proposition~\ref{CSUM}, since their residue degrees are bounded by those of the four fixed vertices and their shifts.
+
+Exactness of products gives
+\[
+ \left[\prod_{i\ge0}Q_{ii}\right]
+ =\left[\prod_{i\ge0}Q_{i,i+1}\right]
+ =\left[\prod_{i\ge0}Q_{i+1,i+1}\right].
+\]
+For the first equality both products are cofibers of maps from \(\prod_i\operatorname{cofib}(u_i)\) to \(\prod_i\operatorname{cofib}(s_i)\). For the second use the vertical cofibers with indices \(i+1\). In particular the three products are coherent. Splitting off \(Q_{00}\) gives \([Q_{00}]=0\), which is the required relation.
+\endentry
+
+\entry{CRES}{Theorem}{Restriction along a finite cover}
+\uses{CSEP CISO 0LIN CSTG CSQR}
+\related{CFUN CCLS}
+\keywords{degree identity normal closure relative interpolation full K theory}
+Let \(J\subset F\subset T\) be as in Construction~\ref{CCOV}, with \(T\) the integral closure in the chosen Galois extension. Use the same regular ring and roots for \(M_F,M_T\) of Construction~\ref{CARP}. Put \(a=[T:F]\). Then
+\[
+ a\big(a[M_F]-[M_T|_F]\big)=0
+ \quad\text{in } K_0(\operatorname{Rep}_{\mathrm c}(F)).
+\]
+
+\proof{proof}{Proof}
+Write \(M=M_F\), \(N=M_T|_F\), and \(H=\operatorname{Gal}(\Frac T/\Frac F)\), so \(|H|=a\). At each precision use the description by functions of Lemma~\ref{CISO}. Write \(\eta:M\to N\) for pullback of functions. It is fixed by \(H\). By Lemma~\ref{CSEP} choose \(y_i\in(P\otimes_J T)_{\pfd}\) of discriminant \(\Delta_i\) with \(v(\Delta_i)<2^{-i-1}\). View \(y_i\) as a function at every precision. Put
+\[
+ f_i:M^{\oplus a}\longrightarrow N,\qquad
+ (x_l)_{0\le l<a}\longmapsto\sum_l y_i^l\eta(x_l).
+\]
+At each precision the interpolation of Lemma~\ref{0LIN} supplies a reverse map, with both composites \(\Delta_i\). It is \(F\)-linear, since \(F\) acts by functions constant on each fiber of \(I_T\to I_F\). The formulas commute with reduction.
+
+For each \(i,j\) take the square
+\[
+ \begin{matrix}
+ M^{\oplus a^2}&\xrightarrow{u_i}&N^{\oplus a}\\
+ {\scriptstyle v_j}\downarrow&&\downarrow{\scriptstyle w_j}\\
+ N^{\oplus a}&\xrightarrow{s_i}&\displaystyle\bigoplus_{h\in H}N .
+ \end{matrix}
+\]
+On an array \((x_{lm})\), \(u_i\) applies \(f_i\) in the \(l\)-index, and \(v_j\) applies \(f_j\) in the \(m\)-index. Define the other two maps by
+\[
+ \begin{aligned}
+ w_j((z_m))_h &=\sum_m h(y_j)^m z_m,\\
+ s_i((z_l))_h &=\sum_l y_i^l h(z_l).
+ \end{aligned}
+\]
+Both composites have \(h\)-component \(\sum_{l,m}y_i^l h(y_j)^m\eta(x_{lm})\). These are maps of discrete modules over \(S_F\), so the equality specifies the homotopy.
+
+The matrix of \(w_j\) is Vandermonde. On evaluating at \(\sigma\in I_T\) its entries use the distinct embeddings \(\sigma\circ h\). Its determinant divides \(\Delta_j\) in the ring of equivariant functions. Indeed multiply the determinant by itself and the squared differences for the remaining pairs. This gives the full discriminant by a polynomial formula at every precision. Thus the adjugate gives a reverse map with composites \(\Delta_j\). Applying \(h^{-1}\) to the output in component \(h\) and reindexing turns \(s_i\) into \(w_i\).
+
+All vertices are free over \(S_J\). Their derived residues over \(J\) are therefore discrete. For each edge the kernel and cokernel on the residue are killed by the corresponding \(\Delta\) and are subquotients of finite sums of the residue representations. The maps commute with \(P_0\), including the \(H\)-actions. Lemma~\ref{CSTG} bounds each dimension by a fixed constant times \(v(\Delta)\) using a representative modulo \(\n\). Apply Lemma~\ref{CSQR}. The resulting relation is \(a^2[M]-2a[N]+a[N]=0\).
+\endentry
+
+\entry{CFUN}{Theorem}{A continuous representative of the fundamental class}
+\uses{CCLS CRES CREP}
+\related{CNUM CPOS CGEO}
+\keywords{Kurano Ohta singular Riemann Roch mu fundamental class Chow G0 rational K0}
+Let \(F\) be a complete Noetherian local domain of positive dimension with algebraically closed residue field of characteristic \(p>0\). Choose \(J\subset F\subset T\) and parameter roots as in Construction~\ref{CCOV}. Write \(a=[T:F]\). With \(\operatorname{ext}_F(V)=V\Lot_F S_F\), one has
+\[
+ [M_F]=\operatorname{ext}_F(\mu_F)
+ \quad\text{in } K_0(\operatorname{Rep}_{\mathrm c}(F))_{\Q},
+ \qquad
+ \mu_F=\frac{[T|_F]}{a}\in G_0(F)_{\Q}.
+\]
+Here \(G_0(F)=K_0(\operatorname{Coh}(F))\). The class \(\mu_F\) is the fundamental class, the inverse image of the top cycle \([\Spec F]\) under singular Riemann–Roch \cite[Remark~8(2)]{KurO}.
+
+\proof{proof}{Proof}
+Restriction along \(F\to T\) is exact on coherent continuous representations since both restrictions to the common \(S_J\) are unchanged. Restrict Theorem~\ref{CCLS} to \(F\) and divide rationally. By Theorem~\ref{CRES} and finite change of scalars,
+\[
+ a[M_F]=[M_T|_F]=[\ell_T|_F]
+        =[\operatorname{ext}_F(T|_F)] .
+\]
+
+\para{Remark}
+This identifies the rational class independently of the chosen tower. It does not identify the arithmetic modules for different choices. Nor does it identify \(\mu_F\) with \([F]\) for an arbitrary domain.
+\endentry
+
+\entry{CGEO}{Corollary}{The intersection of the two arithmetic representations}
+\uses{CFUN CPAI 0RNK CCMP}
+\related{CNUM 0INT CPOS}
+\keywords{unscaled Serre intersection multiplicity real dimension arithmetic modules}
+Let \(R\) be complete regular local with algebraically closed residue field of characteristic \(p>0\). Let \(D,E\) be positive-dimensional domain quotients such that \(D\otimes_R E\) is Artinian and \(\dim D+\dim E=\dim R\). For any choices in Construction~\ref{CARP} on the two domains,
+\[
+        \ell_{\mathrm c}(M_D\boxtimes_R M_E)=\chi_R(D,E)>0 .
+\]
+
+\proof{proof}{Proof}
+Theorem~\ref{CCMP} gives concentration in degree zero and positivity. Apply Proposition~\ref{CPAI} to the two classes in Theorem~\ref{CFUN}. With covers of degrees \(a_D,a_E\) as in Construction~\ref{CCOV} the result is
+\[
+ \frac{\chi_R(T_D,T_E)}{a_Da_E}=\chi_R(D,E)
+\]
+by two applications of Lemma~\ref{0RNK}.
+\endentry

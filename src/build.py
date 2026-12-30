@@ -240,7 +240,7 @@ for t,d in items.items():
     for k in d['refs']:
         u=eqs[k]['owner'] if k in eqs else k
         assert u in items,(t,k)
-    for kind,k in re.findall(r'(Lemma|Remark|Theorem|Corollary|Proposition|Construction|Definition|Example|Notation)s?[~\s]+([0C][0-9A-Z]{3})\b',d['text']):
+    for kind,k in re.findall(r'(Lemma|Remark|Theorem|Corollary|Proposition|Construction|Definition|Example|Notation)s?[~\s]+([0CL][0-9A-Z]{3})\b',d['text']):
         assert items[k]['kind']==kind,(t,kind,k)
 used=sum(len(d['uses']) for d in items.values())
 data=dict(groups=groups,items=items,eqs=eqs,refs=refs,math=maths,symbols=glossary,notes=notes)

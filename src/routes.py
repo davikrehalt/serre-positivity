@@ -1171,27 +1171,55 @@ notes.update({
     "0FLT": "Normalized length is determined on modules extended from finite stages.",
     "CCOM": "Separated completion is exact and preserves finite continuous length."
   },
-  "CARP": {
-    "0TWR": "Choose a finite generically separable inclusion from a regular local ring.",
-    "0EMB": "The algebra of functions at each precision carries an action of the finite domain.",
-    "CTWR": "Extension along the root action followed by separated completion realizes a discrete module."
+  "CTEN": {
+    "CROT": "The parameter roots act on the continuous line by multiplication in the monomial bases.",
+    "CTWR": "At each precision the separated tensor product is exact and compatible with reduction."
   },
-  "CISO": {
-    "0LIN": "Interpolation maps at different precisions commute with reduction.",
-    "0SEP": "Their scalar composites can have arbitrarily small order.",
-    "0ORD": "Small scalar order bounds normalized colength.",
-    "CTWR": "A kernel or cokernel of normalized length zero disappears under realization."
+  "CARP": {
+    "0TWR": "Choose a finite generically separable regular subring.",
+    "CTEN": "The absolute integral closure acts on its completed tensor product with the continuous line.",
+    "CEXT": "Commuting actions of the domain and the line give a continuous representation."
+  },
+  "CFIX": {
+    "CTWR": "Realization is exact before taking fixed vectors.",
+    "CLEN": "The size of the image of a vector under a map is bounded by the size of its cyclic module."
+  },
+  "CTRC": {
+    "0SEP": "At any prescribed precision one function separates all embeddings with a discriminant of arbitrarily small order.",
+    "0FIX": "The invariant discriminant lifts to the ring of parameter roots."
+  },
+  "CINV": {
+    "CTRC": "A trace with small order lifts fixed vectors after multiplication by a scalar.",
+    "CFIX": "Fixed vectors may be taken before separated completion.",
+    "0ORD": "A discrete module killed by scalars of arbitrarily small order has normalized length zero.",
+    "0FIX": "Invariant lifts modulo one higher power of the residue characteristic reduce to the chosen root ring."
+  },
+  "CSET": {
+    "CINV": "The fixed vectors for the full group form one line, and fixed vectors commute with reduction.",
+    "CTRC": "A finite Galois orbit has a discriminant of arbitrarily small order.",
+    "0GFL": "Interpolation compares successive fixed rings through the index of the subgroup.",
+    "0ITP": "Scalar composites of small order suffice for the degree calculation.",
+    "CRNK": "At the residue field, integral dimension determines a free module."
   },
   "CFRE": {
-    "CARP": "The finite precision algebras define a module with the action of the domain.",
-    "CISO": "The transition maps identify every reduction with the prescribed lower precision.",
-    "0DEG": "The normalized length at each precision is the generic degree times ordinary length.",
-    "CRNK": "Integer dimension on the residue field characterizes a free module."
+    "CARP": "The arithmetic representation consists of equivariant functions on the embeddings.",
+    "CSET": "The number of embeddings is the rank of the resulting module on restriction."
+  },
+  "CLRG": {
+    "CSET": "Open subgroups give fixed modules of the corresponding finite indices.",
+    "0ORD": "The value group on the tower distinguishes the roots of order prime to the residue characteristic."
+  },
+  "CISO": {
+    "CARP": "The action is multiplication by evaluation on each embedding.",
+    "CSET": "Reduction can be taken inside the equivariant functions.",
+    "CFIX": "Separated completion preserves ordinary fixed vectors for a smooth action.",
+    "CTRC": "Trace sends a lift at finite precision to an equivariant lift after a small scalar multiplication.",
+    "0DEG": "The ring of functions has normalized length equal to degree times ordinary length."
   },
   "CVAL": {
-    "CFRE": "Reduction of the representation is the realized algebra at each finite precision.",
-    "0MTR": "The length on the absolute integral closure can be evaluated on these functions.",
-    "CTWR": "Realization carries normalized length to continuous length."
+    "CISO": "The reduction of the representation is computed on the embeddings.",
+    "0MTR": "Evaluation on the embeddings computes the length on the absolute integral closure.",
+    "CTWR": "Realization sends normalized length to continuous length."
   }
 })
 
@@ -1221,5 +1249,187 @@ notes.update({
   "CNUM": {
     "CCMP": "Proper intersection of the representations is discrete and has strictly positive length.",
     "CTWO": "Supported descent computes that length by removing one representation at a time."
+  }
+})
+
+notes.update({
+  "CSTG": {
+    "CCRK": "Regular parameters at any finite stage cut the module in degree zero.",
+    "CCOH": "Perfectness after restriction can be checked over either regular ring.",
+    "CRED": "A discrete perfect residue lifts to a finite projective.",
+    "0ORD": "The colength of a scalar on the truncated monomial basis is bounded by its order."
+  },
+  "CLIM": {
+    "CINS": "At a fixed precision, nested closed cosets meet.",
+    "CCOM": "A map between finite complete modules has closed image."
+  },
+  "CIDS": {
+    "CSTG": "A module with an action of all the roots is flat over every finite stage.",
+    "CLIM": "Projection to a finite precision preserves closed intersections and images."
+  },
+  "CRTP": {
+    "0PWR": "Approximate each of finitely many elements by one power with a uniform valuation estimate.",
+    "0SCL": "Every chosen approximation occurs at a finite regular stage."
+  },
+  "CDIV": {
+    "CIDS": "A scalar ideal acts by the closed spans of its integral closures at regular stages.",
+    "CRTP": "The approximate root ideals have exact integral closures after taking powers.",
+    "CSTG": "The residual error killed by a small scalar has small continuous length.",
+    "CLIM": "Finite rows have closed image and commute with descending intersections."
+  },
+  "CCAN": {
+    "CDIV": "Division by a principal ideal clears denominators.",
+    "CIDS": "An exact functor at finite precision preserves the kernel of a column of generators."
+  },
+  "CFIN": {
+    "CIDS": "Transfer the intersection of two ideals by exactness at a fixed precision.",
+    "CSTG": "Roots of a parameter kill only a small part of a finite level.",
+    "CLIM": "Quotients of closed submodules can be tested on their images at all precisions."
+  },
+  "CMUL": {
+    "CISO": "Compute multiplication on the arithmetic representation by evaluating at the embeddings.",
+    "0LIN": "Interpolation expresses a discriminant multiple by polynomial coefficients.",
+    "0SEP": "The discriminant can have arbitrarily small normalized order.",
+    "CIDS": "A scalar ideal is computed by integral closure at the finite regular stages.",
+    "CSTG": "A quotient killed by all these discriminants has length zero."
+  },
+  "CKOS": {
+    "CDIV": "Division gives surjectivity of the last differential for two generators.",
+    "CCAN": "Cancellation describes the kernel of that differential."
+  },
+  "CPER": {
+    "CKOS": "The smaller chain complex inside the Koszul chain complex is exact.",
+    "CFIN": "Each first quotient of two successive twists is finite projective over the residue factor.",
+    "CCOM": "Finite filtrations by residue projectives are preserved by taking homology.",
+    "CRED": "The residue criterion upgrades bounded finite projective residue to perfectness."
+  }
+})
+
+notes.update({
+  "CCHT": {
+    "CSPA": "A basis is given by the opens on which a specified element generates an ideal."
+  },
+  "CNOR": {
+    "CSPA": "A valuation ring makes each nonzero ideal principal."
+  },
+  "CVEC": {
+    "CSPA": "The local rings are valuation rings in one field."
+  },
+  "CGEN": {
+    "CVEC": "Coherent sheaves have short local resolutions and perfect objects admit truncations.",
+    "CCHT": "Multiplication by a power extends a frame from a chart into a twist.",
+    "CNOR": "A cover can be refined using sections of one line from the regular ring."
+  },
+  "CSHE": {
+    "CFRE": "The arithmetic representation is flat over the regular subring.",
+    "CIDS": "Each scalar ideal determines a closed submodule of the representation.",
+    "CSPA": "The stalk of the integral sheaf at a valuation ring is the ring itself."
+  },
+  "CSEC": {
+    "CSHE": "A section is a generic vector satisfying local ideal conditions.",
+    "CNOR": "A finite chart cover supplies one scalar ideal after multiplication by a complementary ideal.",
+    "CMUL": "Integral multiples carry the required closed submodules into the product twist.",
+    "CCAN": "The scalar ideal used to clear denominators can be cancelled."
+  },
+  "CACY": {
+    "CCHT": "A locally vanishing class is killed after multiplication into a suitable twist.",
+    "CNOR": "The chart denominators can be replaced by a scalar ideal.",
+    "CSEC": "The row of ordinary sections is computed by the modules of the scalar ideals.",
+    "CKOS": "The twisted Koszul chain complex of those modules is exact."
+  },
+  "CGLB": {
+    "CGEN": "The scalar lines generate the perfect category.",
+    "CACY": "Derived sections on each generating line are concentrated in degree zero.",
+    "CPER": "Those sections are perfect over the continuous line."
+  }
+})
+
+notes.update({
+  "CACT": {
+    "CVEC": "Truncations and successive images of coherent sheaves stay perfect.",
+    "0ORB": "Every pair of points over the same geometric point differs by a group element."
+  },
+  "CCLS": {
+    "CACT": "The sums of twists for the two actions agree before taking sections.",
+    "CGLB": "The section functor carries every term of the filtration to a perfect continuous module.",
+    "CFRE": "The arithmetic representation is free on restriction and has a semilinear Galois action."
+  },
+  "CPOS": {
+    "CCLS": "The two classes on each normal cover agree rationally.",
+    "CPAI": "The pairing with independent matrix factors recovers ordinary intersection on extended modules.",
+    "CCMP": "The intersection of the two arithmetic representations has positive continuous length.",
+    "0RNK": "Passing from each normal cover to the original prime quotient divides by its degree."
+  },
+  "CSQR": {
+    "CSUM": "Products of summable families still define coherent representations."
+  },
+  "CRES": {
+    "CSEP": "There are functions with small discriminant compatible at every precision.",
+    "CISO": "The action on the representation can be computed on the finite precision functions.",
+    "0LIN": "Relative interpolation gives maps in both directions with scalar composites.",
+    "CSTG": "A small discriminant controls kernels and cokernels in the residue category.",
+    "CSQR": "Two sequences of small cofibers give a relation in the full Grothendieck group."
+  },
+  "CFUN": {
+    "CCLS": "On a normal cover the representation has the class of the regular module rationally.",
+    "CRES": "Restricting the class to the original domain multiplies by the relative degree.",
+    "CREP": "Scalar extension carries ordinary coherent modules to coherent continuous representations."
+  },
+  "CGEO": {
+    "CFUN": "Each representation realizes the fundamental class of its own domain.",
+    "CPAI": "External tensor induces a pairing on the full Grothendieck groups.",
+    "0RNK": "Ordinary intersection numbers of finite covers scale by their generic degrees.",
+    "CCMP": "The product is discrete with strictly positive length."
+  }
+})
+
+notes.update({
+  "CEVA": {
+    "0PFD": "Each embedding of the finite algebra defines an evaluation on its perfectoidization.",
+    "0ORB": "A Galois group acts transitively on the geometric fibers of the normalization."
+  },
+  "CSEP": {
+    "CEVA": "Polynomial identities for the perfectoid algebra can be checked at all the embeddings.",
+    "0FIX": "Symmetric expressions in the values of the embeddings lie in the completed root ring."
+  },
+  "CPFD": {
+    "CSEP": "The perfectoid algebra has interpolating elements of arbitrarily small discriminant order.",
+    "CISO": "Reducing the values at the embeddings computes the representation at every precision.",
+    "0LIN": "The polynomial identities for interpolation commute with reduction.",
+    "CTWR": "A kernel or cokernel of normalized length zero disappears under realization."
+  }
+})
+
+notes.update({
+  "LGAB": {
+    "LALT": "The special fiber has a generated normal bundle and the required support dimension bound.",
+    "LDEF": "Specialization replaces the proper intersection by its normal cone.",
+    "LGEN": "Each layer contributes the dimension of sections over a finite generic fiber."
+  }
+})
+
+notes.update({
+  "LLIN": {
+    "LALT": "The alteration and its projective embedding supply the normal bundle."
+  },
+  "LLFT": {
+    "LLIN": "The special fiber of the alteration is a Cartier divisor and sits regularly in the projective space.",
+    "LALT": "Differentiation gives the map from the space of directions to the normal bundle."
+  },
+  "LDOM": {
+    "LGAB": "Dominance of the locus of sections meeting the cone makes the generic fiber nonempty.",
+    "LLIN": "The normal line maps onto the entire second tangent cone.",
+    "LLFT": "Subtracting a vector in the normal line preserves the image in the normal bundle and changes the base direction."
+  },
+  "LPOS": {
+    "LAPP": "Geometric approximation preserves dimensions and the intersection multiplicity.",
+    "LCOV": "The symmetric cover supplies the permutation action and a section of the first order residue map.",
+    "LSYM": "Permuting one tangent space gives dominance of addition on the two tangent cones.",
+    "LDOM": "Dominant cone addition implies positive intersection multiplicity for cyclic quotients.",
+    "LGAB": "All contributions from prime filtrations are nonnegative."
+  },
+  "LEXM": {
+    "LCOV": "The three variables split the polynomial with coefficients the two original parameters.",
+    "LDOM": "A single pair of distinct lines makes cone addition dominant."
   }
 })

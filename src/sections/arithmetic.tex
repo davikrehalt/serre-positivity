@@ -51,69 +51,201 @@ Put \(A=J/\n^b\) and \(m=p^{jd}\), where \(d=\dim J\). As a left module over \(M
 Before completion the continuous length of the tensor defines a length on \(P_0/\n^b P_0\)-modules. For the residue field at stage \(j\) extended to the union, the tensor is \(e_{11}S_A/\n e_{11}S_A\), of dimension \(1/m\). Composition series give the prescribed length on all extensions from stage \(j\). Proposition~\ref{0FLT} gives equality for arbitrary modules. Now use Proposition~\ref{CCOM}.
 \endentry
 
-\entry{CARP}{Construction}{The representation attached to a finite domain}
-\uses{0TWR 0EMB CTWR}
-\related{CFRE CVAL CNUM}
-\keywords{arithmetic continuous representation embedding algebra discrete action finite precision}
-Let \(F\) be a positive-dimensional complete Noetherian local domain with algebraically closed residue field \(k\) of characteristic \(p>0\). Choose \(J\subset F\) as in Construction~\ref{0TWR}, the roots of Construction~\ref{CROT} and an algebraic closure \(\Omega\) of \(\Frac J\) containing \(\Frac F\). Put \(\n=\m_J\) and \(\Gamma=\operatorname{Aut}_{\Frac P_0}(\Omega)\).
-
-We define a discrete right \(S_F\)-module \(M_F\). The choices of \(J\) and roots are retained. Write \(I_F=\operatorname{Hom}_{J\text{-alg}}(F,J^+)\), and take
+\entry{CTEN}{Definition}{Tensoring with the continuous line}
+\uses{CROT CTWR}
+\related{CLEN CARP CFRE}
+\keywords{completed tensor product separated completion realization ordinary discrete}
+Let \(J\) be a regular local ring as in Construction~\ref{0TWR}. Put \(\n=\m_J\) and let \(P_0\) be the union of the rings of parameter roots acting on the continuous line \(\ell_J\) by Construction~\ref{CROT}. For a discrete \(P_0\)-module \(X\) put
 \[
- B_{F,b}=\im\left(
- \operatorname{Map}_\Gamma(I_F,J^+/p^{b+1}J^+)
- \longrightarrow \operatorname{Map}_\Gamma(I_F,J^+/p^b J^+)\right).
+ X\widehat\otimes_{P_0}\ell_J
+   =\varprojlim_{b\ge1}
+    \bigl(X\otimes_{P_0}(\ell_J/\n^b\ell_J)\bigr)^{\mathrm{sep}}
+ \quad\text{in }\operatorname{CMod}(J)^\heartsuit .
 \]
-Here \(\Gamma\) acts on embeddings by postcomposition. The action of \(t\in F\) is multiplication by \(\sigma\mapsto\sigma(t)\). With the functor of Proposition~\ref{CTWR} put
-\[
- M_{F,b}=\mathcal R_b(B_{F,b}/\n^b B_{F,b}),\qquad
- M_F=\lim_b M_{F,b}.
-\]
-The limit is taken in discrete modules using reduction of functions and of matrices. The left \(F\)-action and the right \(S_J\)-action give the right \(S_F\)-action by Proposition~\ref{CEXT}.
-
-If \(g\) is a \(J\)-automorphism of \(F\), the rule \((gz)(\sigma)=z(\sigma\circ g)\) acts on the functions. It induces an \(S_J\)-linear automorphism on \(M_F\) satisfying \(g(tv)=g(t)g(v)\). For an inclusion \(F\subset T\) finite and generically separable over the same \(J\), pullback on functions induces \(M_F\to M_T|_F\).
+At level \(b\) take the ordinary tensor product, then separated completion for \(d(v,w)=\ell_{\mathrm c}((v-w)S_J)\) (Definition~\ref{CLEN}). Equivalently this term is \(\mathcal R_b(X/\n^b X)\) of Proposition~\ref{CTWR}. For \(P=\widehat{P_0}_p\) and a discrete \(P\)-module the same formula computes \(X\widehat\otimes_P\ell_J\), since \(P_0/\n^bP_0=P/\n^bP\).
 \endentry
 
-\entry{CISO}{Lemma}{Independence of the precision of the functions}
-\uses{0LIN 0SEP 0ORD CTWR}
-\related{0DEG CARP}
-\keywords{canonical comparison inverse limit Artinian precision}
-Let \(J\subset F\) and \(B_{F,b}\) be as in Construction~\ref{CARP}, with \(\n=\m_J\). For \(c\ge b\) the reduction of functions induces an isomorphism
+\entry{CARP}{Construction}{The arithmetic representation}
+\uses{0TWR CTEN CEXT}
+\related{CFRE CSET CVAL CPFD CNUM}
+\keywords{arithmetic continuous representation absolute integral closure equivariant functions}
+Let \(F\) be a positive-dimensional complete Noetherian local domain with algebraically closed residue field of characteristic \(p>0\). Choose \(J\subset F\) as in Construction~\ref{0TWR} and a ring of parameter roots \(P_0\subset F^+\) as in Construction~\ref{CROT}. Put \(\Gamma=\operatorname{Aut}_{P_0}(F^+)\).
+
+The arithmetic representation of \(F\) is
 \[
- \mathcal R_b(B_{F,c}/\n^b B_{F,c})
- \longrightarrow
- \mathcal R_b(B_{F,b}/\n^b B_{F,b}).
+ \boxed{M_F=\operatorname{Map}_\Gamma\!\left(
+  \operatorname{Hom}_{J\text{-alg}}(F,F^+),\
+  F^+\widehat\otimes_{P_0}\ell_J\right).}
+\]
+The group acts on the embeddings by postcomposition and on the values through \(F^+\). For \(t\in F\) and an embedding \(\sigma\) put
+\[
+                     (t z)(\sigma)=\sigma(t)z(\sigma).
+\]
+This action commutes with the right action on the continuous line. Thus \(M_F\in\operatorname{CMod}(F)^\heartsuit\) by Proposition~\ref{CEXT}. The completed tensor is Definition~\ref{CTEN}.
+\endentry
+
+\entry{CFIX}{Lemma}{Fixed vectors and separated completion}
+\uses{CTWR CLEN}
+\related{CARP CSET}
+\keywords{smooth profinite group invariants exact completion fixed points}
+Let \(\Gamma\) be a profinite group acting \(P_0\)-linearly on a discrete \(P_0/\n^bP_0\)-module \(X\). Here \(P_0\) is the parameter root ring of Construction~\ref{CROT}, \(\n=\m_J\), and \(b\ge1\). Suppose every element has open stabilizer. For the separated tensor product \(\mathcal R_b\) of Proposition~\ref{CTWR} the canonical map
+\[
+        \mathcal R_b(X^\Gamma)\longrightarrow\mathcal R_b(X)^\Gamma
+\]
+is an isomorphism of discrete modules. Superscripts denote ordinary fixed vectors.
+
+\proof{proof}{Proof}
+Exactness gives injectivity. Write \(V=\mathcal R_b(X)\), \(W=\mathcal R_b(X^\Gamma)\). The quotient \(V/W=\mathcal R_b(X/X^\Gamma)\) is separated. Invariants under a finite group commute with \(\mathcal R_b\) since they are a kernel of a map to a finite product.
+
+Take \(z\in V^\Gamma\) and approximate it by a finite sum of tensors \(v\). Choose an open normal subgroup \(U\) fixing the finitely many coefficients in \(X\). Choose lifts \(g\) of \(\Gamma/U\) and form
+\[
+             d:V\longrightarrow\prod_{\Gamma/U} V,\qquad
+             x\longmapsto(gx-x)_g .
+\]
+On \(\mathcal R_b(X^U)\), which contains \(v\), this map has kernel \(W\) by the finite group case. Thus
+\[
+ \ell_{\mathrm c}((v+W)S_J)
+   =\ell_{\mathrm c}(d(v)S_J)
+   =\ell_{\mathrm c}(d(v-z)S_J)
+   \le\ell_{\mathrm c}((v-z)S_J).
+\]
+This bounds the size of the entire tuple independently of its number of entries. Let \(v\) tend to \(z\). The class of \(z\) in \(V/W\) has distance zero from zero and hence vanishes.
+\endentry
+
+\entry{CTRC}{Lemma}{A trace of arbitrarily small order}
+\uses{0SEP 0FIX}
+\related{CINV CISO 0GFL}
+\keywords{trace fixed vectors interpolation finite quotient averaging}
+Let \(J\) be as in Construction~\ref{0TWR}, \(P_0\subset J^+\) the union of the parameter root rings, and \(\Gamma=\operatorname{Aut}_{P_0}(J^+)\) with its profinite topology. Let \(U\) be the kernel of restriction to the normalization of \(J\) in a finite Galois extension of \(\Frac J\). Such \(U\) form a neighborhood basis of the identity in \(\Gamma\).
+
+For \(b\ge1\) and \(0<\epsilon<1\) there is \(y\in(J^+/p^bJ^+)^U\) such that the discriminant of \((gy)_{g\in\Gamma/U}\) is the image of \(\Delta\in P_0\) of normalized order \(v(\Delta)<\epsilon\). For each subgroup \(H\) between \(U\) and \(\Gamma\) there is \(\theta\in(J^+/p^bJ^+)^U\) with
+\[
+                    \sum_{h\in H/U}h\theta=\Delta \pmod {p^b}.
 \]
 
 \proof{proof}{Proof}
-For every \(\epsilon>0\) choose an interpolating function at precision \(c\) whose discriminant \(\Delta\) has order \(<\min(\epsilon,1)\), by Lemma~\ref{0SEP}. Reduce the interpolation maps of Lemma~\ref{0LIN} for \(J\subset F\) modulo \(\n^b\). At both precisions the free term is \((P_0/\n^b)^{[F:J]}\), by Lemma~\ref{0FIX}. Interpolate from the target into this free term and evaluate back at precision \(c\). Both composites with the reduction map are multiplication by \(\Delta\), by compatibility of the polynomial formulas.
+Write \(T\) for the normalization. Apply Lemma~\ref{0SEP} to \(T\) and evaluate the resulting function at the inclusion \(T\subset J^+\). Its values on the orbit of the inclusion are the \(gy\). Their discriminant is a subproduct of the full discriminant, hence has order less than \(\epsilon\). The orbit is stable and the function lifts equivariantly by one more power of \(p\), so Lemma~\ref{0FIX} gives \(\Delta\).
 
-Thus kernel and cokernel are killed by scalars of arbitrarily small order. A span of \(m\) vectors in either has normalized length at most \(m\ell_J(J/\n^b)\epsilon\) by Lemma~\ref{0ORD}. Taking directed unions gives length zero. Propositions~\ref{CTWR} and~\ref{CCOM} give the isomorphism.
+For the trace use the constant coefficient of the Lagrange polynomial at \(y\), multiplied by the full orbit discriminant
+\[
+       \theta=\Delta\prod_{1\ne h\in H/U}\frac{-hy}{y-hy}.
+\]
+Cancel factors in the polynomial ring before evaluation. Summing the translates gives \(\Delta\) since the Lagrange polynomials sum to one. No division in \(J^+/p^b J^+\) is involved.
+\endentry
+
+\entry{CINV}{Proposition}{Exactness of fixed vectors after realization}
+\uses{CTRC CFIX 0ORD 0FIX}
+\related{CSET CISO}
+\keywords{semilinear action invariants exact finite level descent}
+Let \(P_0\subset J^+\), \(\n=\m_J\) and \(\Gamma=\operatorname{Aut}_{P_0}(J^+)\) be as in Construction~\ref{CROT} and Lemma~\ref{CTRC}. For \(b\ge1\) set \(A_b=J^+/\n^bJ^+\). Let \(H\subset\Gamma\) be open. On discrete \(A_b\)-modules with semilinear \(H\)-action and open stabilizers of elements the functor
+\[
+        X\longmapsto \mathcal R_b(X)^H
+           \quad\text{to }\operatorname{CMod}(J/\n^b)^\heartsuit
+\]
+is exact. For the full group, the unit induces an isomorphism
+\[
+       \ell_J/\n^b\ell_J \xrightarrow{\ \sim\ } \mathcal R_b(A_b)^\Gamma .
+\]
+
+\proof{proof}{Proof}
+A discrete \(P_0/\n^b P_0\)-module in which each element is killed by scalars of arbitrarily small order has zero realization. Indeed every cyclic submodule has normalized length zero by Lemma~\ref{0ORD}. Use directed unions, Proposition~\ref{CTWR} and separatedness.
+
+By Lemma~\ref{CFIX} it suffices for exactness to lift each fixed vector of a quotient after multiplication by such scalars. Choose a lift \(x\) and \(U\subset H\) as in Lemma~\ref{CTRC} fixing \(x\). For the element \(\theta\) of that lemma,
+\[
+                    \sum_{h\in H/U}h(\theta x)
+\]
+is fixed by \(H\) and lifts \(\Delta\) times the given vector.
+
+For the unit it suffices to compare \(P_0/\n^bP_0\) with \(A_b^\Gamma\). Lift a fixed class to \(z\in J^+\) and take \(U\) fixing \(z\). Use the trace formula at precision \(b+1\) with \(H=\Gamma\). The sum is invariant modulo \(p^{b+1}\), so its reduction modulo \(p^b\) comes from \(P_0\) by Lemma~\ref{0FIX}. Its class in \(A_b\) is \(\Delta z\).
+
+If \(t\in P_0\) maps to zero, write \(t=\sum_i a_i z_i\) with \(a_i\in\n^b\) and \(z_i\in J^+\). Choose \(U\) fixing all \(z_i\) and apply the same trace to this equality. Reducing modulo \(p^b\) gives \(\Delta t\in\n^b P_0\) since \(P_0/p^b P_0\) embeds in \(J^+/p^b J^+\). Both kernel and cokernel therefore have zero realization.
+\endentry
+
+\entry{CSET}{Theorem}{Finite sets give free continuous modules}
+\uses{CINV CTRC 0GFL 0ITP CRNK}
+\related{CARP CFRE CISO}
+\keywords{Galois extension finite set open subgroup continuous rank fixed vectors}
+Let \(J\) be as in Construction~\ref{0TWR}. Put \(\n=\m_J\), choose parameter roots \(P_0\subset J^+\) and let \(\Gamma=\operatorname{Aut}_{P_0}(J^+)\). For every finite continuous \(\Gamma\)-set \(I\), the discrete right \(S_J\)-module
+\[
+          \operatorname{Map}_\Gamma(I,J^+\widehat\otimes_{P_0}\ell_J)
+\]
+is free of rank \(|I|\). Its reduction modulo \(\n^b\) is canonically
+\[
+ \operatorname{Map}_\Gamma\big(I,\mathcal R_b(J^+/\n^bJ^+)\big).
+\]
+
+\proof{proof}{Proof}
+Disjoint unions give finite sums. For \(I=\Gamma/H\) evaluation at the identity coset identifies equivariant maps with \(H\)-fixed vectors. Put \(A_b=J^+/\n^bJ^+\) and \(V_b(H)=\mathcal R_b(A_b)^H\). For \(c\ge b\), applying the exact functor of Proposition~\ref{CINV} to a presentation of \(A_b\) by generators of \(\n^b\) over \(A_c\) gives
+\[
+           V_c(H)/\n^b V_c(H)=V_b(H)
+\]
+by Proposition~\ref{CTWR}.
+
+Choose \(U\subset H\) as in Lemma~\ref{CTRC}. The group \(\Gamma/U\) acts on \(A_b^U\). For the subgroup \(H/U\), Lemma~\ref{0GFL} and the elements of Lemma~\ref{CTRC} compare \(A_b^U\) and \((A_b^H)^{\oplus[H:U]}\) by maps whose composites are scalars of arbitrarily small order. Lemma~\ref{0ITP} gives
+\[
+ \lambda_{P_0}(A_b^U)=[H:U]\lambda_{P_0}(A_b^H)
+                     =[\Gamma:U]\lambda_{P_0}(A_b^\Gamma).
+\]
+Here the second equality uses the same calculation with \(H=\Gamma\). The last fixed ring has normalized length \(\ell_J(J/\n^b)\) by Proposition~\ref{CINV}, Lemma~\ref{CFIX} and Proposition~\ref{CTWR}. Therefore
+\[
+      \ell_{\mathrm c}(V_b(H))=[\Gamma:H]\,\ell_J(J/\n^b).
+\]
+
+At \(b=1\) the complete module \(V_1(H)\) is finite projective of dimension \([\Gamma:H]\) by Proposition~\ref{CCOM}, hence free by Proposition~\ref{CRNK}. Lift a basis compatibly. The resulting maps \(S_{J/\n^b}^{\oplus[\Gamma:H]}\to V_b(H)\) are surjective by nilpotence. Both sides have the same finite length, so their kernels vanish by Proposition~\ref{CCOM}. Taking inverse limits proves both assertions, since fixed vectors commute with limits.
+
+\para{Remark}
+The theorem determines the rank. It supplies no preferred ordering or basis of this free module.
 \endentry
 
 \entry{CFRE}{Theorem}{A continuous Cohen–Macaulay representation}
-\uses{CARP CISO 0DEG CRNK}
+\uses{CARP CSET}
 \related{CCMR CCMP CTST CVAL}
 \keywords{arithmetic representation finite projective free rank Cohen Macaulay}
-Let \(F\) be a complete Noetherian local domain of positive dimension with algebraically closed residue field \(k\) of characteristic \(p>0\). Choose \(J\subset F\) and compatible roots as in Construction~\ref{CARP}. Then \(M_F\) is a discrete coherent continuous representation of \(F\). Its restriction admits an isomorphism
+Let \(J\subset F\) be a finite generically separable extension as in Construction~\ref{0TWR}. Choose compatible parameter roots and form \(M_F\) by Construction~\ref{CARP}. The representation is coherent and Cohen–Macaulay, with
 \[
- M_F|_{S_J}\simeq\ell_J^{\oplus[F:J]} .
+              M_F|_{S_J}\simeq\ell_J^{\oplus[F:J]} .
 \]
-In particular \(M_F\) is nonzero and Cohen–Macaulay. It carries the semilinear action of \(\operatorname{Aut}_J(F)\) of Construction~\ref{CARP}.
+The group \(\operatorname{Aut}_J(F)\) acts by \(S_J\)-linear maps satisfying \(g(tv)=g(t)g(v)\).
 
 \proof{proof}{Proof}
-Write \(r=[F:J]\), \(\n=\m_J\). By Proposition~\ref{0DEG} applied to \(J\subset F\) and \(P_0/\n^b P_0\), and Proposition~\ref{CTWR},
-\[
- \ell_{\mathrm c}(M_{F,b})=r\ell_J(J/\n^b).
-\]
-Lemma~\ref{CISO} identifies \(M_{F,c}/\n^b M_{F,c}\) with \(M_{F,b}\) for \(c\ge b\). At \(b=1\), Proposition~\ref{CCOM} gives a finite projective of dimension \(r\), free by Proposition~\ref{CRNK}. Choose a basis and lift it compatibly. The resulting maps \(S_{J/\n^b}^{\oplus r}\to M_{F,b}\) are surjective by nilpotence. Both sides have the displayed length, so their kernels vanish by Proposition~\ref{CCOM}. Take inverse limits.
+Identify \(F^+=J^+\). The finite set of \(J\)-embeddings of \(F\) in \(F^+\) has \([\Frac F:\Frac J]\) elements by separability. Apply Theorem~\ref{CSET}. For the group action put \((gz)(\sigma)=z(\sigma\circ g)\) and use the formula for \(tz\) in Construction~\ref{CARP}.
+\endentry
 
-\para{Remark}
-The choice of basis is used to prove freeness. Neither the action nor the module requires this choice. Over \(F\) the object is coherent in the sense of Proposition~\ref{CCOH}. Freeness is asserted over \(S_J\).
+\entry{CLRG}{Example}{The whole absolute integral closure has infinite rank}
+\uses{CSET 0ORD}
+\related{CARP}
+\keywords{infinite rank tensor absolute integral closure Galois fixed}
+Let \(P_0\subset J^+\) be the parameter roots of Construction~\ref{CROT}. Put \(\Gamma=\operatorname{Aut}_{P_0}(J^+)\) and \(V=J^+\widehat\otimes_{P_0}\ell_J\). Then
+\[
+ V^\Gamma=\ell_J,\qquad \ell_{\mathrm c}(V/\m_J V)=\infty .
+\]
+Indeed the first formula is Theorem~\ref{CSET} on a singleton. Take any positive integer \(m\) prime to \(p\) and a parameter \(x_1\) of \(J\) used in the tower. A root \(x_1^{1/m}\) has orbit of size \(m\) under \(\Gamma\). Its first \(m\) powers starting at \(1\) are independent over \(\Frac P_0\), since their orders are distinct modulo \(\Z[1/p]\), which contains the value group of \(\Frac P_0\). The polynomial is separable. By Theorem~\ref{CSET} the fixed vectors for the stabilizer give \(m\) free lines and their reductions embed in \(\mathcal R_1(J^+/\m_JJ^+)\). Their maps to this term factor through \(V/\m_J V\). Let \(m\) grow.
+\endentry
+
+\entry{CISO}{Lemma}{Computing the representation at finite precision}
+\uses{CARP CSET CFIX CTRC 0DEG}
+\related{CPFD CVAL CMUL 0EMB}
+\keywords{functions realization reduction finite precision embeddings}
+Let \(J\subset F\) and \(M_F\) be as in Construction~\ref{CARP}. Put \(\n=\m_J\). For \(b\ge1\), let \(B_{F,b}\) be the ring of equivariant functions on the \(J\)-embeddings of \(F\) with values in \(F^+/p^bF^+\) admitting an equivariant lift modulo \(p^{b+1}\) (Definition~\ref{0EMB}). Reducing the values gives a natural isomorphism
+\[
+            \mathcal R_b(B_{F,b}/\n^b B_{F,b})
+                       \xrightarrow{\ \sim\ } M_F/\n^b M_F .
+\]
+It commutes with pullback of functions along restriction of embeddings and with reduction in \(b\).
+
+\proof{proof}{Proof}
+Set \(I=\operatorname{Hom}_{J\text{-alg}}(F,F^+)\), \(\Gamma=\operatorname{Aut}_{P_0}(F^+)\). By Theorem~\ref{CSET} and Lemma~\ref{CFIX} the target is the realization of
+\[
+                  \operatorname{Map}_\Gamma(I,F^+/\n^b F^+).
+\]
+Lift an element of this group to a tuple in \((F^+)^I\). Choose \(U\) as in Lemma~\ref{CTRC} fixing the tuple. At precision \(b+1\) multiply the tuple by \(\theta\) of that lemma for \(H=\Gamma\), then sum its translates over \(\Gamma/U\). This is equivariant modulo \(p^{b+1}\) and reduces modulo \(\n^b\) to \(\Delta\) times the given tuple. The cokernel has zero realization by the order estimate of Lemma~\ref{0ORD}.
+
+Both sides have continuous length \([F:J]\ell_J(J/\n^b)\), by Proposition~\ref{0DEG} applied to \(J\subset F\), Proposition~\ref{CTWR} and Theorem~\ref{CSET}. Thus the surjection is an isomorphism by Proposition~\ref{CCOM}. The maps are induced by reducing functions, giving both compatibilities.
 \endentry
 
 \entry{CVAL}{Proposition}{The length function of the representation}
-\uses{CFRE 0MTR CTWR}
-\related{0PNT 0HKM}
+\uses{CISO 0MTR CTWR}
+\related{0PNT CPFD}
 \keywords{Hilbert Kunz length tensor function parameter independence}
 Let \(F\) and \(M_F\) be as in Construction~\ref{CARP}. For every finite length discrete \(F\)-module \(V\), with ordinary tensor products,
 \[
@@ -123,9 +255,9 @@ Let \(F\) and \(M_F\) be as in Construction~\ref{CARP}. For every finite length 
 Here \(\Lambda_F\) is the length of Theorem~\ref{0LEN}. In particular the left side is independent of the chosen regular subring and its parameter roots.
 
 \proof{proof}{Proof}
-Take \(b\) with \(\n^b V=0\), where \(\n=\m_J\) for the chosen subring. By Theorem~\ref{CFRE} one may reduce the representation modulo \(\n^b\). A finite presentation of \(V\) over \(F\) and exactness give
+Choose \(b\) with \(\m_J^b V=0\). A finite presentation of \(V\) over \(F\), Lemma~\ref{CISO} and exactness in Proposition~\ref{CTWR} give
 \[
  M_F\otimes_F V\simeq\mathcal R_b(B_{F,b}\otimes_F V).
 \]
-The argument of \(\mathcal R_b\) has finite normalized length, being a quotient of finitely many copies of \(B_{F,b}/\n^b B_{F,b}\). Now apply Proposition~\ref{CTWR} and Proposition~\ref{0MTR} with the intermediate domain equal to \(F\).
+Apply Proposition~\ref{CTWR} and Proposition~\ref{0MTR} with the intermediate domain equal to \(F\).
 \endentry

@@ -1,0 +1,150 @@
+\section{tangent-cones}{Lau’s proof by addition of tangent cones}
+
+\entry{LLIN}{Lemma}{The normal line over the exceptional fiber}
+\uses{LALT}
+\related{LLFT LDOM}
+\keywords{blowup tangent cone normal line Cartier divisor}
+Let \(R\) be regular local, essentially of finite type over a complete discrete valuation ring, with residue field \(k\) and maximal ideal \(\m\). Let \(Z=\Spec(R/Q)\) for a prime \(Q\), with \(\dim Z>0\). Choose a regular projective alteration \(Z'\to Z\) factoring through the blowup of the closed point, and a closed embedding \(Z'\hookrightarrow X'=\mathbf P^n_R\). Then \(\Sigma=Z'\times_R k\) is a Cartier divisor in \(Z'\), regularly immersed in \(\mathbf P^n_k\). The induced map from its normal line bundle is surjective
+\[
+ \lambda:N_{\Sigma/Z'}\longrightarrow C_{R/Q},
+ \qquad C_{R/Q}=\Spec\operatorname{gr}_{\m}(R/Q).
+\]
+
+\proof{proof}{Proof}
+An alteration with this property exists by applying de Jong’s theorem to the blowup \cite[§5.1]{Lau}. The nonzero ideal \(\m\mathcal O_{Z'}\) becomes invertible. The composite \(\Sigma\hookrightarrow Z'\hookrightarrow X'\) is a regular immersion. Cancelling the regular immersion \(\mathbf P^n_k\hookrightarrow X'\) gives the assertion on the special fiber \cite[Tag~09RK]{Stacks}.
+
+On the blowup the exceptional divisor is \(\operatorname{Proj}\operatorname{gr}_{\m}(R/Q)\). Its normal line is the tautological line, whose total space maps onto \(C_{R/Q}\) and is an isomorphism away from the vertex and the zero section. The morphism from \(Z'\) to the blowup is proper and dominant, hence surjective. Its pullback of the exceptional divisor is \(\Sigma\), with the pulled back normal line. This proves surjectivity \cite[Lemmas~5.1 and 5.4]{Lau}.
+\endentry
+
+\entry{LLFT}{Lemma}{Lifting the section of the normal bundle}
+\uses{LLIN LALT}
+\related{LDOM}
+\keywords{normal cone tangent projection lift regular immersion}
+Let \(R\) be regular local, essentially of finite type over a complete discrete valuation ring, with algebraically closed residue field \(k\) and a section \(k\to R/\m^2\). For primes \(P,Q\) with \(R/(P+Q)\) Artinian and \(\dim R/Q>0\), take \(Z'\subset X'=\mathbf P^n_R\) as in Lemma~\ref{LLIN}. Write \(\Sigma=Z'\times_R k\), \(T_R=(\m/\m^2)^\vee\), \(W=H^0(\mathbf P^n_k,\mathcal T_{\mathbf P^n_k/k})\). Let \(u:\Sigma\times(T_R\oplus W)\to\mathcal N_s\) and \(C\subset\mathcal N_s\) be the map and cone of Construction~\ref{LALT}.
+
+In the exact sequence of normal bundles
+\[
+ 0\longrightarrow N_{\Sigma/Z'}\xrightarrow{\iota}
+ N_{\Sigma/X'}\xrightarrow{\alpha}\mathcal N_s\longrightarrow0
+\]
+let \(\beta:N_{\Sigma/X'}\to T_R\) be induced by \(X'\to\Spec R\). Then \(u\) admits a lift \(\widetilde u\) through \(\alpha\) with \(\beta\widetilde u\) the \(T_R\)-coordinate. Moreover
+\[
+ \beta\iota=\lambda,\qquad
+ \alpha\big(\beta^{-1}(C_{R/P})\big)\subseteq C .
+\]
+Here \(C_{R/P}=\Spec\operatorname{gr}_{\m}(R/P)\), and \(\lambda\) is followed by the inclusion \(C_{R/Q}\hookrightarrow T_R\).
+
+\proof{proof}{Proof}
+In the construction of \(u\), differentiate the ideal \(\mathcal I+\m\mathcal O_{X'}\) of \(\Sigma\) instead of the ideal \(\mathcal I\) of \(Z'\). Restriction to the original equations gives \(u\). On equations from \(\m\) this operation evaluates the chosen tangent vector in \(T_R\). This gives both identities for the lift.
+
+The equality \(\beta\iota=\lambda\) is functoriality of normal cones. Put \(Y'=\mathbf P^n_{R/P}\). One has
+\[
+        \beta^{-1}(C_{R/P})=C_{\Sigma/Y'}\subseteq N_{\Sigma/X'}.
+\]
+Indeed, locally lift a regular sequence of length \(c\) defining \(\Sigma\) in \(\mathbf P^n_k\). The lifted functions give a map to \(\mathbf A_R^c\) flat along \(\Sigma\) by the fiberwise criterion for flatness. The asserted identity holds for the origin in \(\mathbf A_R^c\) by taking associated graded rings, hence after this flat pullback \cite[Lemma~2.3]{Lau}. Finally \(C_{\Sigma/Y'}\) maps to the restriction to \(\Sigma\) of \(C_{Z'\cap Y'/Y'}\), which is \(C\). The induced map of ambient bundles is \(\alpha\) \cite[Lemmas~5.2 and 5.5]{Lau}.
+\endentry
+
+\entry{LDOM}{Proposition}{Lau’s criterion for positivity}
+\uses{LGAB LLIN LLFT}
+\related{LPOS LEXM}
+\keywords{Lau Gabber dominance addition criterion tangent cones}
+Let \((R,\m,k)\) be regular local, essentially of finite type over a complete discrete valuation ring, with \(k\) algebraically closed and a section \(k\to R/\m^2\). For a proper ideal \(I\) write \(C_{R/I}=\Spec\operatorname{gr}_{\m}(R/I)\subset T_R=(\m/\m^2)^\vee\). Let \(I,J\) be ideals with \(R/(I+J)\) of finite length. If addition
+\[
+               C_{R/I}\times_k C_{R/J}\longrightarrow T_R
+\]
+is dominant, then \(\chi_R(R/I,R/J)>0\).
+
+\proof{proof}{Proof}
+First let \(I=P\) and \(J=Q\) be prime. If \(\dim R/Q=0\), dominance forces \(P=0\), giving the assertion. Otherwise choose an alteration through the blowup as in Lemma~\ref{LLIN}. Write \(\pi:N_{\Sigma/Z'}\to\Sigma\) for its normal line. With the notation of Lemma~\ref{LLFT}, the map
+\[
+ \begin{aligned}
+ N_{\Sigma/Z'}\times C_{R/P}\times W&\longrightarrow\Sigma\times(T_R\oplus W),\\
+ (l,x,w)&\longmapsto(\pi(l),x+\lambda(l),w)
+ \end{aligned}
+\]
+lands in \(u^{-1}(C)\). Indeed
+\[
+ v=\widetilde u(\pi(l),x+\lambda(l),w)-\iota(l)
+\]
+satisfies \(\beta(v)=x\in C_{R/P}\), so \(\alpha(v)\in C\). The subtraction leaves the image under \(\alpha\) unchanged.
+
+Since \(\lambda\) is surjective and addition is dominant, the composite to \(T_R\oplus W\) is dominant. Theorem~\ref{LGAB} gives positivity.
+
+For arbitrary \(I,J\), the underlying tangent cone is the union of the cones of the minimal primes over the ideal \cite[Lemma~2.4]{Lau}. One pair therefore has dominant sum. Both primes occur in prime filtrations of the two quotients. Their contribution is positive, and every other contribution is nonnegative by Theorem~\ref{LGAB}. This is \cite[Propositions~5.6 and 5.7]{Lau}.
+\endentry
+
+\entry{LSYM}{Lemma}{Moving one tangent space by a permutation}
+\related{LCOV LPOS}
+\keywords{Lau symmetric group transposition transverse tangent spaces}
+Let \(n\ge2\) be invertible in an algebraically closed field \(k\), and let
+\[
+            V_n=\{(t_1,\ldots,t_n)\in k^n:\textstyle\sum_i t_i=0\}.
+\]
+Given subspaces \(U,W\subset V_n\) of complementary dimensions, some permutation \(g\in S_n\) satisfies \(gU\cap W=0\).
+
+Consequently, if \(C_1,C_2\subset V_n\) are nonempty closed cones of complementary dimensions and \(C_1\) is invariant under \(S_n\), then \(C_1\times C_2\to V_n\) by addition is dominant.
+
+\proof{proof}{Proof}
+Replace \(U\) by a translate minimizing \(\dim(U\cap W)\). If \(0\ne v\in U\cap W\), its coordinates cannot all be equal. For a transposition \(\tau=(ij)\),
+\[
+                     (\tau-1)v=(v_j-v_i)(e_i-e_j).
+\]
+The graph joining unequal coordinates is connected, so these vectors span \(V_n\). Since \(U+W\) is proper, choose \(\tau\) with \((\tau-1)v\notin U+W\). If \(x\in U\) and \(\tau x\in W\), then \((\tau-1)x\) belongs both to \(U+W\) and to the line spanned by \((\tau-1)v\). Thus \(\tau x=x\). The new intersection is the fixed subspace of the old one, excluding \(v\). This contradicts minimality.
+
+Pass to the reduced cones and take smooth points on components of maximal dimension, away from the other components. Apply the first assertion to their tangent spaces. At the translated first point and the chosen second point the differential of addition is an isomorphism. Hence the image contains a nonempty open subset \cite[Lemmas~6.1 and 6.2]{Lau}.
+\endentry
+
+\entry{LCOV}{Proposition}{A regular symmetric cover}
+\related{LSYM LPOS LEXM}
+\keywords{Lau symmetric polynomials splitting algebra first order coefficient field finite flat}
+Let \((R,\m,k)\) be regular local of dimension \(d>0\), choose regular parameters \(x_1,\ldots,x_d\), and put \(n=d+1\). Let \(s_i\) be the elementary symmetric polynomials in \(n\) variables. Then
+\[
+ S=R[t_1,\ldots,t_n]/(s_1,s_2-x_1,\ldots,s_n-x_d)
+\]
+is regular local, finite free over \(R\) of rank \(n!\), with residue field \(k\). The residue map \(S/\m_S^2\to k\) has a section and the tangent representation of \(S_n\) on \(T_S\) is the sum-zero subspace of \(k^n\). For finite discrete \(R\)-modules \(M,N\) with \(M\otimes_R N\) of finite length,
+\[
+ \chi_S(S\otimes_R M,S\otimes_R N)=n!\,\chi_R(M,N).
+\]
+
+\proof{proof}{Proof}
+The ring represents ordered factorizations of \(X^n+\sum_{i=2}^n(-1)^i x_{i-1}X^{n-i}\) into linear factors. Adjoin a first root, divide by its monic linear factor, and repeat. These are monic extensions of ranks \(n,n-1,\ldots,1\).
+
+Modulo \(\m\) every \(t_i\) is nilpotent. Thus \(S\) is local with maximal ideal generated by the \(t_i\) and residue field \(k\). Its dimension is \(d\). The relation \(s_1=0\) leaves \(d\) generators, proving regularity and identifying the dual of the cotangent representation with the sum-zero space. Since \(x_i=s_{i+1}\), the map \(R\to S/\m_S^2\) factors through \(k\), giving the section.
+
+Flat base change carries the Tor modules to their extensions. A copy of \(k\) extends to \(S/\m S\) of length \(n!\), which gives the formula. See \cite[Proposition~6.3]{Lau}.
+\endentry
+
+\entry{LPOS}{Theorem}{Serre positivity by alterations}
+\uses{LAPP LCOV LSYM LDOM LGAB}
+\related{0POS CNUM 0PSC LEXM}
+\keywords{Eike Lau Gabber alterations de Jong Serre positivity proof tangent cones}
+Let \(R\) be a regular local ring. Let \(M,N\) be nonzero finite discrete \(R\)-modules such that \(M\otimes_R N\) has finite length and \(\dim M+\dim N=\dim R\). Then
+\[
+                         \chi_R(M,N)>0.
+\]
+
+\proof{proof}{Proof}
+This is Lau’s proof \cite[Theorem~6.4]{Lau}. Use Serre’s theorem in equal characteristic and in the unramified case \cite{Serre}. In ramified mixed characteristic apply the approximation of Input~\ref{LAPP}. Thus \(R\) may be taken essentially of finite type over a complete discrete valuation ring with algebraically closed residue field \(k\).
+
+Arrange that \(n=\dim R+1\) is at least two and invertible in \(k\). Indeed one may increase the dimension by passing to \(R[t]_{(\m,t)}\), extending \(M\) and letting \(t\) act as zero on \(N\). The first dimension increases by one and the second stays fixed. A free resolution of \(M\) extends to the new ring and gives the original Tor modules when tensored with \(N\).
+
+Form the symmetric cover \(S\) of Proposition~\ref{LCOV}. Take prime filtrations of \(M,N\) over \(R\) and extend the filtrations to \(S\). The cyclic factors have the form \(S/PS,S/QS\). Each pair contributes a nonnegative number by Theorem~\ref{LGAB} and prime filtrations over \(S\).
+
+Choose one factor of maximal dimension in each original filtration. Their dimensions are unchanged by finite faithfully flat extension. Their tangent cones in \(T_S\) therefore have complementary dimensions. The extended ideals are invariant under \(S_n\), so Lemma~\ref{LSYM} makes addition of the cones dominant. Proposition~\ref{LDOM} makes this contribution strictly positive. Thus \(n!\chi_R(M,N)>0\) by Proposition~\ref{LCOV}.
+
+\para{Remark}
+The symmetry is used on the ideals \(PS,QS\) before separating them into prime components. Individual components need not be invariant.
+\endentry
+
+\entry{LEXM}{Example}{Two curves with a common tangent}
+\uses{LCOV LDOM}
+\related{LPOS}
+\keywords{tangent plane curves contact order symmetric cover}
+Let \(k\) be algebraically closed of characteristic different from \(3\), \(R=k[x,y]_{(x,y)}\), and \(m\ge2\). Both \(R/(y)\) and \(R/(y-x^m)\) have tangent cone \(y=0\). On the cover of Proposition~\ref{LCOV},
+\[
+               t_1+t_2+t_3=0,\qquad x=s_2,\qquad y=t_1t_2t_3.
+\]
+Since \(s_2^m\) has order \(2m>3\), the two initial equations are now \(t_1t_2t_3=0\). Each cone is the union of three distinct lines in the sum-zero plane. A line from one and a different line from the other add to the plane. Proposition~\ref{LDOM} applies on the cover.
+
+The original multiplicity is \(m\), by the single equation \(x^m=0\) on \(y=0\). The cones on the cover detect strict positivity for every \(m\) although they are independent of \(m\). Compare \cite[Example~6.5]{Lau}.
+\endentry

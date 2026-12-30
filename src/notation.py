@@ -175,3 +175,12 @@ term(r'\delta',r'Dimension from normalized matrix rank over the residue field.',
 term(r'\ell_{\mathrm c}',r'Continuous length, the sum of the dimensions of the layers for the maximal ideal.','CLEN','dimension representations arithmetic continuous-intersection','continuous length')
 term(r'\boxtimes_R',r'Derived external product in disjoint sets of matrix factors.','CXPR','continuous representations continuous-intersection','independent labels')
 term(r'M_F',r'Arithmetic representation of a finite domain over a chosen regular subring with compatible parameter roots.','CARP','arithmetic continuous-intersection','continuous representation')
+
+term(r'S_{12}(R)',r'Endomorphisms of the continuous line with two matrix factors. The commuting images of \(S_1(R)\) and \(S_2(R)\) act in the first and second coordinates.','CXPR','continuous representations continuous-intersection fundamental','S1 S2 independent factors')
+term(r'\widehat\otimes_{P_0}',r'Ordinary tensor with the continuous line followed by separated completion at each precision and passage to the inverse limit.','CTEN','arithmetic perfectoid-model','completed tensor product')
+term(r'\Gamma',r'The group \(\operatorname{Aut}_{P_0}(F^+)\) fixing the chosen parameter roots.','CARP','arithmetic perfectoid-model','Galois invariants')
+term(r'\mathscr L',r'The sheaf on the valuation space obtained from the scalar ideals acting on \(M_T\).','CSHE','valuation-lines fundamental','classes T')
+term(r'C_{R/I}',r'The tangent cone \(\operatorname{Spec}\operatorname{gr}_{\m}(R/I)\) at the closed point.','LDOM','tangent-cones','cone')
+term(r'\Sigma',r'The special fiber of the chosen regular alteration of \(\Spec(R/Q)\).','LALT','alterations tangent-cones','Sigma')
+term(r'\mathcal N_s',r'The normal bundle of the alteration in projective space restricted to its special fiber.','LALT','alterations tangent-cones','normal bundle')
+term(r'H',r'The direct sum of the tangent space \(T_R\) of the local ring and the space of global vector fields on the special projective space.','LALT','alterations LLFT LDOM','generic section')

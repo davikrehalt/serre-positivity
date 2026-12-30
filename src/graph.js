@@ -2,7 +2,18 @@
 // Each vertex is a tag. The graph is assembled from the proof dependencies,
 // retaining a single vertex for a result used in several arguments.
 const compactNames={
- CNUM:'Continuous positivity',CTWO:'Two comparisons',CCMP:'CM intersection',
+ LPOS:'Positivity',LGAB:'Generic fiber',LAPP:'Approximation',LDEF:'Normal cone',LGEN:'Generic section',
+ LALT:'Regular alteration',LLIN:'Normal line',LLFT:'Lift of the section',LDOM:'Cone addition',
+ LSYM:'Transversality',LCOV:'Symmetric cover',LEXM:'Tangent curves',
+ CSET:'Finite sets',CINV:'Exact invariants',CTRC:'Small trace',CLRG:'Infinite rank',
+ CTEN:'Tensor with a line',CFIX:'Fixed vectors',CSEP:'Power basis',CEVA:'Evaluation',CPFD:'Three formulas',
+ CPOS:'Positivity',CCLS:'Class on a cover',CACT:'Two actions',CSQR:'Summable errors',
+ CRES:'Finite restriction',CFUN:'Fundamental class',CGEO:'Intersection formula',CGLB:'Global sections',
+ CACY:'Acyclic twists',CSHE:'Arithmetic sheaf',CSEC:'Sections of twists',CGEN:'Scalar generators',
+ CVEC:'Coherent sheaves',CNOR:'Norm polynomial',CCHT:'Chart cohomology',CSPA:'Valuation space',
+ CSTG:'Root stages',CIDS:'Scalar ideals',CLIM:'Closed submodules',CDIV:'Division',CRTP:'Power approximation',
+ CCAN:'Cancellation',CFIN:'Finite precision',CMUL:'Integral multiples',CKOS:'Twisted Koszul',CPER:'Perfect twists',
+ CNUM:'Positivity',CTWO:'Two comparisons',CCMP:'CM intersection',
  CTST:'Testing by descent',CCOV:'Normal cover',CFRE:'Freeness',CARP:'Arithmetic module',
  CLIN:'Continuous line',CROT:'Action of the roots',CEXT:'Finite base change',
  CCOH:'Coherent objects',CSUP:'Euler characteristic',CPRO:'Base change',CXPR:'Independent factors',
@@ -186,6 +197,10 @@ function defaultOpen(t){
  const set=new Set([t]);
  if(mobile.matches||window.innerHeight<660)return set;
  if(t==='CNUM'){set.add('CTWO');set.add('CCOV')}
+ if(t==='LPOS'){set.add('LDOM');set.add('LGAB')}
+ if(t==='CPOS')set.add('CCLS');
+ if(t==='CGEO')set.add('CFUN');
+ if(t==='CFRE')set.add('CSET');
  if(t==='0POS')set.add('0NUM');
  if(t==='0INT')set.add('0TOR');
  if(t==='0TPR')set.add('0PRD');
@@ -294,6 +309,8 @@ function readInGraph(g,d,eligible,held){
  const inputs=held?[]:eligible.map(k=>jumpTo(k,inputNote(k)));
  const sources=d.cites.filter(k=>chosen.body.includes('#references/'+k+'"')||chosen.proofs.some(p=>p.html.includes('#references/'+k+'"')));
  const buttons=[];
+ if(alterationGroups.includes(d.group))buttons.push('<a href="#alterations">Alterations</a>');
+ if(continuousGroups.includes(d.group))buttons.push('<a href="#representations">Representations</a>');
  if(tag!==g.root)buttons.push(`<a href="#map/${tag}">Focus map</a>`);
  if(tag!==g.root&&eligible.length&&!held)buttons.push(`<button data-g="assume" data-tag="${tag}">Take as given</button>`);
  const group=groups[d.group];
@@ -306,8 +323,10 @@ function readInGraph(g,d,eligible,held){
   ${['0DIA','0SEC','0DSP','0RFT','0NCP','0TOP','0FST','0VDS','0DCT'].includes(tag)?edgeList('Positivity',['0NUM','0PSC'].filter(k=>!usedHere.includes(k)).map(k=>jumpTo(k))):''}
   ${tag==='0PSC'?edgeList('Definitions and normalization',['0VEC','0OMG','0PEV','0RKV','0PUS','0INS','0ORI'].map(k=>jumpTo(k))):''}
   ${tag==='0PSC'?edgeList('Consequences',['0KEX','0QEI','0MIN','0POS'].map(k=>jumpTo(k))):''}
-  ${tag==='0PSC'?edgeList('Other proofs',['CNUM','0NUM','0INT'].map(k=>jumpTo(k))):''}
-  ${tag==='CNUM'?edgeList('Continuous representations',['CLIN','CARP','CFRE','CTST','0PSC'].map(k=>jumpTo(k))):''}
+  ${tag==='0PSC'?edgeList('Other proofs',['CNUM','CPOS','LPOS','0NUM','0INT'].map(k=>jumpTo(k))):''}
+  ${tag==='CNUM'?edgeList('Continuous representations',['CLIN','CARP','CFRE','CTST','CPOS','CGEO'].map(k=>jumpTo(k))):''}
+  ${tag==='LPOS'?edgeList('Lau and Gabber',['LALT','LDEF','LLIN','LLFT','LEXM'].map(k=>jumpTo(k))):''}
+  ${tag==='CPOS'?edgeList('Fundamental class',['CARP','CFUN','CRES','CGEO'].map(k=>jumpTo(k))):''}
   ${tag==='0NUM'?edgeList('Related proofs',['0PSC','0INT','0POS'].map(k=>jumpTo(k))):''}
   ${tag==='0INT'?edgeList('Related formulas',['0NUM','0IND','0SYM','0JLB','0FIN'].map(k=>jumpTo(k))):''}
   ${edgeList(outgoing.length?'Also used in':'Used in',otherUses.map(k=>jumpTo(k)))}
@@ -317,6 +336,11 @@ function readInGraph(g,d,eligible,held){
 }
 
 
+const positivityMaps=[['0PSC','Integration'],['CNUM','Continuous representations'],['CPOS','Class on a cover'],['LPOS','Alterations'],['0NUM','Lengths']];
+function proofRoutes(t){
+ const rail=positivityMaps.map(([root,label])=>'<a href="#map/'+root+'"'+(root===t?' aria-current="page"':'')+'>'+label+'</a>').join('');
+ return '<nav class="proof-routes" aria-label="Proofs of positivity">'+rail+'</nav>'
+}
 function showMap(t,state,variant,at){
  view='map';focus=t;document.body.dataset.view=view;
  const d=items[t];
@@ -341,6 +365,7 @@ function showMap(t,state,variant,at){
  }
  content.innerHTML=`<div class="map-heading"><h1>Proof map</h1><select id="map-for" aria-label="Choose a result">${goals}</select>
  ${switches.join('')}</div>
+ ${proofRoutes(t)}
  <div class="map-frame">
  <div class="map-toolbar">
  <div class="map-actions"><button data-g="stage" title="Show one more layer of inputs">One level deeper</button><button data-g="all">Expand all</button><button data-g="reset">Reset</button></div>

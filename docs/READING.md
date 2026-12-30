@@ -170,3 +170,11 @@ The diagram records the dependencies specified in the sources. It omits routine 
 The [chapter](representations.html) includes the construction of the continuous line, its dimension, the action of parameter roots and the arithmetic representation.
 
 The [proof map](continuous-map.html) separates the [intersection of two Cohen–Macaulay representations](index.html#CCMP) from the [two comparisons](index.html#CTWO). The [supported test](index.html#CTST) uses rational descent with associative coefficients. [CVAL](index.html#CVAL) identifies the length function of a representation with the one obtained from the absolute integral closure.
+
+[CARP](arithmetic.html) uses equivariant functions on embeddings with values in the absolute integral closure tensored with the continuous line. [CSET](index.html#CSET) computes their rank for every finite continuous set with Galois action. [CPFD](index.html#CPFD) compares this construction with perfectoidization.
+
+The [class comparison map](class-map.html) leads to a second proof, [CPOS](index.html#CPOS), via the integral sheaf on a valuation space. [CFUN](fundamental-class.html) compares the arithmetic representation with the fundamental class in the rational Grothendieck group. The [intersection formula](index.html#CGEO) uses the two original domains.
+
+## Alterations
+
+The [chapter on alterations](alterations.html) follows Eike Lau’s proof. [Gabber’s formula](index.html#LGAB) gives nonnegativity, vanishing under a strict dimension inequality and a criterion for positivity. [LDOM](index.html#LDOM) deduces positivity from dominance of addition on the tangent cones. The [proof map](alteration-map.html) shows the role of the finite symmetric cover. For a worked example see [two curves with a common tangent](index.html#LEXM).

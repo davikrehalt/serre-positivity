@@ -501,3 +501,9 @@ dialog[open]::backdrop{background:#0d192635}
  #navigation{font-size:13px;white-space:nowrap}
  .bar .brand svg{display:none}
 }
+
+.proof-routes{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 21px;font-size:14px;margin:0 0 12px}
+.proof-routes a{padding:1px 0 3px;border-bottom:2px solid transparent}
+.proof-routes a[aria-current=page]{color:var(--ink);font-weight:650;border-color:var(--link)}
+@media(max-width:775px){.proof-routes{font-size:13px;gap:2px 14px;margin-bottom:9px}}
+@media print{.proof-routes{display:none}}

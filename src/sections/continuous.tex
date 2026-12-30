@@ -122,6 +122,17 @@ Let \((A,\m,k)\) be a complete Noetherian local ring. For a finite set of labels
 \]
 in Construction~\ref{CLIN}, dividing lengths by \(p^{\sum_i j_i}\). Write \(S_I(A)\) for the resulting ring. For the empty set it is \(A\). For nonempty \(I\), the diagonal sequence is cofinal and gives subdivision by \(p^{|I|}\). Subscripts \(1,2,12\) denote the sets \(\{1\},\{2\},\{1,2\}\).
 
+For example, at stages \(i,j\) over \(R\) the two inclusions into \(S_{12}(R)\) are
+\[
+ \begin{aligned}
+ M_{p^i}(R)&\longrightarrow M_{p^{i+j}}(R),&
+           X&\longmapsto X\otimes 1_{p^j},\\
+ M_{p^j}(R)&\longrightarrow M_{p^{i+j}}(R),&
+           Y&\longmapsto 1_{p^i}\otimes Y .
+ \end{aligned}
+\]
+After completion these give \(S_1(R)\to S_{12}(R)\leftarrow S_2(R)\). Interleaving the coordinates identifies \(S_{12}(R)\) with a single completed matrix algebra. The two inclusions specify which operators act in each coordinate.
+
 For disjoint \(I,K\) the two maps into \(S_{I\sqcup K}(A)\) have commuting images. They extend from finite stages since each preserves every distance. For right modules over the respective rings put
 \[
  M\boxtimes_A N=

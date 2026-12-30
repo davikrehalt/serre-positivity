@@ -1,0 +1,120 @@
+\section{alterations}{Gabber’s formula on an alteration}
+
+\entry{LAPP}{Input}{Geometric approximation}
+\related{LALT LPOS}
+\keywords{approximation Gabber Berthelot Hochster ramified regular local}
+A regular local ring is called geometric here if it is essentially of finite type over a complete discrete valuation ring. Let \(M,N\) be finite discrete modules over a ramified regular local ring \(R\) of mixed characteristic, with \(M\otimes_R N\) of finite length. There exist a geometric regular local ring \(R_0\) with algebraically closed residue field and finite discrete \(R_0\)-modules \(M_0,N_0\) such that
+\[
+ \begin{aligned}
+ (\dim R_0,\dim M_0,\dim N_0)&=(\dim R,\dim M,\dim N),\\
+ \ell_{R_0}(M_0\otimes_{R_0}N_0)&<\infty,\\
+ \chi_{R_0}(M_0,N_0)&=\chi_R(M,N).
+ \end{aligned}
+\]
+This is the approximation step of Gabber’s method \cite[§1 and Appendix]{HochG}, \cite[Lemma~3.1]{Lau}. In the other characteristics the final reduction can instead use Serre’s theorem.
+\endentry
+
+\entry{LDEF}{Lemma}{Specialization to the normal cone}
+\related{LALT LGAB}
+\keywords{Gabber proper support deformation Rees sheaf associated graded intersection}
+Let \(X\) be separated of finite type over a Noetherian local ring \(R\). Let \(Z\hookrightarrow X\) be a regular closed immersion with ideal \(\mathcal I\), and let \(\mathcal M\) be coherent on \(X\). Suppose \(Z\cap\operatorname{Supp}\mathcal M\) is proper over \(R\) and lies over the closed point. For such a pair put
+\[
+ \chi_X(\mathcal M,\mathcal O_Z)=
+ \sum_i(-1)^i\ell_R H^i\mathbf R\Gamma
+ \big(X,\mathcal M\Lot_{\mathcal O_X}\mathcal O_Z\big).
+\]
+Regard \(\operatorname{gr}_{\mathcal I}\mathcal M\) as a sheaf on the normal bundle \(\mathcal N=N_{Z/X}\). Then
+\[
+ \chi_X(\mathcal M,\mathcal O_Z)=
+ \chi_{\mathcal N}(\operatorname{gr}_{\mathcal I}\mathcal M,\mathcal O_Z)
+\]
+where the right side uses the zero section.
+
+\proof{proof}{Proof}
+Use deformation to the normal cone as in \cite[Remark~4.3]{Lau}. In the relative spectrum of \(\mathcal O_X[t,\mathcal I/t]\), the immersion of \(Z\times\mathbf A^1\) is regular. Locally it is cut out by \(f_i/t\) for a regular sequence generating \(\mathcal I\). The extended Rees module
+\[
+       \bigoplus_{l\in\Z}\mathcal I^{\max(l,0)}\mathcal M\,t^{-l}
+\]
+has derived fibers \(\mathcal M\) and \(\operatorname{gr}_{\mathcal I}\mathcal M\) at \(1\) and \(0\). Indeed multiplication by \(t-1\) and by \(t\) is injective, and the two quotients are evaluation and associated grading.
+
+Pull back in the derived sense to \(Z\times\mathbf A^1\) and take derived global sections. The resulting bounded object has finite homology over \(R[t]\) killed by a power of \(\m_R\), by the support assumption and properness. Taking the two fibers commutes with these operations since each fiber is computed by a single cofiber. Filter the homology by powers of \(\m_R\). For a finite module over \(k[t]\), where \(k\) is the residue field, the alternating dimension of either derived fiber equals the generic rank by a finite free resolution. Additivity proves the formula.
+\endentry
+
+\entry{LGEN}{Lemma}{Evaluation at the generic section}
+\related{LGAB}
+\keywords{Gabber generic fiber vector bundle zero section dimension Euler characteristic}
+Let \(D\) be a proper scheme over a field \(k\), \(\mathcal N\) a vector bundle of rank \(r\) on \(D\), and \(u:D\times_k H\to\mathcal N\) a surjective bundle map from a finite-dimensional vector space \(H\). Let \(\mathcal F\) be a coherent sheaf on the total space of \(\mathcal N\), with support of dimension at most \(r\). Write \(\eta=\Spec k(H)\) for the generic point of \(H\). Then \((u^*\mathcal F)_\eta\) has finite support on \(D_\eta\), and
+\[
+ \chi_{\mathcal N}(\mathcal F,\mathcal O_D)
+   =\dim_{k(H)} H^0(D_\eta,(u^*\mathcal F)_\eta).
+\]
+If the dimension bound is strict, this number is zero.
+
+\proof{proof}{Proof}
+Pullback along the bundle surjection is flat and its composite with the zero section is the zero section. The pulled-back support has dimension at most \(\dim H\), strictly smaller in the last case. Its generic fiber is zero-dimensional or empty, and proper over \(k(H)\).
+
+Let \(q:D\times H\to H\) be projection. The object \(\mathbf Rq_*u^*\mathcal F\) has bounded coherent homology by properness and hence is perfect on the affine space \(H\). Its derived fiber at the origin computes the left side by derived base change, since \(D\times H\) is flat over \(H\). Its generic fiber has homology only in degree zero. The two alternating dimensions are the same rank of a perfect object on the connected scheme \(H\). See \cite[Lemma~4.4]{Lau}.
+\endentry
+
+\entry{LALT}{Construction}{The normal bundle and the special fiber}
+\related{LGAB LGEN LLIN LDOM}
+\keywords{de Jong alteration normal cone first order coefficient field special fiber directions}
+Let \((R,\m,k)\) be regular local, essentially of finite type over a complete discrete valuation ring, of dimension \(d\), with \(k\) algebraically closed. Fix a section \(k\to R/\m^2\) of the residue map. Take primes \(P,Q\subset R\) with \(R/(P+Q)\) Artinian and put
+\[
+ X=\Spec R,\quad Y=\Spec(R/P),\quad Z=\Spec(R/Q),\quad
+ a=\dim Y,\quad b=\dim Z.
+\]
+Choose a projective alteration \(g:Z'\to Z\) with \(Z'\) integral regular, of generic degree \(\delta\), by de Jong’s theorem \cite[Thms.~4.1 and 6.5]{deJ}. Embed \(Z'\) as a closed subscheme of \(X'=\mathbf P^n_R\), write \(\mathcal I\) for its ideal, and put
+\[
+ Y'=\mathbf P^n_Y,\qquad \Sigma=Z'\times_R k,\qquad
+ \mathcal N=N_{Z'/X'},\quad\mathcal N_s=\mathcal N|_{\Sigma}.
+\]
+The immersion is regular of codimension \(n+d-b\). The graded algebra \(\mathcal F=\operatorname{gr}_{\mathcal I}\mathcal O_{Y'}\) is a quotient of \(\operatorname{gr}_{\mathcal I}\mathcal O_{X'}\). Regard it as a coherent algebra on \(\mathcal N\). On \(\mathcal N_s\) put
+\[
+ \mathcal G_j=\m^j\mathcal F/\m^{j+1}\mathcal F,\qquad
+ C=\operatorname{Spec}_{\mathcal N_s}\mathcal G_0\subseteq\mathcal N_s.
+\]
+Only finitely many layers are nonzero, since \(P+Q\) kills the graded algebra. The support of \(\mathcal F\) is the normal cone of \(Z'\cap Y'\) in \(Y'\). Its dimension is \(n+a\) by the local dimension formula for associated graded rings \cite[Remark~2.1]{Lau}. In particular
+\[
+ \dim\operatorname{Supp}\mathcal G_j\le n+a\le n+d-b=\operatorname{rank}\mathcal N
+\]
+by Serre’s dimension inequality.
+
+\para{The map of bundles}
+Write \(T_R=(\m/\m^2)^\vee\) for the tangent space, \(W=H^0(\mathbf P^n_k,\mathcal T_{\mathbf P^n_k/k})\), and \(H=T_R\oplus W\). The section of \(R/\m^2\to k\) gives the splitting into base and projective directions over the special fiber. Differentiate the equations of \(Z'\) on \(\mathbf P^n_{R/\m^2}\), dualize and evaluate the vector fields. This gives
+\[
+                    u:\Sigma\times_k H\twoheadrightarrow\mathcal N_s .
+\]
+Indeed on each closed fiber the conormal map is injective by regularity of \(X'\) and \(Z'\). The tangent bundle of projective space is generated by global vector fields. This is the construction of \cite[§§4.2 and 4.3]{Lau}.
+\endentry
+
+\entry{LGAB}{Theorem}{Gabber’s generic-fiber formula}
+\uses{LALT LDEF LGEN}
+\related{LDOM LPOS LLIN 0SVN}
+\keywords{Gabber nonnegativity vanishing positivity generic section de Jong alteration}
+Let \(R\) be a regular local ring essentially of finite type over a complete discrete valuation ring, with algebraically closed residue field \(k\) and a section \(k\to R/\m^2\). Let \(P,Q\) be primes with \(R/(P+Q)\) Artinian. For a regular projective alteration of \(\Spec(R/Q)\) of degree \(\delta\), use the special fiber \(\Sigma\), the bundle map \(u:\Sigma\times H\to\mathcal N_s\) and the layers \(\mathcal G_j\) of Construction~\ref{LALT}. At \(\eta=\Spec k(H)\) put
+\[
+ V_j=H^0(\Sigma_\eta,(u^*\mathcal G_j)_\eta).
+\]
+These are finite-dimensional vector spaces and
+\[
+     \delta\,\chi_R(R/P,R/Q)=\sum_{j\ge0}\dim_{k(H)} V_j .
+\]
+In particular the multiplicity is nonnegative, vanishes when \(\dim R/P+\dim R/Q<\dim R\), and is positive precisely when
+\[
+   u^{-1}(C)\longrightarrow H,\qquad C=\operatorname{Supp}\mathcal G_0,
+\]
+is dominant.
+
+\proof{proof}{Proof}
+Use induction on \(b=\dim R/Q\), proving the formula and the vanishing assertion together. For \(g:Z'\to Z=\Spec(R/Q)\), the alternating class of \(\mathbf Rg_*\mathcal O_{Z'}\) in \(G_0(Z)\) is \(\delta[\mathcal O_Z]\) plus a class supported in smaller dimension, by generic rank. Each lower-dimensional term pairs to zero with \(R/P\) by prime filtration and the induction hypothesis. For \(b=0\) the error is absent. The projection formula, with \(Y'=\mathbf P^n_{R/P}\), gives
+\[
+       \delta\,\chi_R(R/P,R/Q)=\chi_{X'}(\mathcal O_{Y'},\mathcal O_{Z'}).
+\]
+
+Lemma~\ref{LDEF} expresses the right side on \(\mathcal N\) using \(\mathcal F\). Filter by powers of \(\m\). The restriction of the zero-section Koszul resolution to \(\mathcal N_s\) is the zero-section resolution over \(\Sigma\), so the sum is
+\[
+              \sum_j\chi_{\mathcal N_s}(\mathcal G_j,\mathcal O_\Sigma).
+\]
+Lemma~\ref{LGEN} gives the formula, including the vanishing required for induction. Every layer is a module over \(\mathcal G_0\). Thus emptiness of the generic fiber of \(u^{-1}(C)\) kills every term, and nonemptiness gives \(V_0\ne0\) since that fiber is finite. See \cite[Proposition~4.10]{Lau}.
+\endentry
