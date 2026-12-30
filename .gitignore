@@ -1,0 +1,8 @@
+node_modules/
+__pycache__/
+*.py[cod]
+.browser-checks/
+src/data.json
+.DS_Store
+.env
+.env.*

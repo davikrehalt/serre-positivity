@@ -1,0 +1,157 @@
+\section{intersection}{Intersection multiplicity}
+
+\entry{0MUL}{Definition}{Intersection multiplicity}
+\related{0HYP 0INT 0POS}
+\keywords{Euler characteristic chi_R finite modules regular local ring}
+Let \(R\) be a regular local ring. Let \(M,N\) be finite discrete \(R\)-modules such that \(M\otimes_R N\) has finite length. The \emph{intersection multiplicity} of \(M,N\) over \(R\) is
+\[
+     \chi_R(M,N)=\sum_{i\ge0}(-1)^i\ell_R\big(\Tor_i^R(M,N)\big).
+\]
+Here \(\ell_R\) denotes ordinary module length. Each Tor group is finite and supported on
+\(\operatorname{Supp}M\cap\operatorname{Supp}N\subseteq\{\m_R\}\).
+The sum is finite since \(R\) has finite global dimension.
+\endentry
+
+\entry{0HYP}{Definition}{Proper intersection and notation}
+\related{0MUL 0INT 0LNG}
+\keywords{proper intersection R D E notation tensor product derived underived}
+Let \((R,\m,k)\) be a complete regular local ring with \(k\) algebraically closed of characteristic \(p>0\). Let \(D=R/\mathfrak p\) and \(E=R/\mathfrak q\) be positive-dimensional domain quotients of \(R\).
+The two quotients meet properly at the closed point if
+\begin{equation}\label{1HYP}
+       \dim D+\dim E=\dim R,\qquad D\otimes_R E\ \text{Artinian}.
+\end{equation}
+
+For a domain \(F\), the \emph{absolute integral closure} \(F^+\) is the integral closure of \(F\) in a chosen algebraic closure of \(\Frac F\). Write \([S:F]=[\Frac S:\Frac F]\) for a finite extension of domains.
+
+For a ring \(A\), an \(A\)-module is \emph{discrete} if its homology vanishes in every degree other than zero. Write \(\operatorname{Mod}(A)^\heartsuit\) for the abelian category of discrete \(A\)-modules. A discrete module is finite if it is finitely generated.
+
+Write \(\m_F\) for the maximal ideal of a local ring \(F\). Write \(\otimes\) for ordinary tensor product and \(\Lot\) for derived tensor product. Use homological indexing in the derived \(\infty\)-category.
+\endentry
+
+\entry{0INT}{Theorem}{Intersection formula}
+\uses{0TOR 0CLS 0GAL}
+\related{0PSC 0IMP 0NUM 0POS 0WIT 0IND 0SYM 0JLB 0CON 0BOX 0RPL 0SCM 0FIN 0MUL 0HYP}
+\keywords{serre positivity multiplicity intersection formula chi}
+Let \((R,\m,k)\) be a complete regular local ring with \(k\) algebraically closed of characteristic \(p>0\). Let \(D,E\) be positive-dimensional domain quotients of \(R\) such that
+\[
+        D\otimes_R E\ \text{is Artinian},\qquad
+        \dim D+\dim E=\dim R .
+\]
+Choose absolute integral closures \(D^+,E^+\). The derived tensor product \(D^+\Lot_R E^+\) is discrete. For the length \(\Lambda_{D,E}\) of Construction~\ref{0JNT},
+\begin{equation}\label{1INT}
+          \chi_R(D,E)=\Lambda_{D,E}(D^+\otimes_R E^+)>0 .
+\end{equation}
+
+\proof{proof}{Proof}
+Take \(L_D,L_E\) as in Definition~\ref{0ONE}. By Corollary~\ref{0TOR} the derived tensor product is discrete. Thus Theorem~\ref{0CLS} gives
+\[
+             [D^+\otimes_R E^+]=\chi_R(D,E)\,[L_D\otimes_k L_E].
+\]
+By Proposition~\ref{0GAL}, \(\Lambda_{D,E}\) respects the defining relations and takes value one on \(L_D\otimes_k L_E\). Applying it to the equality gives \(\chi_R(D,E)=\Lambda_{D,E}(D^+\otimes_R E^+)>0\).
+
+\para{Remark}
+Theorem~\ref{0NUM} gives a direct numerical proof. It uses the product formula of Construction~\ref{0JNT} and the two replacements of Corollary~\ref{0FST} and Proposition~\ref{0SEC}. Independence of the choices is unnecessary for positivity.
+\endentry
+
+\entry{0NUM}{Theorem}{Serre positivity by comparison of lengths}
+\uses{0NCP 0FST 0DIA 0SEC 0JNT 0TOR}
+\related{0PSC 0IMP 0SIM 0WIT 0SUP 0POS 0LNG 0INT 0RPL 0HYP 0MUL}
+\keywords{finite normal cover diagonal prime quotients direct numerical proof Serre positivity numerical intersection formula length absolute integral closures}
+Let \((R,\m,k)\) be a complete regular local ring with \(k\) algebraically closed of characteristic \(p>0\). Let \(D,E\) be positive-dimensional domain quotients of \(R\) with \(D\otimes_R E\) Artinian and \(\dim D+\dim E=\dim R\). Then
+\[
+                    \chi_R(D,E)>0.
+\]
+
+\proof{proof}{Proof}
+Choose \(D^+,E^+\). For \(F=D,E\) choose \(J_F\subseteq F\) as in Lemma~\ref{0PRM}. Take the length \(\lambda_F\) of Construction~\ref{0LAM} on discrete \(F^+/\m_{J_F}F^+\)-modules. Construction~\ref{0JNT} gives a joint length \(\Lambda_{D,E}\) on discrete \(D^+\otimes_R E^+\)-modules, positive and finite on the ring. Use the convention of Definition~\ref{0SUP} for Euler characteristics.
+
+Since \(E\) is perfect over \(R\), the intersection \(D\Lot_R E\) is perfect over \(D\). The finite normal cover calculation of Lemma~\ref{0NCP} applies to it. This gives the first comparison (Corollary~\ref{0FST})
+\[
+           \chi_R(D,E)=\chi_{\lambda_D}(D^+\Lot_R E).
+\]
+
+To apply the same calculation in the second factor, we must realize \(D^+\Lot_R E\) as a perfect module over a ring of the form \(H\Lot_{J_E}E\). Here \(H\) may be any \(J_E\)-algebra satisfying the support and finiteness hypotheses of Lemma~\ref{0NCP}.
+
+Write \(W_Q=W_Q((\widehat{D^+})^\flat)\) for \(Q=R,E,J_E\), with completion at \(\m_D\). Proposition~\ref{0DIA} gives
+\[
+               W_R\Lot_R E\simeq W_E\simeq W_{J_E}\Lot_{J_E} E .
+\]
+Choose regular parameters \(z_i\) of \(R\). Write \(\bar z_i\) for their images in \(E\), and \(z_i^\flat\) for compatible roots of their images in \(D^+\), viewed in the tilt. Extending the Koszul presentation of Proposition~\ref{0RFT} along \(W_R\to W_E\) gives
+\[
+ \begin{aligned}
+      K_{W_E}\big((\bar z_i-[z_i^\flat])_i\big)
+             &\simeq\widehat{D^+}\Lot_{W_R}W_E\\
+             &\simeq D^+\Lot_R E .
+ \end{aligned}
+\]
+The last equivalence uses base change over \(R\) and invariance of this intersection under completion. Base change over \(J_E\) makes the Koszul object perfect over \(H\Lot_{J_E}E\) with \(H=W_{J_E}\).
+
+Lemma~\ref{0DSP} identifies the Koszul generator for the support with \(D^+\Lot_R k\). Its finiteness follows from the first comparison with \(k\) in place of \(E\). Thus the finite normal cover calculation applies again, giving the second comparison (Proposition~\ref{0SEC})
+\[
+          \chi_{\lambda_D}(D^+\Lot_R E)
+                    =\chi_{\Lambda_{D,E}}(D^+\Lot_R E^+).
+\]
+
+By Corollary~\ref{0TOR} the last derived tensor product is discrete. Hence
+\[
+               \chi_R(D,E)=\Lambda_{D,E}(D^+\otimes_R E^+)>0 .
+\]
+\endentry
+
+\entry{0POS}{Corollary}{Positivity of intersection multiplicity}
+\uses{0NUM}
+\related{0PSC 0INT 0SCM 0FIN 0MUL 0HYP 0ZER}
+\keywords{Serre positivity all modules positive vanishing}
+Let \(R\) be a regular local ring and \(M,N\) nonzero finite discrete \(R\)-modules.
+If \(M\otimes_R N\) has finite length and
+\(\dim M+\dim N=\dim R\), then the intersection multiplicity of Definition~\ref{0MUL} satisfies \(\chi_R(M,N)>0\).
+
+\proof{proof}{Proof}
+In equal characteristic this is Serre's theorem \cite[Ch.~V]{Serre}.
+In mixed characteristic, \cite[Lem.~5.1]{OA} reduces the assertion to positive-dimensional prime quotients of a complete regular local ring with algebraically closed residue field. Apply Theorem~\ref{0NUM}.
+
+\para{Remark}
+The same reduction applies to Theorem~\ref{0PSC}. In that proof both replacements are made on ordered spaces and the positive class is transported to the ordinary intersection.
+\endentry
+
+\entry{0SCM}{Lemma}{The finite Cohen–Macaulay case}
+\uses{0RNK 0ACY 0RPR 0GEN}
+\related{0PSC 0FIN 0PNT 0ECN}
+\keywords{small maximal Cohen Macaulay modules points cone ranks}
+Let \(R\) be a regular local ring. Let \(D,E\) be domain quotients with \(D\otimes_R E\) Artinian and \(\dim D+\dim E=\dim R\). Let \(M\) and \(N\) be finite discrete modules over \(D\) and \(E\), respectively. Assume they are maximal Cohen--Macaulay of positive ranks \(r\) and \(s\). For a finite discrete \(R\)-module \(L\), put \(f_L(V)=\ell_R(L\otimes_R V)\) on finite-length discrete \(R\)-modules. For the cone of Definition~\ref{0CNE} and the product of Proposition~\ref{0RPR},
+\[
+          \chi_R(D,E)=
+          \left|\frac{f_M}{r}\star\frac{f_N}{s}\right|.
+\]
+For every parameter ideal \(Q\subset D\), \(f_M(D/Q)/r=e_D(Q)\). The corresponding assertion holds for \(N\) over \(E\).
+
+\proof{proof}{Proof}
+Lemma~\ref{0RNK} twice gives \(\chi_R(M,N)=rs\,\chi_R(D,E)\). Lift systems of parameters of \(D,E\) to \(R\). They are regular on \(M,N\), respectively, so Lemma~\ref{0ACY} gives \(\Tor_i^R(M,N)=0\) for \(i>0\). Thus \(\chi_R(M,N)=\ell_R(M\otimes_R N)=|f_M\star f_N|\).
+
+Since the parameters are regular on \(M\), the Koszul formula gives \(\ell_D(M/QM)=e_Q(M)\). Multiplicity in dimension \(\dim D\) is additive and vanishes on torsion \cite[Ch.~IV]{Serre}. Thus \(e_Q(M)=r e_D(Q)\) by Lemma~\ref{0GEN}. The same argument applies to \(N\).
+\endentry
+
+\entry{0FIN}{Theorem}{Intersection multiplicity in the cone over R}
+\uses{0INT 0BAL 0PNT 0RPR}
+\related{0VEC 0PUS 0CIF 0ANN 0ACN 0LOS 0TRP 0SCM 0CNE 0INT 0POS 0ECN 0POL}
+\keywords{positivity Serre real cone Cohen Macaulay points easy proof finite module formula tensor product over R}
+Let \((R,\m,k)\) be a complete regular local ring with \(k\) algebraically closed of characteristic \(p>0\). Let \(D,E\) be positive-dimensional domain quotients with \(D\otimes_R E\) Artinian and \(\dim D+\dim E=\dim R\).
+
+For \(F=D,E\), use the length \(\Lambda_F\) normalized relative to \(F\) in Theorem~\ref{0LEN}. The two points of the cone \(\mathcal P_R\) of Definition~\ref{0CNE} are given on finite-length discrete \(R\)-modules by
+\[
+                h_F(V)=\Lambda_F(F^+\otimes_R V).
+\]
+For a finite discrete \(R\)-module \(M\), put \(f_M(V)=\ell_R(M\otimes_R V)\). Use the product \(f_M\star f_N=f_{M\otimes_R N}\) and write \(|f|=\sup_{b\ge1}f(R/\m^b)\) as in Proposition~\ref{0RPR}. Then
+\begin{equation}\label{1FIN}
+ \chi_R(D,E)=|h_D\star h_E|
+              \ge h_D(k)h_E(k)\ge 1 .
+\end{equation}
+
+\proof{proof}{Proof}
+Proposition~\ref{0PNT} gives membership in the cone. Theorem~\ref{0INT} and Proposition~\ref{0BAL} give
+\[
+       \chi_R(D,E)=\Lambda_{D,E}(D^+\otimes_R E^+)
+                     =|h_D\star h_E|.
+\]
+Evaluate at \(k\). By Proposition~\ref{0RPR} the product takes the value \(h_D(k)h_E(k)\), and each factor is at least one by Proposition~\ref{0PNT}.
+\endentry

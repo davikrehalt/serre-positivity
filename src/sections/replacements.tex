@@ -1,0 +1,254 @@
+\section{replacements}{Comparison of Euler characteristics}
+
+\entry{0SVN}{Theorem}{Serre vanishing}
+\related{0MUL 0RNK 0FST 0SEC}
+\keywords{intersection multiplicity dimension vanishing theorem Roberts Gillet Soulé}
+Let \(R\) be a regular local ring. Let \(M,N\) be finite discrete \(R\)-modules such that \(M\otimes_R N\) has finite length. If
+\[
+                   \dim M+\dim N<\dim R,
+\]
+then \(\chi_R(M,N)=0\), with \(\chi_R\) as in Definition~\ref{0MUL}.
+
+This is the vanishing theorem of Roberts and Gillet--Soulé \cite{Roberts,GS}.
+\endentry
+
+\entry{0GEN}{Lemma}{Localization at the generic point}
+\related{0RNK 0VAN 0WGT 0SCM}
+\keywords{generic fiber fibre coherent objects torsion K0 rank localization}
+Let \(F\) be a Noetherian domain with fraction field \(K\). Write \(\operatorname{Coh}(F)\) for the stable \(\infty\)-category of \(F\)-modules with bounded, finitely generated homology. Let \(\operatorname{Coh}_{\rm tors}(F)\) be the fiber of the generic restriction functor
+\[
+       \operatorname{Coh}(F)\longrightarrow\Perf(K),
+             \qquad N\longmapsto N\Lot_F K.
+\]
+Then the sequence
+\[
+ K_0\operatorname{Coh}_{\rm tors}(F)
+ \longrightarrow K_0\operatorname{Coh}(F)
+ \longrightarrow K_0\Perf(K)\longrightarrow 0
+\]
+is exact. Under \(K_0\Perf(K)=\Z\), the class of \(F\) maps to \(1\).
+
+\proof{proof}{Proof}
+By flatness of \(K\), the fiber consists of the objects with torsion homology. Work modulo the image of its Grothendieck group. A map inducing an equivalence at the generic point has fiber in \(\operatorname{Coh}_{\rm tors}(F)\), so its source and target have equal classes.
+
+For finite discrete \(F\)-modules \(M,N\), finite presentation gives
+\[
+  \operatorname{Hom}_F(M,N)\otimes_F K
+     \simeq \operatorname{Hom}_K(M\otimes_F K,N\otimes_F K).
+\]
+Thus any isomorphism at the generic point lifts to a map \(M\to N\) after multiplication by a nonzero element of \(F\). It follows that the class of a finite discrete \(F\)-module of generic rank \(r\) is \(r[F]\) in the quotient. Finite truncation filtrations show that \([F]\) generates the quotient. Its image generates \(K_0\Perf(K)=\Z\) freely.
+
+\para{Consequence}
+A function on finite discrete \(F\)-modules with values in an abelian group, additive on short exact sequences, extends by alternating sums of homology to \(K_0\operatorname{Coh}(F)\). The full subcategory where the extension vanishes is stable. If it contains every finite discrete torsion \(F\)-module, then by truncation it contains the fiber of generic restriction. The function therefore factors through generic rank.
+\endentry
+
+\entry{0RNK}{Lemma}{Comparison by generic rank}
+\uses{0SVN 0GEN}
+\related{0MUL 0FST 0SEC 0RPL}
+Let \(R\) be a regular local ring. Let \(D\) be a domain quotient of \(R\) and \(M\) a finite discrete \(R\)-module such that \(D\otimes_R M\) has finite length and \(\dim D+\dim M\le\dim R\). For every finite discrete \(D\)-module \(T\) of generic rank \(a\),
+\[
+              \chi_R(T,M)=a\,\chi_R(D,M).
+\]
+
+\proof{proof}{Proof}
+The Euler characteristic of \(( - )\Lot_R M\) defines a homomorphism on \(K_0\operatorname{Coh}(D)\) by regularity and the support hypothesis. It vanishes on finite discrete torsion \(D\)-modules by Serre vanishing (Theorem~\ref{0SVN}), hence on all objects with torsion homology by truncation. By Lemma~\ref{0GEN} it factors through generic rank. Its value at rank one is \(\chi_R(D,M)\).
+\endentry
+
+\entry{0VAN}{Proposition}{Averaging on a finite normal cover}
+\uses{0SCX 0GTR 0GEN}
+\related{0DCT 0COI 0EUL 0FCL 0FST 0SEC 0TRN 0CLS}
+\keywords{generic rank proper support lower dimension vanishing Galois closure hull average torsion replacement}
+Let \(J\subseteq F\) be a finite extension of complete local domains with \(J\) regular. Let \(T\) be the integral closure of \(J\) in a finite normal extension of \(\Frac J\) containing \(\Frac F\). Put \(G=\operatorname{Aut}_J(T)\) and \([F:J]=[\Frac F:\Frac J]\).
+
+Let \(\mathcal C\) be a small idempotent-complete \(J\)-linear stable \(\infty\)-category. Write \(\mathcal C_S=\mathcal C\otimes_{\Perf(J)}\Perf(S)\) for a commutative \(J\)-algebra \(S\). Assume every \(G\)-invariant class in \(K_0(\mathcal C_T)_{\Q}\) comes from \(K_0(\mathcal C)_{\Q}\).
+
+For \(Z\in\mathcal C_F\), write \(Z|_J\) for its restriction to \(\mathcal C\). In \(K_0(\mathcal C_T)_{\Q}\) the difference
+\begin{equation}\label{1VAN}
+     [F:J]\cdot\frac{1}{|G|}\sum_{g\in G}[g^*(Z\Lot_F T)]
+                  -[(Z|_J)\Lot_J T]
+\end{equation}
+belongs to the \(\Q\)-span of the classes
+\[
+                  [(Z\Lot_F N)\Lot_J T]
+\]
+as \(N\) ranges over the finite discrete \(F\)-modules with support strictly contained in \(\Spec F\). Here \(g^*\) denotes extension of scalars along \(g\colon T\to T\).
+
+\proof{proof}{Proof}
+Consider the exact functor
+\[
+  \operatorname{Coh}(F)\longrightarrow\mathcal C_T,\qquad
+            N\longmapsto (Z\Lot_F N)\Lot_J T .
+\]
+Every coherent \(F\)-module is perfect over \(J\) by finiteness and regularity, so Lemma~\ref{0SCX} applies.
+
+The functor sends \(F\) to \((Z|_J)\Lot_J T\). By Lemma~\ref{0GTR} applied to \(Z\Lot_F T\), it sends \([T]/[T:J]\) to the average of the conjugates of \([Z\Lot_F T]\). Thus the difference in the statement is the image of
+\[
+           \frac{[T]}{[T:F]}-[F]\quad
+                   \text{in } K_0\operatorname{Coh}(F)_{\Q}.
+\]
+This class has generic rank zero. By Lemma~\ref{0GEN} it comes from the fiber of \(\operatorname{Coh}(F)\to\Perf(\Frac F)\). Truncation expresses each class from this fiber as a sum of signed classes of finite discrete torsion \(F\)-modules.
+
+\para{Remark}
+If \(\Frac F/\Frac J\) is separable, one may take \(\Frac T\) to be its Galois closure. The formula also holds for inseparable extensions since the transfer in Lemma~\ref{0GTR} uses the full field degree.
+\endentry
+
+\entry{0FCL}{Corollary}{The class over one absolute integral closure}
+\uses{0DCT 0KTH 0COI 0VAN 0KRG}
+\related{0FST 0TRN 0KCL 0PTF 0CLS 0SUP}
+\keywords{one dimensional rational Grothendieck group generic degree closed point}
+Let \((J,\n,k)\subseteq F\) be a finite extension of complete local domains with \(J\) regular and common residue field \(k\) of characteristic \(p>0\). Choose \(F^+\) and put \(G=\operatorname{Aut}_J(F^+)\). The rational coinvariants
+\[
+                K_0(\Perf_{\n}(F^+))_{\Q,G}
+\]
+are one-dimensional, generated by \([F^+/\n F^+]\). The subscript \(\n\) requires support over the closed point of \(J\).
+
+Let \(Z\in\Perf_{\n}(F)\). Suppose \(\chi_{\ell_F}(Z\Lot_F N)=0\) for every finite discrete torsion \(F\)-module \(N\), where \(\ell_F\) is ordinary length. Then in this group,
+\[
+       [F:J]\,[Z\Lot_F F^+]=\chi_{\ell_F}(Z)\,[F^+/\n F^+].
+\]
+
+\proof{proof}{Proof}
+For \(\mathcal C=\Perf_{\n}(J)\), Lemmas~\ref{0KTH} and~\ref{0DCT} give \(\mathcal C_S=\Perf_{\n}(S)\) for a commutative \(J\)-algebra \(S\) and verify descent. By regularity, truncation and composition series, \(\chi_{\ell_J}\) identifies \(K_0(\mathcal C)\) with \(\Z\), with \([k]\) mapping to \(1\). The generator extends to \(k\Lot_J F^+\simeq F^+/\n F^+\) by Theorem~\ref{0KRG}. Proposition~\ref{0COI} proves the first assertion.
+
+Take the integral closure \(T\subseteq F^+\) of \(J\) in a finite normal extension of \(\Frac J\) containing \(\Frac F\). Apply Proposition~\ref{0VAN} over \(T\), extend scalars to \(F^+\) and pass to \(G\)-coinvariants. Every \(J\)-automorphism of \(T\) extends to \(F^+\), so the average maps to \([Z\Lot_F F^+]\).
+
+For every \(W\in\mathcal C\), scalar extension of \([W]=\chi_{\ell_J}(W)[k]\) gives
+\[
+       [W\Lot_J F^+]=\chi_{\ell_J}(W)\,[F^+/\n F^+].
+\]
+The lengths of a finite-length discrete \(F\)-module over \(F\) and \(J\) agree. For \(W=Z\Lot_F N\) with \(N\) torsion as in the hypothesis, the right hand side is zero. For \(W=Z|_J\) the coefficient is \(\chi_{\ell_F}(Z)\), proving the formula.
+\endentry
+
+\entry{0NCP}{Lemma}{Comparison on a finite normal cover}
+\uses{0DCT 0AVG 0EUL}
+\related{0FST 0SEC 0DIA 0DSP 0RNK 0VAN 0SUP 0COI}
+\keywords{finite normal cover replacement Euler comparison pullback transfer rational descent average}
+Let \((J,\n,k)\subseteq F\) be a finite extension of complete local domains with common residue field of characteristic \(p>0\), and suppose \(J\) is regular. Choose \(F^+=J^+\). Let \(T\subset F^+\) be the integral closure of \(J\) in a finite normal extension of \(\Frac J\) containing \(\Frac F\). Write \([T:F]\) for the full field degree.
+
+Let \(H\) be a commutative \(J\)-algebra and \(I\subset H\) a finitely generated ideal containing \(\n H\). Take lengths
+\[
+ \begin{aligned}
+ \lambda&\quad\text{on discrete } H/I\text{-modules},\\
+ \nu&\quad\text{on discrete } (H/I)\otimes_k(F^+/\n F^+)\text{-modules}.
+ \end{aligned}
+\]
+Assume that \(\nu\) is invariant under \(\operatorname{Aut}_J(F^+)\) on the second factor and that for every discrete \(H/I\)-module \(M\),
+\[
+             \nu(M\otimes_k(F^+/\n F^+))=[F:J]\,\lambda(M).
+\]
+Suppose the Koszul object on a finite generating sequence of \(I\) has homology of finite \(\lambda\)-length.
+
+For every \(Z\in\Perf_I(H\Lot_J F)\) both Euler characteristics below are defined in the sense of Definition~\ref{0SUP}, and
+\[
+       [T:F]\,\chi_\nu(Z\Lot_F F^+)=\chi_\lambda(Z\Lot_F T).
+\]
+On the right take the underlying \(H\)-module.
+
+\proof{proof}{Proof}
+Let \(G=\operatorname{Aut}_J(T)\). Compare the two homomorphisms on \(K_0(\Perf_I(H\Lot_J T))_{\Q}\)
+\[
+ \begin{aligned}
+    [W]&\longmapsto \chi_\nu(W\Lot_T F^+),\\
+    [W]&\longmapsto \chi_\lambda(W|_H)/[T:F].
+ \end{aligned}
+\]
+Both are defined by Proposition~\ref{0EUL} since restriction to \(H\) preserves perfectness and support. Indeed \(T\) is perfect over \(J\). Both are \(G\)-invariant, since each \(g\in G\) extends to \(F^+\) and restriction forgets the twist.
+
+By Lemmas~\ref{0DCT} and~\ref{0AVG} it suffices to take \(W=P\Lot_J T\) with \(P\in\Perf_I(H)\). The first value is \([F:J]\chi_\lambda(P)\) by Proposition~\ref{0EUL}. The second is \([T:J]\chi_\lambda(P)/[T:F]\) since \([T]=[T:J][J]\) in \(K_0(\Perf(J))\). They agree. Take \(W=Z\Lot_F T\).
+\endentry
+
+\entry{0FST}{Corollary}{The first comparison over a regular ring}
+\uses{0NCP 0RNK}
+\related{0REL 0SEC 0SUP 0RES}
+\keywords{finite modules first comparison one fiber}
+Let \((R,\m,k)\) be a complete regular local ring with \(k\) algebraically closed of characteristic \(p>0\). Let \(D\) be a positive-dimensional domain quotient. Choose a complete regular local subring \(J\subseteq D\) with residue field \(k\) over which \(D\) is finite. On discrete \(D^+/\m_JD^+\)-modules take a length \(\lambda\) preserved by \(\operatorname{Aut}_J(D^+)\) with
+\[
+                 \lambda(D^+/\m_JD^+)=[D:J].
+\]
+Extend it to discrete modules killed by a power of \(\m_J\) by Definition~\ref{0SUP}. For every finite discrete \(R\)-module \(M\) with \(D\otimes_R M\) of finite length and \(\dim D+\dim M\le\dim R\), the homology of \(D^+\Lot_R M\) has finite \(\lambda\)-length and
+\begin{equation}\label{1FST}
+         \chi_R(D,M)=\chi_\lambda(D^+\Lot_R M).
+\end{equation}
+
+\proof{proof}{Proof}
+Since \(R\) is regular, \(M\) is perfect over \(R\). Thus \(D\Lot_R M\) is perfect over \(D\), with support at the closed point by the hypothesis on \(D\otimes_R M\).
+
+Choose \(T\subseteq D^+\) as in Lemma~\ref{0NCP} for \(J\subseteq D\). Apply that lemma with \(H=J\), \(I=\m_J\) and \(Z=D\Lot_R M\). Use dimension over \(k\) on the closed fiber of \(J\) and \(\lambda\) on the closed fiber of \(D^+\) over \(J\). The normalization on the free module of rank one gives the required equality for every \(k\)-vector space by additivity and directed unions. A Koszul object on regular parameters of \(J\) is \(k\).
+
+Consequently
+\[
+ \begin{aligned}
+   [T:D]\,\chi_\lambda(D^+\Lot_R M)
+      &=\chi_R(T,M)\\
+      &=[T:D]\,\chi_R(D,M).
+ \end{aligned}
+\]
+For the first equality the \(J\)-length and \(R\)-length of each homology module agree, by a composition series over \(T\) and equality of residue fields. The second is Lemma~\ref{0RNK}. Divide by \([T:D]\).
+\endentry
+
+\entry{0SEC}{Proposition}{The second comparison of Euler characteristics}
+\uses{0DIA 0DSP 0NCP 0FST 0RNK 0JNT 0LYR}
+\related{0SIM 0LAM 0WIT 0NUM 0REL 0BOX 0RPL 0SUP 0RSD}
+\keywords{second comparison supported descent closed fibers symmetry normalized length Euler comparison}
+Let \((R,\m,k)\) be a complete regular local ring with \(k\) algebraically closed of characteristic \(p>0\). Let \(D,E\) be positive-dimensional domain quotients with \(D\otimes_R E\) Artinian. Fix absolute integral closures \(D^+,E^+\). For \(F=D,E\) choose a complete regular local subring \(J_F\subseteq F\) with residue field \(k\) such that \(F\) is finite over \(J_F\) and \(J_F/pJ_F\) is regular.
+
+For \(F=D,E\) take the length \(\lambda_F\) of Construction~\ref{0LAM} on discrete \(F^+/\m_{J_F}F^+\)-modules. Let \(\Lambda_{D,E}\) be their joint length on discrete \(D^+\otimes_R E^+\)-modules from Construction~\ref{0JNT}. With the convention of Definition~\ref{0SUP}, the homology modules on both sides have finite length for the indicated functions and
+\begin{equation}\label{1SEC}
+       \chi_{\lambda_D}(D^+\Lot_R E)
+           =\chi_{\Lambda_{D,E}}(D^+\Lot_R E^+).
+\end{equation}
+
+\proof{proof}{Proof}
+We apply Lemma~\ref{0NCP} to \(J_E\subseteq E\). It suffices to find a \(J_E\)-algebra \(H\) and a perfect \(H\Lot_{J_E}E\)-module whose underlying \(E\)-module is \(D^+\Lot_R E\), and to check the support and length hypotheses.
+
+Write \(W_Q=W_Q((\widehat{D^+})^\flat)\) for \(Q=R,E,J_E\), with completion at \(\m_D\). By Proposition~\ref{0DIA},
+\[
+               W_R\Lot_R E\simeq W_E\simeq W_{J_E}\Lot_{J_E} E .
+\]
+Pull the relative Fontaine map \(W_R\to\widehat{D^+}\) back to \(W_E\). The result
+\[
+         Z=\widehat{D^+}\Lot_{W_R} W_E
+            \in\Perf(W_{J_E}\Lot_{J_E}E)
+\]
+satisfies \(Z\Lot_E N\simeq D^+\Lot_R N\) for every discrete \(E\)-module \(N\).
+
+Take \(H=W_{J_E}\) and \(I=\ker(H\to D^+/\m_D D^+)\). By Lemma~\ref{0DSP}, \(Z\) has support in \(V(I)\) and the Koszul object for the indicated generators of \(I\) is \(D^+\Lot_R k\). Its homology has finite \(\lambda_D\)-length by Corollary~\ref{0FST} with \(M=k\).
+
+On \(H/I=D^+/\m_DD^+\) restrict the length \(\lambda_D\). On the product with \(E^+/\m_{J_E}E^+\) restrict the length \(\nu\) of Construction~\ref{0JNT} along the same quotient in the first factor. It is invariant under \(\operatorname{Aut}_{J_E}(E^+)\) and for each discrete \(H/I\)-module \(M\) satisfies
+\[
+           \nu(M\otimes_k(E^+/\m_{J_E}E^+))
+                     =[E:J_E]\,\lambda_D(M).
+\]
+Lemma~\ref{0DSP} identifies the \(I\)-adic layers with the \(\m\)-adic layers. Thus on \(Z\Lot_E E^+\) their \(\nu\)-lengths compute \(\Lambda_{D,E}\) by Construction~\ref{0JNT}. On \(Z\Lot_E T\) their \(\lambda_D\)-lengths compute the extension of \(\lambda_D\) by Lemma~\ref{0LYR}, for any finite normal cover \(T\) as in Lemma~\ref{0NCP} for \(J_E\subseteq E\).
+
+Choose such a \(T\). Lemma~\ref{0NCP}, Corollary~\ref{0FST} and Lemma~\ref{0RNK} give successively
+\[
+ \begin{aligned}
+ [T:E]\,\chi_{\Lambda_{D,E}}(D^+\Lot_R E^+)
+   &=\chi_{\lambda_D}(D^+\Lot_R T)\\
+   &=\chi_R(D,T)\\
+   &=[T:E]\,\chi_R(D,E).
+ \end{aligned}
+\]
+Indeed \(T\) is finite over \(E\) and \(\dim D+\dim E\le\dim R\) by the dimension inequality \cite[Ch.~V]{Serre}. Divide by \([T:E]\) and apply Corollary~\ref{0FST} with \(M=E\).
+
+\para{Remark}
+The proof needs the product formula only with second argument \(E^+/\m_{J_E}E^+\). In particular any length \(\nu\) on the product of the parameter fibers preserved by the two groups \(\operatorname{Aut}_{J_F}(F^+)\) and giving the ring value \([D:J_D][E:J_E]\) yields the same Euler characteristic. Indeed, define \(\lambda_D(M)=\nu(M\otimes_k(E^+/\m_{J_E}E^+))/[E:J_E]\). This length satisfies the hypotheses of Corollary~\ref{0FST}, and Lemma~\ref{0WIT} gives the corresponding length on the intersection. For this implication \(J_F/pJ_F\) need not be regular.
+\endentry
+
+\entry{0RPL}{Theorem}{Comparison of the three Euler characteristics}
+\uses{0FST 0SEC 0LEN 0JNT 0EXI}
+\related{0NUM 0INT 0LEN 0TOR 0SUP 0BOX}
+\keywords{replacements comparison Euler characteristics absolute integral closures normalized}
+Let \((R,\m,k)\) be a complete regular local ring with \(k\) algebraically closed of characteristic \(p>0\). Let \(D,E\) be positive-dimensional domain quotients of \(R\) with \(D\otimes_R E\) Artinian. Use \(\Lambda_D\) of Theorem~\ref{0LEN} and \(\Lambda_{D,E}\) of Construction~\ref{0JNT}. For bounded homology of finite \(\lambda\)-length put \(\chi_\lambda(Z)=\sum_i(-1)^i\lambda(\HH_i Z)\). All terms below have finite length for the indicated functions, and
+\begin{equation}\label{1RPL}
+ \begin{aligned}
+  \chi_R(D,E)
+     &=\chi_{\Lambda_D}(D^+\Lot_R E)\\
+     &=\chi_{\Lambda_{D,E}}(D^+\Lot_R E^+).
+ \end{aligned}
+\end{equation}
+
+\proof{proof}{Proof}
+Choose \(J_D,J_E\) as in Lemma~\ref{0PRM}. By Proposition~\ref{0EXI} and uniqueness in Theorem~\ref{0LEN}, the length \(\Lambda_D\) restricts to the length \(\lambda_D\) of Construction~\ref{0LAM} on discrete \(D^+/\m_{J_D}D^+\)-modules. The two lengths therefore agree on discrete modules killed by a power of \(\m_{J_D}\). Apply Corollary~\ref{0FST} with \(M=E\) and then Proposition~\ref{0SEC} with the joint length of Construction~\ref{0JNT}.
+\endentry

@@ -1,0 +1,94 @@
+\section{specialization}{Specialization of finite intersections}
+
+\entry{0SPC}{Lemma}{Specializing a regular system of parameters}
+\related{0SPZ 0POS}
+\keywords{residue characteristic transfer Popescu smoothing regular local rings finite equations}
+Let \(R\) be a regular local ring of residue characteristic zero with regular parameters \(\mathbf z=(z_1,\ldots,z_n)\). Write \(\mathbf X=(X_1,\ldots,X_n)\). A finite system of polynomial equations over \(\Z[\mathbf X]\) with a solution in \(R\) at \(\mathbf X=\mathbf z\) has a solution in \(\overline{\mathbf F}_p[[\mathbf X]]\) for some prime \(p\).
+
+\proof{proof}{Proof}
+Write \(\widehat R=k[[\mathbf X]]\) via \(X_i\mapsto z_i\) by the Cohen structure theorem \cite[Thm.~10.160.8]{Stacks}. The map \(\Z[\mathbf X]\to k[[\mathbf X]]\) is regular. Indeed \(\Z\to k\) is flat with geometrically regular fibers since \(k\) has characteristic zero, and \(k[\mathbf X]\) is excellent \cite[Prop.~15.54.3]{Stacks}.
+
+By Popescu's theorem \cite[Tag~07GC]{Stacks} the solution descends to a smooth \(\Z[\mathbf X]\)-algebra \(B\) mapping to \(k[[\mathbf X]]\). Since \(B/(\mathbf X)\) maps to \(k\), it is nonzero. Choose a closed point of its spectrum. The residue field is finite, being a field of finite type over \(\Z\). Embed it in \(\overline{\mathbf F}_p\). Smoothness lifts the point successively modulo the powers of \((\mathbf X)\), giving a \(\Z[\mathbf X]\)-algebra map \(B\to\overline{\mathbf F}_p[[\mathbf X]]\).
+\endentry
+
+\entry{0FLC}{Lemma}{Recording homology lengths by finite equations}
+\related{0SPC 0SPZ}
+\keywords{Koszul resolution finite free chain complexes Postnikov filtration specialization}
+Let \(P\) be a bounded chain complex of finite free discrete modules over a regular local ring \(R\) with regular parameters \(\mathbf z\). Assume all its homology modules have finite length. There are finitely many polynomial equations over \(\Z\) in the parameters, the entries of the differentials and auxiliary variables, with a solution extending these data, such that every solution over a regular local ring with the indicated regular parameters gives the same homology lengths in every degree.
+
+\proof{proof}{Proof}
+Filter \(P\) in the derived \(\infty\)-category by its connective truncations, starting in the highest homological degree. Refine each step by a composition series. The successive cofibers are
+\[
+           K(\mathbf z)[i_1],\ldots,K(\mathbf z)[i_s],
+           \qquad i_1\ge\cdots\ge i_s ,
+\]
+where \(K(\mathbf z)\) is the Koszul resolution of the residue field. The number of occurrences of \(i\) is \(\ell_R(\HH_i P)\).
+
+Starting with zero, realize each extension as the cone of a chain map from \(K(\mathbf z)[i_j-1]\) to the preceding chain complex. This is possible because the source is a bounded chain complex of free discrete modules. Record the chain maps, a chain homotopy equivalence from the resulting chain complex to \(P\), its inverse and both chain homotopies. All identities are polynomial equations in finitely many matrix entries.
+
+In any solution the Koszul chain complex resolves the new residue field. At step \(j\) the preceding object has no homology below \(i_j\). The long exact sequence increases the length in degree \(i_j\) by one and leaves the other lengths unchanged.
+\endentry
+
+\entry{0SPZ}{Proposition}{Specialization preserving all Tor lengths}
+\uses{0SPC 0FLC}
+\related{0MUL 0POS 0ZER}
+\keywords{characteristic zero specialization transfer finite modules intersection multiplicity}
+Let \(R\) be a regular local ring and \(M,N\) nonzero finite discrete modules with \(M\otimes_R N\) of finite length. There exist a complete regular local ring \(R'\) with algebraically closed residue field of positive characteristic and finite discrete \(R'\)-modules \(M',N'\) such that
+\[
+ \begin{aligned}
+    (\dim R',\dim M',\dim N')&=(\dim R,\dim M,\dim N),\\
+    \ell_{R'}\Tor_i^{R'}(M',N')&=\ell_R\Tor_i^R(M,N)
+                  \qquad(i\ge0).
+ \end{aligned}
+\]
+
+\proof{proof}{Proof}
+In positive residue characteristic, completion followed by \cite[Lem.~2.1]{OA} suffices. Suppose the residue characteristic is zero.
+
+Choose regular parameters \(\mathbf z\) of \(R\) and minimal finite free resolutions \(P,Q\) of \(M,N\). We specify finitely many equations to which Lemma~\ref{0SPC} applies.
+
+\para{Resolutions}
+Impose the chain identities. For each differential in degree \(i>0\) in either resolution let \(r\) be its rank. Require the minors of size \(r+1\) to vanish and the ideal of minors of size \(r\) to have height at least \(i\). The latter condition holds in \(R\) by the Buchsbaum--Eisenbud criterion \cite[Thm.~in~\S1]{BE}. It can be imposed by adjoining \(n-i\) elements of the maximal ideal to the determinantal ideal and expressing every monomial of some fixed degree in \(\mathbf z\) in the enlarged ideal, where \(n=\dim R\). Membership in the maximal ideal is expressed by a linear combination of the \(z_j\).
+
+Indeed for each proper ideal \(I\) of a regular local ring of dimension \(n\), one has \(\dim R/I=n-\operatorname{ht} I\). Thus the required enlargement exists precisely when the height is at least \(i\). Grade equals height by Cohen--Macaulayness. The unit ideal is allowed. Thus the ranks and the required grades persist. The same criterion makes both specialized chain complexes free resolutions of their degree-zero homology modules \(M',N'\).
+
+\para{Dimensions}
+Choose a system of parameters \(\mathbf t\) on \(M\) of length \(d=\dim M\). Impose membership of its entries in the maximal ideal. Apply Lemma~\ref{0FLC} to \(K(\mathbf t)\otimes_R P\). Its Euler characteristic is positive by the Koszul formula for multiplicity \cite[Thm.~43.15.5]{Stacks} over \(R/\operatorname{Ann}M\). After specialization the degree-zero quotient still has finite length, so \(\dim M'\le d\). The same formula gives zero in dimension less than \(d\), hence \(\dim M'=d\). Impose the corresponding equations for \(N\).
+
+\para{Intersection}
+Finally apply Lemma~\ref{0FLC} to \(P\otimes_R Q\). All three chain complexes have matrices polynomial in the data. Lemma~\ref{0SPC} applied once to the combined system gives the required ring and modules.
+\endentry
+
+\entry{0ZER}{Example}{Higher Tor in residue characteristic zero}
+\related{0SPZ 0TOR 0POS 0KRG}
+\keywords{trace splitting failure of Tor vanishing characteristic zero Segre product elliptic curve}
+Let \(k\) be an algebraically closed field of characteristic zero and set
+\[
+      R=k[[x,y,z,t]],\qquad
+      D=R/(t),\qquad E=R/(x,y,z).
+\]
+Then \(D\Lot_R E\simeq k\), whereas \(\Tor_1^R(D^+,E^+)\ne0\).
+
+\proof{proof}{Proof}
+The Koszul resolution of \(E\) gives the first assertion. We construct a finite normal extension domain of \(D\) on which \(x,y,z\) is not a regular sequence.
+
+Take the Segre product of a smooth plane cubic and a projective line as in \cite[\S1]{SW}. Explicitly put
+\[
+ \begin{aligned}
+     B&=k[a,b,c]/(a^3+b^3+c^3),\\
+     S&=\bigoplus_{j\ge0} B_j\otimes_k k[u,v]_j .
+ \end{aligned}
+\]
+The hypersurface \(B\) is normal by the Jacobian and Serre criteria. The ring \(S\) is normal as the degree-zero subring of \(B[u,v]\) for the difference grading. For \(j>0\), one has \(\dim_k B_j=3j\). Hence the Hilbert series of \(S\) is
+\[
+          1+\frac{6w}{(1-w)^3}
+          =\frac{1+3w+3w^2-w^3}{(1-w)^3}.
+\]
+Choose three linear parameters by graded Noether normalization. If they formed a regular sequence the numerator would be the Hilbert series of their quotient, contrary to its negative coefficient. This failure persists at the homogeneous maximal ideal since the Koszul homology is supported there.
+
+Completing at that ideal gives a normal local domain \(T\) by excellence. It is finite over \(D\), with \(x,y,z\) acting by the three chosen parameters. Indeed their ideal is primary for the homogeneous maximal ideal, so this completion agrees with completion over the polynomial subring. Faithful flatness of completion and the Koszul criterion for regularity give
+\[
+          \Tor_1^R(T,E)=\HH_1 K(x,y,z;T)\ne0 .
+\]
+Embed \(T\) in \(D^+\). For any normal domain \(F\) containing \(\Q\), the field traces from finite extensions divided by the respective degrees take integral elements into \(F\) and agree under further extension. They split \(F\to F^+\) as a map of discrete \(F\)-modules. Apply this to \(T\) and \(E\). As \(T^+=D^+\), the nonzero Tor group is a direct summand of \(\Tor_1^R(D^+,E^+)\).
+\endentry

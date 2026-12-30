@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" data-size="1" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Intersection multiplicity, normalized lengths and absolute integral closures. Tagged statements, proofs and dependencies.">
+<meta name="referrer" content="no-referrer">
+<title>Intersection multiplicity</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23223d57'/%3E%3Cg stroke='%23fff' fill='none' stroke-width='1.5'%3E%3Ccircle cx='15' cy='20' r='11'/%3E%3Ccircle cx='25' cy='20' r='11'/%3E%3C/g%3E%3C/svg%3E">
+<style>@@FONTS@@
+@@KCSS@@
+@@CSS@@</style>
+</head>
+<body>
+<a class="skip" href="#content" onclick="event.preventDefault();document.getElementById('content').focus()">Skip to main content</a>
+<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16 16 5 5"/></symbol>
+<symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3.6Q6 3 6.7 3h10.6q.7 0 .7.6V21l-6-4.2L6 21Z"/></symbol>
+<symbol id="i-saved" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.2L6 21Z" fill="currentColor"/></symbol>
+<symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="m11 5-7 7 7 7M4 12h16"/></symbol>
+<symbol id="i-forward" viewBox="0 0 24 24"><path d="m13 5 7 7-7 7M20 12H4"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="m9.3 14.7 5.4-5.4M9 9l4-4a4.25 4.25 0 1 1 6 6l-4 4M9 9l-4 4a4.25 4.25 0 1 0 6 6l4-4"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+<symbol id="i-tree" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="5" rx="1"/><path d="M12 7v5m-7 4v-4h14v4"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/></symbol>
+<symbol id="i-note" viewBox="0 0 24 24"><path d="M4 4.5C7.8 3.3 10 4.2 12 6c2-1.8 4.2-2.7 8-1.5V20c-3.8-1.3-6-.3-8 1-2-1.3-4.2-2.3-8-1ZM12 6v15"/></symbol>
+<symbol id="i-tick" viewBox="0 0 24 24"><path d="m4 12 5.5 5.5L20 6"/></symbol>
+<symbol id="i-history" viewBox="0 0 24 24"><path d="M3.4 9A9 9 0 1 1 3 15M3 3v6h6M12 7v5l3.5 2.4"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12c5-9 15-9 20 0-5 9-15 9-20 0Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-panel" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M9 4v16M5 8h1M5 12h1"/></symbol>
+<symbol id="i-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="currentColor"/></symbol>
+</defs></svg>
+<header id="mast">
+ <div class="bar">
+  <button class="icon mobile" id="openMenu" data-do="menu" title="Contents" aria-label="Open contents" aria-controls="left" aria-expanded="false"><svg><use href="#i-menu"/></svg></button>
+  <a class="brand" href="#map/0PSC" title="Proof map for positivity by integration">
+   <svg width="28" height="26" viewBox="0 0 28 26" aria-hidden="true">
+    <g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9.4" cy="13" r="8.2"/><circle cx="18.6" cy="13" r="8.2"/></g>
+    <path d="M14 6.2A8.2 8.2 0 0 1 14 19.8A8.2 8.2 0 0 1 14 6.2Z" fill="currentColor"/>
+   </svg>
+   <span>Intersection multiplicity</span>
+  </a>
+  <nav id="navigation" aria-label="Reference">
+   <a href="#map/0PSC" data-nav="map">proof map</a>
+   <a href="#index" data-nav="index">index</a>
+   <a href="#lengths" data-nav="lengths">lengths</a>
+   <a href="#references" data-nav="references">bibliography</a>
+  </nav>
+  <div class="tools">
+   <button class="search-button" data-do="search" aria-label="Search by tag or keywords" title="Search by tag or keywords (/)"><svg><use href="#i-search"/></svg><span>keywords or a tag</span></button>
+   <button class="icon" id="shelf" data-do="shelf" title="Bookmarks and recent reading" aria-label="Bookmarks and recent reading"><svg><use href="#i-bookmark"/></svg></button>
+   <button class="icon aa" id="prefs" data-do="prefs" title="Reading settings" aria-label="Reading settings" aria-expanded="false">Aa</button>
+  </div>
+ </div>
+ <nav id="crumbs" class="crumb" aria-label="Breadcrumb"></nav>
+ <div id="settings" hidden role="region" aria-label="Reading settings"></div>
+</header>
+<div id="shutter" data-do="hideMenu"></div>
+<aside id="left" aria-label="Navigation" hidden></aside>
+<div class="layout">
+ <main id="content" tabindex="-1"></main>
+ <aside id="right" aria-label="Related tags"></aside>
+</div>
+<dialog id="search-box" aria-label="Search the reference">
+ <div class="input-group"><svg><use href="#i-search"/></svg><input type="search" spellcheck="false" placeholder="Keywords, symbol or tag" aria-label="Search the reference" id="query" autocomplete="off" role="combobox" aria-controls="results" aria-expanded="true" aria-autocomplete="list"><button class="esc" data-do="close" aria-label="Close search">Esc</button></div>
+ <div id="results" role="listbox"></div>
+ <div class="dialog-foot"><span>↑ ↓ &nbsp; Select</span><span>↵ &nbsp; Open</span><span>Esc &nbsp; Close</span></div>
+</dialog>
+<dialog id="drawer" aria-labelledby="drawer-title"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>This reference uses JavaScript for the formulas and links between entries. All scripts are included in this file.</noscript>
+<script>@@GRAPH@@</script>
+<script>@@KATEX@@</script>
+<script id="reference-data" type="application/json">@@DATA@@</script>
+<script>const mathMacros=@@MACROS@@;
+@@JS@@</script>
+<!-- Third-party software and font notices
+@@LICENSES@@
+-->
+</body>
+</html>

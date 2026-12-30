@@ -1,0 +1,185 @@
+\section{tor}{Tor on the cone over a local ring}
+
+\entry{0ANN}{Proposition}{Detecting the defining ideal}
+\uses{0PNT 0WGT}
+\related{0CNE 0FIN 0LOS 0TRP}
+\keywords{cone points quotient annihilator domain ideal recovery support}
+Let \(R\) be a complete Noetherian local ring with algebraically closed residue field of characteristic \(p>0\). Let \(D\) be a positive-dimensional domain quotient. For a finite-length discrete \(R\)-module \(V\), put
+\[
+     f_D(V)=\ell_R(D\otimes_R V),\qquad
+     h_D(V)=\Lambda_D(D^+\otimes_R V).
+\]
+For \(f=f_D\) and for \(f=h_D\), the following intersection is over all finite-length discrete \(R\)-modules \(V\).
+\[
+ \ker(R\to D)=
+ \bigcap_V \{x\in R:f(V/xV)=f(V)\}.
+\]
+
+\proof{proof}{Proof}
+Elements in the kernel satisfy the equality. A unit fails the test on the residue field. If \(x\) maps to a nonzero nonunit of \(D\), complete its image to a system of parameters \(x,x_2,\ldots,x_d\). Take
+\[
+                   V=D/(x^2,x_2,\ldots,x_d).
+\]
+Proposition~\ref{0PNT} and Lemma~\ref{0WGT} give \(h_D(V)=2h_D(V/xV)>0\). For \(f_D\), instead take \(V=D/\m_D^a\) with \(x\notin\m_D^a\), possible by separatedness.
+\endentry
+
+\entry{0LOS}{Example}{The product alone can lose higher Tor}
+\uses{0RPR}
+\related{0ANN 0TRP 0EXM 0FIN}
+\keywords{complementary prime quotients identical ordinary tensor product different intersection multiplicities}
+Let \(R=k[[x,y,z,w]]\) for a field \(k\), and let \(E=R/(x,w)\). Define two domain quotients \(D,D'\) by the following substitutions for \(x,y,z,w\) in \(k[[s,t]]\), taking the image in each case.
+\[
+  (s^4,s^3t,st^3,t^4),\qquad
+  (s^5,s^{11},s^{14},t).
+\]
+Both have dimension two. Their intersections with \(E\) give the same ordinary tensor product
+\[
+       D\otimes_R E\simeq k[[y,z]]/(yz,y^3,z^3)
+                         \simeq D'\otimes_R E.
+\]
+In particular \(f_D\star f_E=f_{D'}\star f_E\) by Proposition~\ref{0RPR}. Nevertheless
+\[
+             \chi_R(D,E)=4,\qquad \chi_R(D',E)=5 .
+\]
+
+\proof{proof}{Verification}
+Over \(k[[x,w]]\), the first image is the direct sum of the three free summands on \(1,y,z\) and the ideal \((x,w)\) multiplied by \(s^2t^2\). Indeed \(y^2=xs^2t^2\), \(z^2=ws^2t^2\), \(yz=xw\), \(y^3=x^2z\) and \(z^3=w^2y\). The summands have distinct exponent classes modulo four. The second image is free on \(1,y,z,y^2,z^2\), since \(yz=x^5\), \(y^3=xz^2\), \(z^3=x^4y^2\), and the five exponents are distinct modulo five.
+
+Modulo \((x,w)\) the two quotients thus have the displayed presentations and length five. The Koszul resolution on \(x,w\) computes the two derived intersections. The ideal summand contributes a copy of \(k\) in degree one in the first case. There is no other positive homology.
+\endentry
+
+\entry{0RIM}{Lemma}{The image on Tor between two finite quotients}
+\uses{0FNC 0CNE}
+\related{0TRP 0CUT 0ECN}
+\keywords{continuous biadditive image ranks two cutoffs reduction}
+Let \((R,\m,k)\) be a regular local ring of dimension \(n\). For a finite discrete \(R\)-module \(M\) and \(a\ge1\), put \(M_a=M/\m^aM\). Fix \(b\ge a\). For every \(i\ge0\) there is a unique continuous biadditive pairing on the cone \(\mathcal P_R\) with values in \(\R_{\ge0}\) given on ordinary points by
+\[
+ \tau_i^{b,a}(f_M,f_N)=
+    \ell_R\im\!\left(\Tor_i^R(M_b,N_b)
+                   \longrightarrow\Tor_i^R(M_a,N_a)\right).
+\]
+One may use any two nested \(\m\)-primary ideals in each variable, independently, in place of the two powers.
+
+\proof{proof}{Proof}
+Take minimal finite free resolutions of \(N_b,N_a\) and a comparison lifting the quotient map. Reduce the first chain complex modulo \(\m^b\) and the second modulo \(\m^a\), with the induced comparison \(u\). Denote their differentials by \(d\) and \(d'\). After tensoring with \(M\), the comparison induces the desired map on homology. Form the block map
+\[
+               \begin{pmatrix}d_i&0\\ u_i&d'_{i+1}\end{pmatrix}.
+\]
+The desired length is \(f_M\) on \(\operatorname{coker}d_i\) plus \(f_M\) on \(\operatorname{coker}d'_{i+1}\) minus \(f_M\) on the cokernel of the block map. Indeed projecting its image onto the first component leaves in the second component the sum of the target boundaries and the images of the source cycles.
+
+The lengths of the three test modules sum to at most
+\[
+          2\ell_R(R/\m^b)
+          \left(\binom{n}{i-1}+\binom{n}{i}\right)\ell_R(N_b),
+\]
+with binomial coefficients outside the range taken to be zero. This follows by bounding Betti numbers using a composition series and the Koszul resolution of \(k\).
+
+Thus the expression is linear in the first function with norm bounded by a constant times \(f_N(R/\m^b)\). Interchanging the variables gives the other bound. These bounds add for nonnegative combinations, so the pairing is well defined on their span as a cone and extends uniquely by continuity. For general nested ideals use the corresponding reductions and choose \(b\) large enough that \(\m^b\) is contained in all four ideals.
+\endentry
+
+\entry{0TRP}{Theorem}{Tor lengths from two cone points}
+\uses{0RIM 0RPR}
+\related{0ECN 0ANN 0LOS 0ACN 0FIN}
+\keywords{Tor profiles cone successive limits noncontinuous closed point Euler intersection}
+Let \((R,\m,k)\) be a complete regular local ring. For \(f,g\in\mathcal P_R\), the formula
+\[
+        \tau_i(f,g)=\lim_{a\to\infty}
+                     \lim_{b\to\infty}\tau_i^{b,a}(f,g)
+\]
+defines a symmetric biadditive pairing with values in \([0,\infty]\). It is unchanged by using any cofinal decreasing systems of primary ideals in the two variables. Moreover
+\[
+ \tau_0(f,g)=|f\star g|,\qquad
+ \tau_i(f_M,f_N)=\ell_R\Tor_i^R(M,N)
+\]
+for all finite discrete \(R\)-modules \(M,N\).
+
+\proof{proof}{Proof}
+The length of the image decreases as the source quotient is taken further out, and increases as the target quotient is taken further out. These inequalities hold on ordinary points by factorization and extend by Lemma~\ref{0RIM}. Thus the value is a supremum of infima, independent of cofinal systems. Taking the monotone limits preserves addition. In degree zero the maps are surjections and the image length equals \((f\star g)(R/\m^a)\) by Proposition~\ref{0RPR} and continuity.
+
+For finite \(M,N\), write \(M_a=M/\m^aM\) and \(N_a=N/\m^aN\). In the derived \(\infty\)-category,
+\[
+          M\Lot_R N\simeq
+             \varprojlim_a (M_a\Lot_R N_a).
+\]
+Indeed take the two limits separately and use cofinality of the diagonal. Finite discrete modules are complete and perfect, so tensoring with each of them commutes with inverse limits.
+
+In each degree the homology groups of the stages have finite length. Images in a fixed stage stabilize, the first derived inverse limit vanishes, and the projections from the limit have exactly the stabilized images. Hence the inner limit of lengths is the length of the image of \(\Tor_i^R(M,N)\) in stage \(a\). These images form a surjective system with inverse limit \(\Tor_i^R(M,N)\). If their lengths are bounded, they eventually stabilize and give the length of the limit. Otherwise the limit has infinite length.
+\endentry
+
+\entry{0CUT}{Lemma}{A bound for reduction in one parameter}
+\uses{0RIM 0RPR}
+\related{0ACN 0NIL}
+\keywords{defect one parameter inequality two cutoffs Koszul acyclicity}
+Let \((R,\m,k)\) be regular local of dimension \(n\). Let \(I,J\) be ideals with \(I+J\) primary to the maximal ideal. Take \(f,g\in\mathcal P_R\) fixed respectively by multiplication by \(f_{R/I},f_{R/J}\).
+
+Choose primary ideals \(B\subseteq A\) containing \(I\) and \(B'\subseteq A'\) containing \(J\), all primary to the maximal ideal. For \(x\in I+J\) assume \(x^2\in B\) and write \(A=A_0+(x)\) with \(B\subseteq A_0\).
+
+Use \(t_i(B,B')\) for the pairing of Lemma~\ref{0RIM} with source ideals \(B,B'\) and fixed target ideals \(A,A'\). Then
+\[
+ \begin{aligned}
+    t_i(B,B')&\le t_{i+1}(B+(x),B')\\
+      &\quad+\binom ni\big(2f(R/A)-f(R/A_0)\big)g(R/A').
+ \end{aligned}
+\]
+
+\proof{proof}{Proof}
+It suffices by continuity and biadditivity to prove the inequality on finite discrete modules killed by \(I,J\). Indeed multiply dense nonnegative combinations by the two indicated idempotents, using Proposition~\ref{0RPR}.
+
+For such discrete modules \(M,N\), put \(M_B=M/BM\) and similarly for the other ideals. Multiplication by \(x\) on \(\Tor_i^R(M_B,N_{B'})\) is zero since \(x\in I+J\). Factor multiplication on \(M_B\) through \(xM_B\). The exact sequence
+\[
+             0\to xM_B\to M_B\to M_{B+(x)}\to0
+\]
+shows that the image in \(\Tor_i^R(xM_B,N_{B'})\) is contained in the image of the connecting map from \(\Tor_{i+1}^R(M_{B+(x)},N_{B'})\).
+
+Map this exact sequence to its counterpart for \(A_0\) and reduce the second variable to \(N_{A'}\). Naturality of the connecting map bounds the resulting image in \(\Tor_i^R(xM_{A_0},N_{A'})\) by \(t_{i+1}(B+(x),B')\).
+
+Since \(x^2\in A_0\), multiplication factors as a surjection \(M_A\to xM_{A_0}\). Its kernel has length \(2\ell_R(M_A)-\ell_R(M_{A_0})\). Thus the previous image is the image defining \(t_i(B,B')\) followed by this surjection on the first input of Tor. The loss is at most the length of the degree \(i\) Tor of the kernel with \(N_{A'}\). Composition series in both inputs and \(\dim_k\Tor_i^R(k,k)=\binom ni\) give the stated bound.
+\endentry
+
+\entry{0ACN}{Theorem}{Acyclicity for points of the cone}
+\uses{0TRP 0CUT 0RPR}
+\related{0TOR 0ECN 0PNT 0FIN 0ANN}
+\keywords{cone parameter identities Cohen Macaulay points formal acyclicity Tor vanishing}
+Let \((R,\m)\) be complete regular local of dimension \(n\). Let \(I,J\) be ideals such that \(I+J\) is \(\m\)-primary and \(f,g\in\mathcal P_R\) satisfy
+\[
+             f\star f_{R/I}=f,\qquad g\star f_{R/J}=g .
+\]
+Take systems of parameters \(x_1,\ldots,x_d\) on \(R/I\) and \(y_1,\ldots,y_e\) on \(R/J\), using lifts in \(\m\). Suppose that for every tuple of positive integers
+\[
+\begin{aligned}
+ f(R/(I,x_1^{a_1},\ldots,x_d^{a_d}))
+    &=(\textstyle\prod_j a_j)\,f(R/(I,x_1,\ldots,x_d)),\\
+ g(R/(J,y_1^{b_1},\ldots,y_e^{b_e}))
+    &=(\textstyle\prod_j b_j)\,g(R/(J,y_1,\ldots,y_e)).
+\end{aligned}
+\]
+Then
+\[
+                      \tau_i(f,g)=0\qquad(i+d+e>n).
+\]
+In particular the alternating sum of the \(\tau_i\) equals \(\lvert f\star g\rvert\) when \(d+e=n\).
+
+\proof{proof}{Proof}
+Take \(a\) so large that \(\m^a\subseteq I+J\). Use the ideals generated by \(I\) and the \(x_j^a\), and by \(J\) and the \(y_j^a\), as targets. Begin with all exponents \(2a\) in the sources. Lower them one at a time to \(a\).
+
+For the step involving \(x_j\), take \(x=x_j^a\) in Lemma~\ref{0CUT} and take \(A_0\) to be the first target with its \(j\)-th exponent doubled. The first parameter identity makes the error term zero. The second identity does the same for the \(y_j\). Thus the original image is bounded by the pairing in degree \(i+d+e\) at the targets themselves. This is zero by global dimension and continuity. The target ideals are cofinal, so Theorem~\ref{0TRP} gives the assertion. The degree-zero pairing is finite since the product is fixed by \(f_{R/(I+J)}\).
+\endentry
+
+\entry{0CIF}{Corollary}{Two evaluations of the intersection number}
+\uses{0ACN 0PNT 0WGT 0FIN 0TRP}
+\related{0INT 0ANN 0LOS 0ECN}
+\keywords{scope cone comparison absolute integral closures module lifts higher Tor}
+Let \((R,\m,k)\) be complete regular local with \(k\) algebraically closed of characteristic \(p>0\). Let \(D,E\) be positive-dimensional domain quotients meeting only at the closed point with \(\dim D+\dim E=\dim R\). For \(F=D,E\) use the points
+\[
+   f_F(V)=\ell_R(F\otimes_R V),\qquad
+   h_F(V)=\Lambda_F(F^+\otimes_R V).
+\]
+Then \(\tau_i(h_D,h_E)=0\) for \(i>0\) and
+\[
+ \sum_i(-1)^i\tau_i(f_D,f_E)
+           = \tau_0(h_D,h_E)=|h_D\star h_E| .
+\]
+
+\proof{proof}{Proof}
+Theorem~\ref{0TRP} identifies the left side with \(\chi_R(D,E)\). The points \(h_D,h_E\) are fixed by multiplication by \(f_D,f_E\), respectively, since their tensors already factor through the quotients. Proposition~\ref{0PNT} and Lemma~\ref{0WGT} supply the parameter identities in Theorem~\ref{0ACN}. This proves vanishing. The comparison of the two evaluations uses Theorem~\ref{0FIN}, whose proof uses the discrete modules over the absolute integral closures.
+\endentry

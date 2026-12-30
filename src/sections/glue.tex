@@ -1,0 +1,236 @@
+\section{glue}{Small discriminants}
+
+\entry{0TWO}{Notation}{A cover by two charts}
+\related{0CHT 0GLU 0ROT 0OVR}
+Let \(U\) be a valuation chart of Definition~\ref{0CHT} for the algebra \(L_\infty/K_\infty\) of Notation~\ref{0VAL}. Write \(R_U^0,S_U^0\) for the two integral closures and \(R_U,S_U\) for their \(p\)-adic completions. Exponents of \(p\) lie in \(\Z[1/p]\). Suppose that \(L_\infty\) has a \(K_\infty\)-basis in \(S_U^0\) whose trace discriminant divides a power of \(p\) in \(R_U^0\). Fix \(0\ne f\in P_0\) and \(a>0\), and put
+\[
+ U_1=U\cap\{w(f)\ge a\},\qquad U_2=U\cap\{w(f)\le a\},\qquad
+ U_{12}=U_1\cap U_2 .
+\]
+Write \(R_i,S_i\) for the completed rings on these charts,
+\(i=1,2,12\). In the ring on the intersection, sums of the rings
+on the two sides will mean sums of their images.
+\endentry
+
+\entry{0GLU}{Lemma}{Gluing the scalar rings}
+\uses{0PWR 0VLT 0TRC}
+\related{0TWO 0CHT}
+\keywords{scalars overlap}
+Let \(U,U_1,U_2,U_{12}\) and \(R_i,S_i\) be the charts and completed rings of Notation~\ref{0TWO}. Assume the basis condition of \ref{0TWO} on \(U\). Exponents of \(p\) lie in \(\Z[1/p]\). For every \(\alpha>0\),
+\[
+            p^\alpha R_{12}\subseteq R_1+R_2 .
+\]
+Moreover restriction gives
+\[
+ R_U=R_1\times_{R_{12}}R_2,\qquad
+ S_U=S_1\times_{S_{12}}S_2 .
+\]
+
+\proof{proof}{Proof}
+Put \(s=\dim J\), with \(J\) as in Notation~\ref{0VAL}. On \(U_{12}\) let \(h\) be the product of the denominators
+in the list of adjoined fractions, and \(\mathfrak b\) the product of the ideals
+\((f_i,p^{a_i})\) for all its conditions, counted with repetition.
+Put \(m=\sum a_i\). Thus \(p^m\in\mathfrak b\). We first prove the splitting,
+which is automatic if \(U_{12}\) is empty.
+An element of \(R_{12}^0\) has the form \(b/h^l\) with
+\(b\in\overline{\mathfrak b^l}\) at a finite stage. Indeed the chart
+ring is \(P_0[\mathfrak b/h]\), so clearing sufficiently many powers
+of \(h\) in an integral equation gives this assertion.
+
+For a large \(q=p^j\) replace \(p^{a_i}\) by \(p^{a_i/q}\) and
+\(f_i\) by \(f_{i,q}\) from Lemma~\ref{0PWR} with \(C=a_i\),
+using the same choice for both sides of the cut. Denote the new
+product and ideal by \(h_q,\mathfrak b_q\).
+For \(w(p)=1\) we have
+\[
+ q\min\{w(f_{i,q}),a_i/q\}=\min\{w(f_i),a_i\}.
+\]
+Thus \(qw(\mathfrak b_q)=w(\mathfrak b)\). At a common regular stage
+every Rees valuation of \(\mathfrak b_q\), if proper, can be so
+normalized since \(p^{m/q}\in\mathfrak b_q\). Hence
+\[
+        b\in\overline{\mathfrak b_q^{ql}},\qquad
+        p^{sm/q}b\in\mathfrak b_q^{ql}
+\]
+by the Rees criterion and Lipman--Sathaye \cite[Cor.~13.3.4]{HS},
+since \(p^{sm/q}\in\mathfrak b_q^s\). The assertion is immediate
+for the unit ideal.
+On \(U_{12}\), Lemma~\ref{0PWR} gives \(h_q^q/h\in 1+p^\delta R_{12}\)
+with \(\delta=1/p\). All the new chart
+ratios belong to the corresponding completed rings. For example
+when \(w(f_i)\le a_i\), the ratio \(p^{a_i/q}/f_{i,q}\) is the
+integral element \(p^{a_i/q} f_{i,q}^{q-1}/f_i\) divided by the unit
+\(f_{i,q}^q/f_i\).
+
+It follows that \(p^{sm/q}b/h_q^{ql}\) is a polynomial in the new
+ratios. Each monomial extends to one side, since the two ratios
+for the cut are inverses. Replacing \(h_q^q\) by \(h\) in the denominator gives an error in
+\(p^{sm/q+\delta}R_{12}\). Take \(sm/q\le\alpha\).
+By density,
+\[
+       p^\alpha R_{12}\subseteq R_1+R_2+p^{\alpha+\delta}R_{12}.
+\]
+Repeating on the error divided by \(p^{\alpha+\delta}\) produces
+two convergent sums of corrections with successive factors \(p^\delta\).
+
+We prove the equalizer assertions, allowing an empty overlap.
+Before completion a matching pair is a single element after inverting
+\(p\), since adjoining \(f/p^a\) then changes neither ring. Its
+integrality on both charts implies integrality on \(U\) by the
+valuation test.
+The ordinary ratios, with no approximation, give
+\(p^{sm}R_{12}^0\subset R_1^0+R_2^0\) by the same argument with the
+original ideal. Expanding in the given basis by the trace pairing
+therefore gives \(p^b S_{12}^0\subset S_1^0+S_2^0\) for a fixed \(b\).
+Approximations agreeing modulo \(p^n\) can consequently be corrected
+to an exactly matching pair by terms divisible by \(p^{n-b}\).
+The valuation test gives the same precision on \(U\) for differences
+of the glued sections. They form a Cauchy sequence with unique limit
+restricting to the prescribed pair.
+\endentry
+
+\entry{0ROT}{Lemma}{Extending a root across the overlap}
+\uses{0PWR 0VLT}
+\related{0TWO 0CHT}
+\keywords{denominator root}
+Let \(U,U_1,U_2,U_{12}\) and \(R_i,S_i\) be the charts and completed rings of Notation~\ref{0TWO}. Assume the basis condition of \ref{0TWO} on \(U\). Exponents of \(p\) lie in \(\Z[1/p]\). Let \(\{i,j\}=\{1,2\}\), and suppose Frobenius is onto on both
+\(S_i/p\) and \(S_j/p\). Given a finite list \(b_t\in S_i^0\)
+there exists \(\beta\ge0\) such that for every \(q=p^n>1\) there is
+a scalar \(g_q\in P_0\) dividing \(p^{\beta/q}\) in \(R_i\), with
+the following property. For any \(b_{t,q}\in S_i\) satisfying
+\(b_{t,q}^q\equiv b_t\bmod p\),
+\begin{equation}\label{1ROT}
+               g_q b_{t,q}\in S_j+p^{(\beta+\delta)/q}S_{12},
+                    \qquad \delta=1/p .
+\end{equation}
+For \(i=1\) one may take \(g_q=p^{\beta/q}\).
+
+\proof{proof}{Proof}
+Write \(d_1=p^a,\ d_2=f\). As side \(i\) adjoins only a ratio
+with denominator \(d_i\), localization gives
+\(S_i^0[1/d_i]=S_U^0[1/d_i]\). Hence for a single integer \(m\ge1\)
+we have
+\[
+           d b_t\in S_U^0\quad\text{for all }t,
+               \qquad d=d_i^m,\quad \beta=ma .
+\]
+On \(U_i\), \(w(d)\le\beta\), with equality on \(U_{12}\).
+Apply Lemma~\ref{0PWR} to \(d\) in \(P_0\) with cutoff \(\beta\),
+obtaining \(g_q\). For \(i=1\) take the exact root. On \(U_i\)
+the ratio \(g_q^q/d\) lies in \(1+p^\delta R_i\).
+Also \(p^{\beta/q}g_q^{q-1}/d\in R_i^0\) by the valuation test.
+Dividing by the first ratio gives \(p^{\beta/q}/g_q\in R_i\).
+
+Apply Lemma~\ref{0PWR} to \(d b_t\) on the other side, in \(S_j^0\),
+with the same cutoff, obtaining \(c_{t,q}\in S_j^0\).
+On the overlap we have
+\[
+          (g_q b_{t,q})^q\equiv d b_t
+                \equiv c_{t,q}^q\pmod{p^{\beta+\delta} S_{12}}.
+\]
+Both \(g_q b_{t,q}\) and \(c_{t,q}\) are divisible by \(p^{\beta/q}\)
+there. After division their \(q\)-th powers agree modulo \(p^\delta\),
+where the \(q\)-th power map is additive. The valuation test shows
+that the difference of the quotients lies in \(p^{\delta/q}S_{12}\),
+giving
+\eqref{1ROT}.
+\endentry
+
+\entry{0OVR}{Lemma}{Splitting sections on the overlap}
+\uses{0ROT 0BAS 0TRC 0GLU}
+\related{0TWO 0CHT 0DSC}
+\keywords{almost splitting}
+Let \(U,U_1,U_2,U_{12}\) and \(R_i,S_i\) be the charts and completed rings of Notation~\ref{0TWO}. Assume the basis condition of \ref{0TWO} on \(U\). Exponents of \(p\) lie in \(\Z[1/p]\). Assume for \(i=1,2\) that Frobenius is surjective on \(S_i/p\) and \(p^\alpha\in\mathfrak d_{U_i}\) for every \(\alpha>0\). Then
+\begin{equation}\label{1OVR}
+             p^\alpha S_{12}\subseteq S_1+S_2\qquad(\alpha>0).
+\end{equation}
+
+\proof{proof}{Proof}
+If \(U_{12}\) is empty then \(S_{12}=0\). Otherwise fix
+\(0<2e<\delta=1/p\). Choose finitely many tuples on \(U_1\)
+whose discriminants generate an ideal containing \(p^e\).
+Their entries \(b_t\) may be taken in \(S_1^0\).
+Indeed approximation modulo \(p\) changes the expression for \(p^e\)
+by a multiple of \(p\), hence by a unit factor since \(e<1\).
+
+Take \(\beta\) from Lemma~\ref{0ROT} for this list
+on \(U_1\). For each \(q=p^n>1\) choose \(q\)-th roots
+\(b_{t,q}\) modulo \(p\).
+By Lemmas~\ref{0BAS} and~\ref{0TRC},
+for \(z\in S_{12}\) one can write
+\(p^{e/q}z=\sum_t c_t b_{t,q}\) with \(c_t\in R_{12}\).
+Use Lemma~\ref{0GLU} to write
+\(p^{e/q}c_t=c_{t,1}+c_{t,2}\) with \(c_{t,i}\in R_i\).
+Multiplication by \(p^{\beta/q}\) now gives
+\[
+ p^{(\beta+2e)/q}z
+      =\sum_t c_{t,1}p^{\beta/q} b_{t,q}
+       +\sum_t c_{t,2}p^{\beta/q} b_{t,q}.
+\]
+The first sum comes from \(S_1\). By Lemma~\ref{0ROT}
+the second comes from \(S_2\) modulo \(p^{(\beta+\delta)/q}\).
+In other words, for \(a'=(\beta+2e)/q\) and \(h=(\delta-2e)/q>0\),
+\[
+       p^{a'}S_{12}\subseteq S_1+S_2+p^h(p^{a'}S_{12}).
+\]
+Iterating at fixed \(q\) gives convergent sums on both sides.
+Thus \(p^{a'}S_{12}\subseteq S_1+S_2\). Since \(\beta\) is independent
+of \(q\), we can take \(a'\le\alpha\).
+\endentry
+
+\entry{0DSC}{Theorem}{Small discriminants on a valuation chart}
+\uses{0SUB 0GLU 0OVR 0ROT 0BAS}
+\related{0CHT 0VAL 0TRC 0TWO}
+\keywords{trace Frobenius surjectivity}
+Let \(U\) be a valuation chart of Definition~\ref{0CHT} for the algebra \(L_\infty/K_\infty\) of Notation~\ref{0VAL}. Write \(R_U^0,S_U^0\) for the two integral closures and \(R_U,S_U\) for their \(p\)-adic completions. Exponents of \(p\) lie in \(\Z[1/p]\). Suppose that \(L_\infty\) has a \(K_\infty\)-basis in \(S_U^0\) whose trace discriminant divides a power of \(p\) in \(R_U^0\). Write \(\mathfrak d_U\) for the ideal generated by the trace discriminants of tuples of size \(r=\dim_{K_\infty} L_\infty\) in \(S_U\). Then \[
+           p^\alpha\in\mathfrak d_U
+                    \qquad(\alpha\in\Z[1/p],\ \alpha>0).
+\]
+Moreover Frobenius is surjective on \(S_U/p\).
+
+\proof{proof}{Proof}
+Write \(r=\dim_{K_\infty}L_\infty\). Lemma~\ref{0SUB} reduces the assertion to a single subdivision \(U=U_1\cup U_2\) as in Notation~\ref{0TWO}, assuming both conclusions on \(U_1,U_2\). If \(U_{12}\) is empty this follows from the product
+descriptions in Lemma~\ref{0GLU}. Otherwise fix
+\(0<2e<\delta=1/p\).
+
+First work on either side \(U_i\). As in Lemma~\ref{0OVR}
+choose tuples with entries \(b_t\in S_i^0\) whose discriminants
+generate an ideal containing \(p^e\). For \(q=p^n>1\) choose roots
+\(b_{t,q}\) modulo \(p\). Lemma~\ref{0ROT} gives a pair
+of sections on the two sides with first member \(g_q b_{t,q}\)
+on \(U_i\) and difference divisible by \(p^{(\beta+\delta)/q}\)
+on \(U_{12}\). By Lemma~\ref{0OVR} with \(\alpha=e/q\)
+we may correct both by multiples of \(p^{(\beta+\delta-e)/q}\)
+to make them agree. By Lemma~\ref{0GLU} they glue to
+an element of \(S_U\) restricting on \(U_i\) to
+\[
+           g_q(b_{t,q}+\varepsilon_t),
+                   \qquad \varepsilon_t\in p^{(\delta-e)/q}S_i ,
+\]
+since \(g_q\) divides \(p^{\beta/q}\) there.
+
+The discriminants of the root tuples generate an ideal containing
+\(p^{e/q}\) by Lemma~\ref{0BAS}. This persists after the
+perturbations \(\varepsilon_t\), since \(\delta-e>e\). Scaling a tuple
+by \(g_q\) multiplies its discriminant by \(g_q^{2r}\). Thus
+\[
+             p^{(e+2r\beta)/q}\in\mathfrak d_U R_i .
+\]
+Consequently both extended ideals contain \(p^\alpha\) for every
+\(\alpha>0\).
+
+It remains to glue the coefficients in these two ideal memberships.
+Choose a row \(D\) of global discriminants and columns \(u_i\)
+over \(R_i\) with \(Du_i=p^\alpha\). On the overlap
+\[
+       p^\alpha(u_1-u_2)=
+       (u_1u_2^{\mathrm t}-u_2u_1^{\mathrm t})D^{\mathrm t}.
+\]
+By Lemma~\ref{0GLU} write \(p^\alpha\) times the alternating
+matrix as \(M_1-M_2\), with \(M_i\) alternating over \(R_i\).
+The columns \(p^{2\alpha}u_i-M_iD^{\mathrm t}\) agree, and their
+products with \(D\) are still \(p^{3\alpha}\).
+The equalizer assertion of the same lemma yields
+\(p^{3\alpha}\in\mathfrak d_U\). Taking \(3\alpha\) arbitrarily small
+and applying Lemma~\ref{0BAS} proves both conclusions.
+\endentry

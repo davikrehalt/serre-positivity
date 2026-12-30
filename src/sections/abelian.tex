@@ -1,0 +1,310 @@
+\section{abelian}{Supplement on associative algebras and finite abelian categories}
+
+\entry{0FAB}{Definition}{Finite linear abelian categories}
+\related{0REX 0PCN 0ETA}
+\keywords{finite abelian category right exact Rex Deligne tensor product commuting action}
+Let \(O\) be a Noetherian local ring. For an associative \(O\)-algebra \(C\) of finite \(O\)-length, write \(\mathcal A_C\) for the category of finite discrete right \(C\)-modules. All algebras are unital and the scalars act centrally.
+
+A \emph{finite \(O\)-linear abelian category} is an \(O\)-linear abelian category equivalent, \(O\)-linearly, to some \(\mathcal A_C\). The morphisms considered here are \(O\)-linear right exact functors. Write \(\operatorname{Rex}_O(\mathcal A,\mathcal B)\) for their category.
+
+For \(O\)-linear abelian categories \(\mathcal M,\mathcal A\), write \(\mathcal M\boxtimes_O\mathcal A\) for the tensor product representing \(O\)-bilinear functors right exact in each variable. Proposition~\ref{0REX} constructs it when \(\mathcal A\) is finite. All tensor products in this section are ordinary.
+\endentry
+
+\entry{0PCN}{Definition}{The cone of functions on an abelian category}
+\related{0FAB 0FUN 0MAT 0CNE 0OUT}
+\keywords{closed cone commutative monoid Hom length P(A) composition length}
+Let \(O\) be a Noetherian local ring and let \(\mathcal A\) be a finite \(O\)-linear abelian category (Definition~\ref{0FAB}). Write \(\ell_{\mathcal A}(U)\) for composition length in \(\mathcal A\). For \(V\in\mathcal A\) put
+\[
+      f_V(U)=\ell_O\operatorname{Hom}_{\mathcal A}(V,U).
+\]
+Define \(\mathcal P(\mathcal A)\) to be the closure of the cone of finite nonnegative real linear combinations of the \(f_V\) in the norm
+\[
+      \norm f=\sup_{U\ne0}\frac{|f(U)|}{\ell_{\mathcal A}(U)}.
+\]
+The ambient functions are real valued on the space of objects, vanish at zero and have finite norm. Left exactness bounds \(\norm{f_V}\) by the maximum of \(f_V\) on simple objects, with value zero for the zero category. This is finite because there are only finitely many isomorphism classes of simples. Addition is pointwise.
+\endentry
+
+\entry{0FUN}{Proposition}{Functoriality under right exact functors}
+\uses{0PCN}
+\related{0FAB 0ETA}
+\keywords{covariant functor commutative monoids right adjoint exact functors Morita}
+Let \(O\) be a Noetherian local ring. The cone of Definition~\ref{0PCN} defines a functor from finite \(O\)-linear abelian categories and \(O\)-linear right exact functors to commutative monoids. For \(H\colon\mathcal A\to\mathcal B\) with right adjoint \(G\),
+\[
+       \mathcal P(H)(f)=f\circ G,\qquad
+       \mathcal P(H)(f_V)=f_{H(V)} .
+\]
+Each induced map is continuous and positively homogeneous.
+
+\proof{proof}{Proof}
+In module categories \(H\colon\mathcal A_C\to\mathcal A_B\) is tensor product with the discrete \(C,B\)-bimodule \(H(C)\). Left multiplication on \(C\) supplies the left action. The formula on free discrete modules extends by finite presentations and right exactness. Thus \(H\) has right adjoint \(\operatorname{Hom}_B(H(C),-)\), with values in finite discrete modules since the algebras have finite \(O\)-length.
+
+Adjunction gives the formula on generators. A composition series and left exactness give
+\[
+       \ell_{\mathcal A}(GU)\le b\,\ell_{\mathcal B}(U)
+\]
+if \(b\) bounds the lengths of the images of the simples of \(\mathcal B\). Hence precomposition is bounded and carries the closed cone into the closed cone. Identities and composition follow on generators and then by continuity.
+\endentry
+
+\entry{0MAT}{Lemma}{From Hom to tensor product}
+\uses{0PCN}
+\related{0FAB 0CNE 0REX 0EVL}
+\keywords{Matlis duality cone left modules right modules associative algebra}
+Let \(O\) be a Noetherian local ring with residue field \(k\). Choose an injective hull \(I\) of \(k\) over \(O\) and put \(U^\vee=\operatorname{Hom}_O(U,I)\). Let \(C\) be an associative \(O\)-algebra of finite \(O\)-length. Under the duality from finite discrete right \(C\)-modules to finite discrete left \(C\)-modules, the functions of Definition~\ref{0PCN} on \(\mathcal A_C\) are given by
+\[
+       f_V(U)=\ell_O(V\otimes_C U^\vee).
+\]
+Equivalently, on finite discrete left modules \(M\) the generators are \(M\mapsto\ell_O(V\otimes_C M)\). The norm with denominator \(\ell_O(M)\) is equivalent to the norm of Definition~\ref{0PCN}.
+
+If \(C\) is commutative local with residue field \(k\) via \(O\), this identifies \(\mathcal P(\mathcal A_C)\) isometrically with \(\PC\) of Definition~\ref{0CNE}.
+
+\proof{proof}{Proof}
+Injective hulls exist \cite[Tag 08Y1]{Stacks}. The socle of \(I\) is \(k\) since the extension is essential. Thus the dual is exact, preserves length and the bidual map is an isomorphism on \(k\), hence on every finite-length discrete \(O\)-module by induction. A finite free presentation of \(V\) gives
+\[
+       V\otimes_C U^\vee
+       \simeq\operatorname{Hom}_C(V,U)^\vee .
+\]
+The \(O\)-lengths of simple discrete \(C\)-modules are bounded positive integers. This compares the two denominators by composition series. In the stated local case each simple has \(O\)-length one. The identification on generators, and hence on the cone, is independent of the chosen hull.
+\endentry
+
+\entry{0REX}{Proposition}{Tensoring with a finite abelian category}
+\uses{0MAT}
+\related{0FAB 0FUN 0ETA}
+\keywords{Deligne Kelly tensor product Rex module objects right action coefficient categories}
+Let \(O\) be a Noetherian local ring. Fix the duality of Lemma~\ref{0MAT}. For an \(O\)-linear abelian category \(\mathcal M\) and a finite \(O\)-linear abelian category \(\mathcal A\), there is an equivalence
+\begin{equation}\label{1REX}
+ \mathcal M\boxtimes_O\mathcal A
+ \simeq\operatorname{Rex}_O(\mathcal A^{\mathrm{op}},\mathcal M).
+\end{equation}
+It sends \(Y\boxtimes V\) to \(U\mapsto Y\otimes_O\operatorname{Hom}_{\mathcal A}(V,U)^\vee\).
+
+For \(\mathcal A=\mathcal A_C\) the tensor product is the category of right \(C\)-module objects \(X\) in \(\mathcal M\). The associated functor is \(U\mapsto X\otimes_C U^\vee\). In particular,
+\[
+      \mathcal A_C\boxtimes_O\mathcal A_B
+        \simeq\mathcal A_{C\otimes_O B}.
+\]
+
+\proof{proof}{Proof}
+Tensoring an object of \(\mathcal M\) with a finitely presented discrete \(O\)-module is defined by finite presentations. The same construction defines \(X\otimes_C M\) for a right \(C\)-module object and a finite discrete left \(C\)-module \(M\).
+
+For \(\mathcal A=\mathcal A_C\), give the category of right \(C\)-module objects the bilinear functor \((Y,V)\mapsto Y\otimes_O V\). To verify its universal property, let \(H\) be an \(O\)-bilinear functor out of \(\mathcal M\times\mathcal A_C\), right exact in each variable. On a module object \(X\) take the coequalizer
+\[
+      H(X\otimes_O C,C)\rightrightarrows H(X,C).
+\]
+One arrow uses the action on \(X\). The other uses multiplication on \(C\) after identifying the source with \(H(X,C\otimes_O C)\) by finite presentations. This construction is right exact. On \(Y\otimes_O V\) it gives \(H(Y,V)\) by the coequalizer presentation of \(V\) by the induced discrete modules \(V\otimes_O C\) and \(V\otimes_O C\otimes_O C\). Conversely the canonical coequalizer
+\[
+       X\otimes_O C\otimes_O C
+       \rightrightarrows X\otimes_O C\longrightarrow X
+\]
+forces this construction on every object and natural transformation.
+
+By Lemma~\ref{0MAT}, the opposite of \(\mathcal A_C\) is the category of finite discrete left \(C\)-modules. Evaluation at \(C\) identifies right exact functors from this category to \(\mathcal M\) with right \(C\)-module objects, again by finite presentations. This proves \eqref{1REX} with the indicated formula on pure tensors. Two commuting right actions give the last equivalence.
+\endentry
+
+\entry{0OUT}{Proposition}{External products of cones}
+\uses{0FUN 0MAT 0REX}
+\related{0EVL 0XPR}
+\keywords{boxtimes continuous biadditive symmetric associative tensor product of functions}
+Let \(O\) be a Noetherian local ring. For finite \(O\)-linear abelian categories \(\mathcal A,\mathcal B\) there is a unique continuous biadditive external product
+\begin{equation}\label{1OUT}
+    \mathcal P(\mathcal A)\times\mathcal P(\mathcal B)
+    \longrightarrow\mathcal P(\mathcal A\boxtimes_O\mathcal B),
+    \qquad f_V\boxtimes f_W=f_{V\boxtimes W}.
+\end{equation}
+It is natural for \(O\)-linear right exact functors, associative and symmetric under the tensor product identifications.
+
+\proof{proof}{Proof}
+Write \(\mathcal A=\mathcal A_C\), \(\mathcal B=\mathcal A_B\) as in Definition~\ref{0FAB}. By Lemma~\ref{0MAT} and Proposition~\ref{0REX}, on a finite discrete left \(C\otimes_O B\)-module \(Z\) the proposed product has value
+\[
+      f_V(W\otimes_B Z)=f_W(V\otimes_C Z).
+\]
+Both sides are the \(O\)-length of \((V\otimes_O W)\otimes_{C\otimes_O B}Z\). The first expression gives independence of the presentation of a sum in the first variable, the second in the second variable.
+
+For the norms with denominator the \(O\)-length, finite nonnegative combinations satisfy
+\[
+ \begin{aligned}
+ \norm{f\boxtimes g-f'\boxtimes g'}
+ &\le \norm{f-f'}\,\norm{g}
+       +\norm{f'}\,\norm{g-g'} .
+ \end{aligned}
+\]
+Indeed the change in the first variable at \(Z\) is bounded by \(\norm{f-f'}\) times the value of \(g\) on \(Z\) restricted to \(B\). The other variable is symmetric. Thus the product extends to the closures. Continuous additive maps on real cones are positively homogeneous by rational approximation. This gives uniqueness. Naturality follows from Proposition~\ref{0FUN} on generators. All identities follow by continuity.
+\endentry
+
+\entry{0EVL}{Lemma}{Evaluation on the diagonal}
+\uses{0OUT 0MAT 0PAR}
+\related{0BAL 0BIM}
+\keywords{diagonal bimodule left right opposite algebra pairing contraction}
+Let \(O\) be a Noetherian local ring. Let \(C\) be an associative \(O\)-algebra of finite \(O\)-length, and let
+\(f\in\mathcal P(\mathcal A_C)\), \(g\in\mathcal P(\mathcal A_{C^{\mathrm{op}}})\).
+Use the discrete left module tests of Lemma~\ref{0MAT}. The diagonal \(C\) is the discrete left \(C\otimes_O C^{\mathrm{op}}\)-module with action
+\((a\otimes b^{\mathrm{op}})c=acb\).
+Evaluation defines a continuous biadditive pairing
+\[
+    \pair{f}{g}=(f\boxtimes g)(C),\qquad
+    \pair{f_V}{f_W}=\ell_O(V\otimes_C W).
+\]
+In the Hom description the test object is \(C^\vee\). For commutative local \(C\) with the same residue field as \(O\) the pairing is that of Lemma~\ref{0PAR}.
+
+\proof{proof}{Proof}
+Evaluation on a fixed test is continuous. For a discrete right \(C\)-module \(V\) and a discrete left \(C\)-module \(W\) the map
+\[
+ \begin{aligned}
+ (V\otimes_O W)\otimes_{C\otimes_O C^{\mathrm{op}}} C
+   &\longrightarrow V\otimes_C W,\\
+ (v\otimes w)\otimes c&\longmapsto vc\otimes w
+ \end{aligned}
+\]
+has inverse \(v\otimes w\mapsto(v\otimes w)\otimes1\). Apply Proposition~\ref{0OUT}. In the commutative local case Lemmas~\ref{0MAT} and~\ref{0PAR} identify the pairings on generators and hence everywhere.
+\endentry
+
+\entry{0APX}{Proposition}{Approximation with an associative test algebra}
+\uses{0MAT 0RNG 0COL}
+\related{0EST 0APP 0ETA}
+\keywords{noncommutative approximation finite presentation norm kernel Tor}
+Let \(O\) be a Noetherian local ring, \((A,\lambda)\) a ring with length in \(\mathscr L\) of Definition~\ref{0RNG}, and \(C\) an associative \(O\)-algebra of finite \(O\)-length. For every \(O\)-linear discrete \(A,C\)-bimodule \(X\) with \(\lambda(X)<\infty\), the function
+\[
+     f_X^\lambda(M)=\lambda(X\otimes_C M)
+\]
+on finite discrete left \(C\)-modules belongs to \(\mathcal P(\mathcal A_C)\) in the description of Lemma~\ref{0MAT}.
+
+\proof{proof}{Proof}
+Use the tensor description of Lemma~\ref{0MAT} and the norm with denominator \(\ell_O(M)\).
+
+\para{Estimate}
+Write \(h=\ell_O(C)\). A finite discrete left \(C\)-module \(M\) has a presentation \(C^s\to C^r\to M\to0\) with \(r\le\ell_O(M)\) and \(s\le h\ell_O(M)\). Take \(O\)-generators of \(M\), then of the kernel. For a discrete \(A,C\)-bimodule \(Q\), the discrete module \(Q\otimes_C M\) is a quotient of \(Q^r\) and \(\Tor_1^C(Q,M)\) is a subquotient of \(Q^s\).
+
+If \(Z\to X\) has kernel \(K\) and cokernel \(Q\), the change at \(M\) is bounded by the sum of the lengths of \(K\otimes_C M\), \(Q\otimes_C M\) and \(\Tor_1^C(Q,M)\). In the norm with denominator \(\ell_O(M)\) this gives
+\begin{equation}\label{1APX}
+ \norm{f_Z^\lambda-f_X^\lambda}
+ \le \lambda(K)+(1+h)\lambda(Q).
+\end{equation}
+Only additivity on the discrete modules involved is used here.
+
+\para{Passage from ordinary length}
+Apply Definition~\ref{0RNG}. For a positive multiple of ordinary \(O\)-length the discrete module \(X\) is finite over \(C\). For a change of rings by a discrete bimodule \(U\) with \(\lambda'=c\lambda(U\otimes_{A'}-)\), associativity gives
+\[
+        f_X^{\lambda'}=c f_{U\otimes_{A'}X}^\lambda .
+\]
+For a directed colimit first suppose \(X\) finitely presented over \(A\otimes_O C^{\mathrm{op}}\). Descend the presentation to a stage \(A_i\), obtaining \(X_i\). For every \(M\) the discrete \(A_i\)-module \(X_i\otimes_C M\) is finite. Lemma~\ref{0COL} gives \(f_X^\lambda=f_{X_i}^{\lambda_i}\).
+
+For arbitrary \(X\), take a finitely generated sub-bimodule of colength at most \(\delta>0\). Surject onto it from a finite free discrete \(A\otimes_O C^{\mathrm{op}}\)-module. The latter has finite \(\lambda\)-length since \(C\) has finite \(O\)-length. Divide it by a finitely generated sub-bimodule of the kernel of colength at most \(\delta\) in that kernel. This gives a finitely presented \(Z\to X\) with both errors at most \(\delta\), by continuity on directed unions. Apply \eqref{1APX} and closedness.
+\endentry
+
+\entry{0ETA}{Theorem}{The natural transformation associated to a length}
+\uses{0APX 0REX 0FUN}
+\related{0TPR 0BIM}
+\keywords{eta natural transformation commutative monoids objects tensor finite abelian categories}
+Let \(O\) be a Noetherian local ring and \(A\) a commutative \(O\)-algebra. Let \(\lambda\) be a length on discrete \(I\)-power torsion \(A\)-modules for an ideal \(I\subset A\). Suppose that each \(A/I^b\) with its restricted length belongs to \(\mathscr L\) of Definition~\ref{0RNG}. Write \(\mathcal M_\lambda\) for the full abelian category of these discrete torsion modules of finite \(\lambda\)-length.
+
+For finite \(O\)-linear abelian categories \(\mathcal A\) and \(O\)-linear right exact functors there is a natural transformation of functors to commutative monoids
+\begin{equation}\label{1NAT}
+    \pi_0\big((\mathcal M_\lambda\boxtimes_O\mathcal A)^\simeq\big)
+    \longrightarrow\mathcal P(\mathcal A),\qquad
+    [X]\longmapsto\lambda\circ X,
+\end{equation}
+where \(X\colon\mathcal A^{\mathrm{op}}\to\mathcal M_\lambda\) is right exact as in Proposition~\ref{0REX}. The source uses direct sum. The same assertion holds for simultaneous torsion for ideals \(I,J\) with bounded quotients \(A/(I^b+J^b)\).
+
+\proof{proof}{Proof}
+For \(\mathcal A=\mathcal A_C\), use \(X\) also for the corresponding right \(C\)-module object. On \(U\in\mathcal A_C\) the proposed function has value \(\lambda(X\otimes_C U^\vee)\). Apply Proposition~\ref{0APX} to \(X[I^b]\). The colengths tend to zero by continuity on directed unions. The estimate in its proof applies to the inclusions \(X[I^b]\to X\), since their kernels, cokernels and the Tor terms belong to the torsion category. Closedness gives the assertion for \(X\). For two ideals take \(X[I^b]\cap X[J^b]\). An isomorphism of choices of injective hull identifies the duals, so the numerical function is independent of the choice.
+
+For an \(O\)-linear right exact functor \(H\colon\mathcal A\to\mathcal B\) with right adjoint \(G\), the functor \(\id\boxtimes H\) acts by precomposition with \(G^{\mathrm{op}}\). Indeed this holds on pure tensors by adjunction and hence by the universal property in Proposition~\ref{0REX}. Thus evaluation at \(U\in\mathcal B\) on either route gives \(\lambda(X(GU))\), by Proposition~\ref{0FUN}. Additivity of \(\lambda\) gives compatibility with direct sums.
+\endentry
+
+\entry{0DBL}{Lemma}{Balancing over an associative algebra by a square-zero extension}
+\related{0SQZ 0BIM}
+\keywords{doubling two copies noncommutative balanced tensor commutative reduction}
+Let \(R\) be a commutative ring and \(C\) an associative \(R\)-algebra. Form the commutative ring \(S=R\oplus C\) with multiplication
+\[
+    (a,c)(b,d)=(ab,ad+bc).
+\]
+For a discrete right \(C\)-module \(X\) and a discrete left \(C\)-module \(Y\), let \(H(X)=X\oplus X\) and \(K(Y)=Y\oplus Y\) be discrete \(S\)-modules with the given scalar actions and
+\[
+    (x_0,x_1)(0,c)=(0,x_0c),\qquad
+    (0,c)(y_0,y_1)=(0,cy_0).
+\]
+There is a natural isomorphism
+\begin{equation}\label{1DBL}
+    H(X)\otimes_S K(Y)\simeq
+    (X\otimes_R Y)\oplus(X\otimes_C Y).
+\end{equation}
+
+\proof{proof}{Proof}
+Give the two summands degrees zero and one. The balancing relations for the ideal \(0\oplus C\) leave degree zero unchanged. The relation for \((0,1_C)\) kills degree two and identifies the two copies of \(X\otimes_R Y\) in degree one. In this copy the remaining relations are \(xc\otimes y=x\otimes cy\) for all \(c\in C\). These give precisely \(X\otimes_C Y\).
+\endentry
+
+\entry{0BIM}{Lemma}{The product formula with an associative algebra}
+\uses{0TPR 0ETA 0EVL 0DBL}
+\related{0XPR 0BAL}
+\keywords{associative algebra noncommutative test length balanced tensor square zero}
+Let \(O\) be a Noetherian local ring. Let \(\lambda,\mu\) be lengths on discrete power torsion modules over commutative \(O\)-algebras \(A,B\) satisfying the hypotheses of Theorem~\ref{0TPR}. Let \(\nu\) be their product length there. Let \(C\) be an associative \(O\)-algebra of finite \(O\)-length. Give \(X\) of finite \(\lambda\)-length a commuting right \(C\)-action and \(Y\) of finite \(\mu\)-length a commuting left \(C\)-action, both \(O\)-linear. Then
+\[
+       \nu(X\otimes_C Y)=\pair{f_X^\lambda}{f_Y^\mu},
+\]
+where the two tensor product functions are provided by Theorem~\ref{0ETA} and the pairing by Lemma~\ref{0EVL}.
+
+\proof{proof}{Proof}
+Choose \(n\ge1\) with \(\m_O^n C=0\). Put \(R=O/\m_O^n\), \(S=R\oplus C\) as in Lemma~\ref{0DBL}. Both are commutative Artinian local rings with the residue field of \(O\).
+
+On cones let \(H_*,K_*\) be the maps induced by the two doubling functors of Lemma~\ref{0DBL}, and let \(\mathrm{res}_*\) denote the maps induced by restriction to \(R\). These functors are \(O\)-linear and exact. For \(f\in\mathcal P(\mathcal A_C)\) and \(g\in\mathcal P(\mathcal A_{C^{\mathrm{op}}})\),
+\[
+ \begin{aligned}
+   \langle H_*f,K_*g\rangle_S
+     &=\langle\mathrm{res}_*f,\mathrm{res}_*g\rangle_R\\
+     &\quad+\pair{f}{g}.
+ \end{aligned}
+\]
+Indeed on finite discrete modules this is ordinary \(O\)-length applied to the decomposition of Lemma~\ref{0DBL}. Lemma~\ref{0EVL} and continuity extend it to the cones.
+
+Take \(f=f_X^\lambda\), \(g=f_Y^\mu\). Naturality in Theorem~\ref{0ETA} identifies the two images with the functions of the doubled modules and of the underlying discrete \(R\)-modules, respectively. By Theorem~\ref{0TPR} the pairings over \(S,R\) are \(\nu(H(X)\otimes_S K(Y))\) and \(\nu(X\otimes_R Y)\). Both are finite. The decomposition of Lemma~\ref{0DBL} respects the \(A,B\)-actions. Subtract the length of its first summand.
+\endentry
+
+\entry{0XPR}{Proposition}{Compatibility of the two external products}
+\uses{0REX 0BIM 0ETA 0TEN 0TPR 0OUT 0EVL}
+\related{0OUT 0BIM}
+\keywords{external products abelian categories evaluation tensor compatibility eta joint length}
+Let \(O\) be a Noetherian local ring. Let \(\lambda,\mu\) be lengths on discrete \(I\)-power torsion \(A\)-modules and discrete \(J\)-power torsion \(B\)-modules satisfying the hypotheses of Theorem~\ref{0TPR}. Let \(\nu\) be the product length on discrete modules over \(A\otimes_O B\) given there. Write \(\mathcal M_\lambda,\mathcal M_\mu,\mathcal M_\nu\) for the respective categories of discrete torsion modules of finite length for the indicated function. Write \(\eta_\lambda,\eta_\mu\) for the transformations of Theorem~\ref{0ETA}.
+
+Let \(\mathcal A,\mathcal B\) be finite \(O\)-linear abelian categories. The external product on objects is induced by the functor
+\[
+ \begin{aligned}
+  &(M\boxtimes V,N\boxtimes W)\\
+  &\qquad\longmapsto (M\otimes_O N)\boxtimes(V\boxtimes W).
+ \end{aligned}
+\]
+Here \(M\in\mathcal M_\lambda,\ N\in\mathcal M_\mu,\ V\in\mathcal A,\ W\in\mathcal B\). Initially the target allows all discrete simultaneous power torsion modules over \(A\otimes_O B\). Right exactness in each variable defines the functor by Proposition~\ref{0REX}.
+
+Theorem~\ref{0ETA} applies to \(\nu\). For all objects
+\[
+ X\in\mathcal M_\lambda\boxtimes_O\mathcal A,\qquad
+ Y\in\mathcal M_\mu\boxtimes_O\mathcal B,
+\]
+one has
+\[
+ X\boxtimes Y\in
+ \mathcal M_\nu\boxtimes_O(\mathcal A\boxtimes_O\mathcal B).
+\]
+In the cone of Definition~\ref{0PCN} one has
+\begin{equation}\label{1BOX}
+ \eta_\nu(X\boxtimes Y)=\eta_\lambda(X)\boxtimes\eta_\mu(Y).
+\end{equation}
+The right hand side is the external product of Proposition~\ref{0OUT}. Brackets denoting classes are omitted.
+
+\proof{proof}{Proof}
+At exponent \(b\) the quotient by the two powers is \((A/I^b)\otimes_O(B/J^b)\). By the construction in Theorem~\ref{0TPR} the restriction of \(\nu\) is the product of the restricted lengths. This ring with length belongs to \(\mathscr L\) by Theorem~\ref{0TEN}, using a common exponent for \(\m_O\) annihilating the two quotients. Thus Theorem~\ref{0ETA} applies to \(\nu\).
+
+Write \(\mathcal A=\mathcal A_C,\ \mathcal B=\mathcal A_{C'}\) as in Definition~\ref{0FAB}. By Proposition~\ref{0REX}, \(X,Y\) carry right actions of \(C,C'\) respectively. The external product is \(X\otimes_O Y\) with its right \(C\otimes_O C'\)-action. Indeed this formula is right exact in both variables and agrees with the defining functor on pure tensors. The algebras \(C,C'\) are killed by a common \(\m_O^n\). The product formula of Theorem~\ref{0TPR} over \(O/\m_O^n\) gives finiteness of \(\nu(X\otimes_O Y)\).
+
+For a finite discrete left \(C\otimes_O C'\)-module \(Z\), the functor \(H_Z(W)=W\otimes_{C'}Z\) takes finite discrete right \(C'\)-modules to finite discrete left \(C\)-modules. It is \(O\)-linear and right exact. By Lemma~\ref{0BIM} and naturality in Theorem~\ref{0ETA}, evaluation on \(Z\) in the convention of Lemma~\ref{0MAT} gives
+\[
+ \begin{aligned}
+ &\nu\big((X\otimes_O Y)\otimes_{C\otimes_O C'}Z\big)\\
+ &\quad=\nu\big(X\otimes_C(Y\otimes_{C'} Z)\big)\\
+ &\quad=\pair{f_X^\lambda}{\mathcal P(H_Z)(f_Y^\mu)} .
+ \end{aligned}
+\]
+For ordinary generators \(f_V,f_W\), the last pairing is
+\[
+     \ell_O\big((V\otimes_O W)\otimes_{C\otimes_O C'}Z\big)
+\]
+by Lemma~\ref{0EVL}. This is \((f_V\boxtimes f_W)(Z)\). The two continuous biadditive maps agree on generators and hence on the closed cones. This proves the identity for every \(Z\).
+\endentry

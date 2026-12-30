@@ -1,0 +1,214 @@
+\section{comparison}{Scalar extension and descent with support}
+
+\entry{0RES}{Lemma}{The closed fiber over the regular subring}
+\uses{0KSZ 0WGT}
+\related{0TWR 0EUL 0RSD}
+\keywords{completion Tor J_F derived closed fiber}
+Let \((J,\n,k)\subset (F,\m_F,k)\) be a finite local extension of complete Noetherian local domains of positive dimension. Assume \(J\) is regular and \(k\) is algebraically closed of characteristic \(p>0\). Write \(\widehat{F^+}_p\) for the \(p\)-adic completion of \(F^+\). For the length of Theorem~\ref{0LEN}, transported by Lemma~\ref{0CMP}, one has
+\begin{equation}\label{1RES}
+   k\Lot_J\widehat{F^+}_p\simeq F^+/\n F^+,\qquad
+   \Lambda_F(F^+/\n F^+)=[F:J].
+\end{equation}
+
+\proof{proof}{Proof}
+A regular system of parameters of \(J\) is a system of parameters of \(F\). Its Koszul chain complex over \(J\) resolves \(k\). Proposition~\ref{0KSZ} applied to \(F\) gives the equivalence and identifies the length with \(e_F(\n F)\). By Lemma~\ref{0WGT} the length is \([F:J]e_J(\n)=[F:J]\).
+\endentry
+
+\entry{0SCX}{Lemma}{Scalar extension of a linear category}
+\related{0DSN 0KTH 0GTR 0COI 0VAN}
+\keywords{tensor product stable categories coefficients restriction of scalars}
+Let \(J\) be a commutative ring and \(\mathcal C\) a small idempotent-complete \(J\)-linear stable \(\infty\)-category. For a commutative \(J\)-algebra \(S\), write
+\[
+        \mathcal C_S=\mathcal C\otimes_{\Perf(J)}\Perf(S).
+\]
+The tensor product is taken in small idempotent-complete stable \(\infty\)-categories. Write \(X\Lot_J S\) for scalar extension of \(X\in\mathcal C\).
+
+For \(Z\in\mathcal C_S\) and an \(S\)-module \(N\) perfect over \(J\), the object \(Z\Lot_S N\) belongs to \(\mathcal C\). This operation is exact in each variable. In particular, if \(S\) is perfect over \(J\), restriction \(Z\mapsto Z|_J\) takes values in \(\mathcal C\).
+
+\proof{proof}{Proof}
+For \(P\in\Perf(S)\), the object \(P\Lot_S N\) belongs to \(\Perf(J)\) since \(P\) is built from \(S\) by finite colimits, shifts and retracts. Tensor the exact \(J\)-linear functor \(P\mapsto P\Lot_S N\) with the identity of \(\mathcal C\). The construction is functorial and exact in \(N\). For \(N=S\) it is restriction of scalars.
+
+\para{Generators}
+The category \(\mathcal C_S\) is generated under finite colimits, shifts and retracts by the extensions \(X\Lot_J S\). For \(X,Y\in\mathcal C\) the mapping spectrum between their extensions is
+\[
+                    \operatorname{map}_{\mathcal C}(X,Y)\Lot_J S.
+\]
+Indeed the universal property of scalar extension identifies \(\operatorname{Ind}(\mathcal C_S)\) with the category of \(S\)-module objects in \(\operatorname{Ind}(\mathcal C)\). The free objects on the compact generators are compact generators by the free-forgetful adjunction. The same adjunction gives the formula, since mapping out of \(X\) preserves colimits and is \(J\)-linear.
+\endentry
+
+\entry{0SUP}{Definition}{Support and length}
+\related{0LYR 0KTH 0DSN 0EUL}
+\keywords{Perf_I K theory thick derived infinity category Euler characteristic}
+Let \(H\) be a connective commutative algebra and \(I\subseteq\pi_0 H\) a finitely generated ideal. Write \(\Perf_I(H)\) for the full stable \(\infty\)-category of perfect \(H\)-modules \(Z\) with \(Z[1/x]=0\) for every \(x\in I\). After extension of scalars the subscript \(I\) denotes the extended ideal.
+
+Let \(\lambda\) be a length on discrete \((\pi_0 H)/I\)-modules. By Lemma~\ref{0LYR} its unique extension to discrete \(\pi_0 H\)-modules \(M\) annihilated by a power of \(I\) is
+\[
+           \lambda(M)=\sum_{i\ge0}\lambda(I^iM/I^{i+1}M).
+\]
+For an \(H\)-module \(Z\) with bounded homology annihilated by a power of \(I\) and of finite \(\lambda\)-length, put
+\[
+                 \chi_\lambda(Z)=\sum_i(-1)^i\lambda(\HH_i Z).
+\]
+This convention includes \(I=0\).
+\endentry
+
+\entry{0KTH}{Lemma}{A generator for perfect modules with support}
+\uses{0SCX}
+\related{0SUP 0DSN 0DCT 0EUL}
+\keywords{generation Koszul scalar extension K_0 perfect thick generator}
+Let \(H\) be a connective commutative algebra over a commutative ring \(J\). Let \(I=(x_1,\ldots,x_r)\subseteq\pi_0 H\). The Koszul object \(K_H(\mathbf x)\), the tensor product over \(H\) of the cofibers of multiplication by the \(x_i\), generates \(\Perf_I(H)\) as a thick subcategory. For every commutative \(J\)-algebra \(S\) there is a canonical equivalence
+\[
+        \Perf_I(H)\otimes_{\Perf(J)}\Perf(S)
+                 \simeq \Perf_I(H\Lot_J S).
+\]
+
+Let \(\lambda\) be a length on discrete \((\pi_0H)/I\)-modules. If \(K_H(\mathbf x)\) has bounded homology of finite \(\lambda\)-length, Definition~\ref{0SUP} gives a homomorphism \(\chi_\lambda\colon K_0\Perf_I(H)\to\R\).
+
+\proof{proof}{Proof}
+For \(Z\in\Perf_I(H)\), compactness of \(Z\) in the telescope computing \(Z[1/x_i]\) gives \(b_i\ge1\) and a path from \(x_i^{b_i}\id_Z\) to zero. The paths split the cofibers after tensoring with \(Z\), exhibiting \(Z\) as a retract of
+\[
+          Z\Lot_H K_H(x_1^{b_1},\ldots,x_r^{b_r}).
+\]
+The cofiber sequence for a composite builds the displayed Koszul object from \(K_H(\mathbf x)\). Tensoring with the perfect \(Z\) preserves its thick closure. Conversely \(K_H(\mathbf x)\) has the required support.
+
+By Lemma~\ref{0SCX}, scalar extension sends this generator to the corresponding Koszul object over \(H\Lot_J S\). On endomorphism spectra the comparison is an equivalence by dualizability of \(K_H(\mathbf x)\) over \(H\), since both sides compute
+\[
+          \operatorname{End}_H(K_H(\mathbf x))\Lot_J S .
+\]
+This proves the equivalence by generation.
+
+Boundedness, annihilation by a power of \(I\), and finiteness of length are preserved by shifts, cofibers and retracts. Additivity follows from the homology exact sequence.
+\endentry
+
+\entry{0ORB}{Lemma}{Orbits on geometric fibers}
+\related{0DSN 0GTR 0EUL}
+\keywords{surjective transitive quotient invariant ring}
+Let \(T\) be a finite algebra over a ring \(J\), with an action of
+a finite group \(G\) by \(J\)-algebra automorphisms. Suppose \(J=T^G\).
+The map \(\Spec T\to\Spec J\) is surjective and \(G\) acts transitively
+on each geometric fiber. Both properties persist under base change.
+
+\proof{proof}{Proof}
+Surjectivity follows from integrality. Two disjoint orbits in a
+geometric fiber could be separated by an element equal to zero on
+one and one on the other. The product of its translates would still
+separate them. This product is a scalar on the fiber, since for
+indeterminates \(X_i\) and \(t_i\in T\) the coefficients of
+\(\prod_{\sigma\in G}\sum_i X_i\sigma(t_i)\) belong to \(J\).
+Geometric fibers after base change are again geometric fibers of
+the original map.
+\endentry
+
+\entry{0DSN}{Theorem}{Rational K-theory descent with connective coefficients}
+\related{0SUP 0ORB 0DCT 0GTR 0AVG 0EUL}
+\keywords{OpenAI Galois descent K-theory invariants spectrum}
+Let \(J\) be a Noetherian \(\Z_{(p)}\)-algebra of finite Krull dimension and \(\mathfrak a\subset J\) an ideal containing \(p\). Let \(T\) be a finite commutative \(J\)-algebra with an action of a finite group \(G\) over \(J\). Assume \(\Spec T\to\Spec J\) is surjective and \(G\) acts transitively on the points of each geometric fiber.
+
+For every connective associative \(J\)-algebra \(H\) with central \(J\)-action, extension of scalars induces an equivalence of nonconnective \(K\)-theory spectra
+\begin{equation}\label{1DSN}
+  K(\Perf_{\mathfrak a}(H))_{\Q}
+       \simeq K(\Perf_{\mathfrak a}(H\Lot_J T))_{\Q}^{hG}.
+\end{equation}
+The subscript \(\mathfrak a\) imposes vanishing after localization at each element of \(\mathfrak a\). This is \cite[Thm.~3.1, (3.1)]{OA}.
+\endentry
+
+\entry{0DCT}{Lemma}{Rational descent with coefficients and support}
+\uses{0ORB 0DSN 0KTH}
+\related{0VDS 0TOP 0PSC 0NCP 0SUP 0GTR 0COI 0VAN 0DIA}
+\keywords{localization supported descent rational K theory Koszul coherent actions}
+Let \((J,\n)\) be a complete regular local ring of residue characteristic \(p>0\). Let \(T\) be the integral closure of \(J\) in a finite normal extension of \(\Frac J\), and put \(G=\operatorname{Aut}_J(T)\).
+
+For every connective commutative \(J\)-algebra \(H\) and every finitely generated ideal \(I\subseteq\pi_0H\) containing \(\n\pi_0 H\), scalar extension induces an isomorphism
+\[
+ K_0(\Perf_I(H))_{\Q}\xrightarrow{\ \sim\ }
+         K_0(\Perf_I(H\Lot_J T))_{\Q}^{G}.
+\]
+Consequently two \(G\)-invariant homomorphisms from \(K_0(\Perf_I(H\Lot_J T))_{\Q}\) to a rational vector space agree if they agree on all \([P\Lot_J T]\) with \(P\in\Perf_I(H)\).
+
+\proof{proof}{Proof}
+The ring \(T\) is finite over \(J\) by excellence. Each element of \(T^G\) has just one distinct conjugate over \(\Frac J\). By normality of \(J\) it lies in \(J\) in characteristic zero, and some \(p\)-power of it lies in \(J\) in characteristic \(p\). Thus \(\Spec T^G\to\Spec J\) is a universal homeomorphism. Lemma~\ref{0ORB} gives the geometric transitivity required by Theorem~\ref{0DSN}.
+
+Apply that theorem with support on \(\n\). One may add an element \(x\in\pi_0H\) to the support ideal \(\mathfrak b\) by taking the fiber of
+\[
+ K(\Perf_{\mathfrak b}(H))
+       \longrightarrow K(\Perf_{\mathfrak b}(H[1/x])).
+\]
+Indeed localization at \(x\) has kernel \(\Perf_{\mathfrak b+(x)}(H)\). The localized category generates the target under retracts by Lemma~\ref{0KTH}, and maps between perfect objects localize. Nonconnective \(K\)-theory therefore gives this fiber sequence \cite[§§8--9]{BGT}.
+
+The same localization applies after extension to \(T\). Since \(H[1/x]\) remains connective and homotopy fixed points preserve fibers, induction on a finite set of generators gives descent with support on \(I\). Use Lemma~\ref{0KTH} to identify the scalar extension. Taking \(\pi_0\) gives the assertion since \(G\) is finite and the spectra are rational.
+
+For the last assertion, each invariant homomorphism has the same value on a class and on its average over \(G\). The average belongs to the image of scalar extension by the isomorphism just proved.
+\endentry
+
+\entry{0AVG}{Lemma}{Testing invariant homomorphisms}
+\related{0DSN 0GTR 0EUL}
+Let a finite group \(G\) act linearly on a rational vector space \(V\). Let \(W\to V^G\) be a surjective linear map of rational vector spaces. Two \(G\)-invariant linear maps from \(V\) to a rational vector space are equal if their pullbacks to \(W\) agree.
+
+\proof{proof}{Proof}
+Each invariant linear map has the same value on \(v\) and on
+\(\lvert G\rvert^{-1}\sum_{\sigma\in G}\sigma v\in V^G\). The latter has a preimage in \(W\).
+\endentry
+
+\entry{0GTR}{Lemma}{Transfer and the sum of conjugates}
+\uses{0SCX}
+\related{0DCT 0COI 0AVG 0SUP 0EUL 0KCL 0VAN}
+\keywords{finite normal extension supported K theory push pull Galois averaging trace ramification}
+Let \(J\) be a complete regular local ring. Let \(T\) be its integral closure in a finite normal extension of \(\Frac J\), and put \(G=\operatorname{Aut}_J(T)\). Let \(\mathcal C\) be a small idempotent-complete \(J\)-linear stable \(\infty\)-category. Write \(\mathcal C_T=\mathcal C\otimes_{\Perf(J)}\Perf(T)\).
+
+Assume every \(G\)-invariant class in \(K_0(\mathcal C_T)_{\Q}\) comes from \(K_0(\mathcal C)_{\Q}\). Then for \(Z\in\mathcal C_T\) one has in \(K_0(\mathcal C_T)_{\Q}\)
+\begin{equation}\label{1GTR}
+    [(Z|_J)\Lot_J T]=\frac{[T:J]}{|G|}\sum_{g\in G}[g^* Z].
+\end{equation}
+Here \(g^*\) is scalar extension along \(g\) and \([T:J]\) is the full field degree.
+
+\proof{proof}{Proof}
+Write \(f^*,f_*\) for extension and restriction of scalars. As \(T\) is finite over \(J\) by excellence and \(J\) is regular, Lemma~\ref{0SCX} gives \(f_*\). In \(K_0\Perf(J)\) one has \([T]=[T:J][J]\) by generic rank. Hence \(f_*f^*=[T:J]\id\) on \(K_0(\mathcal C)\).
+
+By hypothesis the average of the conjugates of \([Z]\) is \(f^*v\) for some rational class \(v\). Restriction forgets the twists, so \(f_*[Z]=[T:J]v\). Apply \(f^*\).
+\endentry
+
+\entry{0COI}{Proposition}{Coinvariants over the absolute integral closure}
+\uses{0GTR}
+\related{0DCT 0SCX 0VAN 0EUL}
+\keywords{invariants coinvariants absolute integral closure normalized transfer categories}
+Let \(J\) be a complete regular local ring. Choose \(J^+\) and put \(G=\operatorname{Aut}_J(J^+)\). Let \(\mathcal C\) be a small idempotent-complete \(J\)-linear stable \(\infty\)-category. For a commutative \(J\)-algebra \(S\) put \(\mathcal C_S=\mathcal C\otimes_{\Perf(J)}\Perf(S)\).
+
+Suppose that for each integral closure \(T\subseteq J^+\) of \(J\) in a finite normal extension of \(\Frac J\), every \(\operatorname{Aut}_J(T)\)-invariant rational class on \(\mathcal C_T\) descends to \(\mathcal C\). Then scalar extension induces an isomorphism
+\[
+         K_0(\mathcal C)_{\Q}
+             \xrightarrow{\ \sim\ } K_0(\mathcal C_{J^+})_{\Q,G}.
+\]
+The subscript \(G\) denotes coinvariants. The inverse sends the class of \(X\Lot_T J^+\), for \(X\in\mathcal C_T\), to \([X|_J]/[T:J]\).
+
+\proof{proof}{Proof}
+For each \(T\), extension to the coinvariants at that stage and restriction divided by \([T:J]\) are inverse by Lemma~\ref{0GTR}. The extensions are compatible as \(T\) increases, hence so are their inverses.
+
+The rings \(T\) form a directed union equal to \(J^+\). Every element of \(G\) preserves each \(T\), and every \(J\)-automorphism of \(T\) extends to \(J^+\). Thus the coinvariants at each stage can be taken with respect to \(G\). Scalar extension, \(K_0\) and coinvariants commute with filtered colimits. Indeed perfect modules and their maps descend along filtered colimits, tensoring categories preserves colimits, and \(K\)-theory preserves filtered colimits \cite[§§7--9]{BGT}. Passing to the colimit proves the assertion.
+\endentry
+
+\entry{0EUL}{Proposition}{Extending an Euler characteristic}
+\uses{0KTH 0KRG}
+\related{0SUP 0DCT 0COI 0VAN 0FST 0SEC 0KCL}
+\keywords{comparison formula supported category Euler characteristic closed fiber length}
+Let \((J,\n,k)\) be a complete regular local ring of residue characteristic \(p>0\). Let \(H\) be a connective commutative \(J\)-algebra. Fix \(I=(\mathbf x)\subseteq\pi_0 H\) containing \(\n\pi_0H\), and put \(B=(\pi_0H)/I\).
+
+Let \(\nu\) be a length on discrete \(B\otimes_k(J^+/\n J^+)\)-modules. On discrete \(B\)-modules put
+\[
+                  \lambda(M)=\nu(M\otimes_k(J^+/\n J^+)).
+\]
+Assume \(K_H(\mathbf x)\) has bounded homology of finite \(\lambda\)-length.
+
+Then \(\chi_\lambda\) and \(\chi_\nu\) are defined on \(\Perf_I(H)\) and \(\Perf_I(H\Lot_J J^+)\), respectively. For every \(V\in\Perf_I(H)\),
+\begin{equation}\label{1EUL}
+             \chi_\nu(V\Lot_J J^+)=\chi_\lambda(V).
+\end{equation}
+If \(\nu\) is preserved by \(\operatorname{Aut}_J(J^+)\) acting on the second factor, then \(\chi_\nu\) is invariant under extension along these automorphisms.
+
+\proof{proof}{Proof}
+Lemma~\ref{0KTH} gives finiteness over \(H\). Filter \(V\) by homological truncations and each homology object by powers of \(I\). For each discrete \(B\)-module \(M\) occurring as a layer, Theorem~\ref{0KRG} gives
+\[
+ M\Lot_J J^+\simeq M\otimes_k(k\Lot_J J^+)
+              \simeq M\otimes_k(J^+/\n J^+).
+\]
+This is discrete of \(\nu\)-length \(\lambda(M)\). Additivity gives the equality for \(V\). In particular the extended Koszul generator has bounded homology of finite \(\nu\)-length. Apply Lemma~\ref{0KTH} again. The automorphisms preserve the filtration by powers of \(I\) and act on the second factor of each layer.
+\endentry

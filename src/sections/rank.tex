@@ -1,0 +1,114 @@
+\section{rank}{The class of generic rank}
+
+\entry{0OMG}{Definition}{From the generic fiber to the closed fiber}
+\uses{0RKP}
+\related{0ORI 0PUS 0ALC 0VEC}
+\keywords{rank closure functional generic point supported perfect pairing specialization}
+Let \((F,\m_F,k)\) be a positive-dimensional complete Noetherian local domain with \(k\) algebraically closed of characteristic \(p>0\). Fix an absolute integral closure \(F\to F^+\).
+
+Let \(\eta:\Spec\Frac F\to\Spec F\) be the generic point and \(G_0(F)=K_0(\operatorname{Coh}(F))\). The rank functional on \(G_0(F)\) is the composite
+\[
+ G_0(F)\xrightarrow{\ \eta^*\ }K_0(\Perf(\Frac F))
+                 \xrightarrow{\ \dim_{\Frac F}\ }\Z\subset\Q .
+\]
+Here \(\eta^*N=N\Lot_F\Frac F\), and dimension on a perfect module means alternating dimension of its homology.
+
+The supported pairing is the map
+\[
+ \chi_F: K_0(\Perf_{\m_F}(F))_\Q
+       \longrightarrow \operatorname{Hom}_{\Z}(G_0(F),\Q)
+\]
+given on a perfect \(F\)-module \(P\) supported at the closed point by
+\[
+    \chi_F([P],N)=\sum_i(-1)^i\ell_F(\pi_i(P\Lot_F N)).
+\]
+On the image of this pairing define
+\[
+   \operatorname{im}\chi_F\longrightarrow V(F^+/\m_F F^+),
+   \qquad\varphi\longmapsto [\varphi]_{F^+}
+\]
+by the rule, for every \(a\in K_0(\Perf_{\m_F}(F))_\Q\),
+\[
+  [\chi_F(a,-)]_{F^+}=\operatorname{cl}_{\m_F}(a\Lot_F F^+).
+\]
+Here \(\operatorname{cl}_{\m_F}\) takes the alternating sum of the classes of the \(\m_F\)-adic homology layers, extended rationally to classes.
+
+Lemma~\ref{0RKP} proves that the value depends only on \(\varphi\) and that \(\operatorname{rank}_F\) belongs to the image. The \emph{class of generic rank} is the value at the composite above,
+\[
+        [\operatorname{rank}_F]_{F^+}
+                           \in V(F^+/\m_F F^+).
+\]
+
+\para{Remark}
+For \(F\) regular, \(\chi_F([k],-)=\operatorname{rank}_F\) by a finite free resolution. Hence \([\operatorname{rank}_F]_{F^+}=[F^+/\m_F F^+]\). For singular \(F\) the supported pairing still represents rank although \(k\) is no longer perfect over \(F\).
+\endentry
+
+\entry{0RKP}{Lemma}{The supported pairing detects the class over the closure}
+\uses{0PRM 0RST 0KRG 0ALC 0VDV 0FRY 0FVR}
+\related{0OMG 0ORI 0NRS 0GEN}
+\keywords{generic rank functional numerical equivalence kernel supported perfect Serre Euler characteristic}
+Let \((F,\m_F,k)\) be a positive-dimensional complete Noetherian local domain with \(k\) algebraically closed of characteristic \(p>0\). Fix \(F^+\). For \(G_0(F)=K_0(\operatorname{Coh}(F))\), let
+\[
+  \chi_F:K_0(\Perf_{\m_F}(F))_\Q\longrightarrow
+                        \operatorname{Hom}_{\Z}(G_0(F),\Q)
+\]
+be the pairing defined for \(P\) perfect and supported at the closed point and \(N\) a finite discrete \(F\)-module by
+\[
+           \chi_F([P],N)=\sum_i(-1)^i\ell_F(\pi_i(P\Lot_F N)).
+\]
+
+There is a unique \(\Q\)-linear map
+\[
+  \operatorname{im}\chi_F\longrightarrow V(F^+/\m_F F^+),
+  \qquad
+  \chi_F(a,-)\longmapsto\operatorname{cl}_{\m_F}(a\Lot_F F^+).
+\]
+Its domain contains \(\operatorname{rank}_F\), and its value there is strictly positive. Here \(\operatorname{cl}_{\m_F}\) is the alternating sum of the classes of the \(\m_F\)-adic homology layers.
+
+For any complete regular local subring \((J,\n,k)\subseteq F\) with \(F\) finite over \(J\), the value at \(\operatorname{rank}_F\) is
+\[
+             \frac{1}{[F:J]}\,[F^+/\n F^+]_{\m_F},
+\]
+where the subscript denotes the sum of the classes of the \(\m_F\)-adic layers.
+
+\proof{proof}{Proof}
+Choose a complete regular local subring \((J,\n,k)\subseteq F\) over which \(F\) is finite, by Lemma~\ref{0PRM}. Write \([F:J]=[\Frac F:\Frac J]\). The class
+\[
+                    \frac{[F\Lot_J k]}{[F:J]}
+\]
+represents rank. Indeed for any finite discrete \(F\)-module \(N\) the derived tensor product with \(F\Lot_J k\) is \(k\Lot_J N\). Its Euler characteristic is \(\operatorname{rank}_J N\), by a finite free resolution over \(J\). This rank equals \([F:J]\operatorname{rank}_F N\).
+
+Since \(J^+=F^+\) inside the chosen algebraic closure, Lemma~\ref{0FVR} with \(H=J\) and \(I=\n\) defines the alternating sum of \(\n\)-layers on every supported perfect \(F^+\)-module. The ideals \(\n F^+\) and \(\m_F F^+\) contain powers of one another since \(F/\n F\) is Artinian local. Lemmas~\ref{0VDV} and~\ref{0ALC} therefore allow refinement to \(\m_F\)-layers.
+
+Let \(T\subset F^+\) be the integral closure of \(J\) in a finite normal extension of \(\Frac J\) containing \(\Frac F\). For \(a\in K_0(\Perf_{\m_F}(F))_\Q\), apply Lemma~\ref{0RST} with \(H=J\), \(I=\n\) and the class \(a\Lot_F T\). The Koszul generator over \(J\) is \(k\). A finite-length \(F\)-module has the same length over \(J\) by a composition series. Passing from \(\n\)-layers to \(\m_F\)-layers gives
+\[
+ \operatorname{cl}_{\m_F}(a\Lot_F F^+)
+       =\frac{\chi_F(a,T)}{[T:J]}
+                       [F^+/\n F^+]_{\m_F}.
+\]
+Here the subscript on the right denotes the sum of the classes of the \(\m_F\)-adic layers. The right hand side uses only the value of \(\chi_F(a,-)\) at \([T]\). This proves the asserted factorization. Uniqueness follows by definition of the image.
+
+For a class representing rank the scalar is \([T:F]/[T:J]=1/[F:J]\). The class of the quotient \(F^+/\n F^+\) is strictly positive by Theorem~\ref{0FRY} and Lemma~\ref{0VDV}. The representative over \(J\) gives the same formula directly by \(F^+\Lot_J k\simeq F^+/\n F^+\) from Theorem~\ref{0KRG}.
+\endentry
+
+\entry{0RST}{Lemma}{Averaging at a finite normal extension}
+\uses{0SCX 0KTH 0DCT 0GTR 0FVR}
+\related{0RKP 0NRS 0TRA 0COI 0VAN}
+\keywords{restriction transfer compatible normalized trace perfect homology layers normal extension Galois averaging}
+Let \((J,\n,k)\) be a positive-dimensional complete regular local ring with \(k\) algebraically closed of characteristic \(p>0\). Let \(H\) be a commutative \(J\)-algebra with a finitely generated ideal \(I\supseteq\n H\). Assume \(H/I\) is a tensor product over \(k\) of finitely many rings \(D^+/\m_D D^+\) as in Theorem~\ref{0FRY}, allowing \(k\). Suppose the homology of the Koszul object on generators of \(I\) belongs to the Serre subcategory of discrete modules generated by \(H/I\).
+
+Let \(T\subset J^+\) be the integral closure of \(J\) in a finite normal extension of \(\Frac J\). For \(W\in\Perf_I(H\Lot_J T)\) let \(W|_H\) denote restriction of scalars. In \(V((H/I)\otimes_k(J^+/\n J^+))\) one has
+\[
+  \operatorname{cl}_I(W\Lot_T J^+)
+    =\frac{\operatorname{cl}_I(W|_H)}{[T:J]}
+                       \boxtimes[J^+/\n J^+].
+\]
+Here \([T:J]\) is the field degree, and \(\operatorname{cl}_I\) takes the alternating sum of the classes of the \(I\)-adic homology layers.
+
+\proof{proof}{Proof}
+Take \(\mathcal C=\Perf_I(H)\). By Lemmas~\ref{0SCX} and~\ref{0KTH} the restriction belongs to \(\mathcal C\), since \(T\) is perfect over \(J\). Lemma~\ref{0DCT} supplies descent. Lemma~\ref{0GTR} identifies the average of the conjugates of \([W]\) with
+\[
+              \frac{[(W|_H)\Lot_J T]}{[T:J]}
+\]
+in the rational Grothendieck group of supported perfect \(H\Lot_J T\)-modules. Extend to \(J^+\) and apply \(\operatorname{cl}_I\). Every \(J\)-automorphism of \(T\) extends to \(J^+\). By Lemma~\ref{0FVR} each summand in the average therefore gives the same class, while the right hand side gives the indicated exterior product.
+\endentry

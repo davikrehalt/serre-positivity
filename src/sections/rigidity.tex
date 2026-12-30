@@ -1,0 +1,212 @@
+\section{rigidity}{Rigidity of multiplicity}
+
+\entry{0SOL}{Theorem}{All lengths on one closed fiber}
+\uses{0HIL 0KRG 0WGT 0UNQ 0SIM 0PRM 0LYR 0BND}
+\related{0NOR 0LEN 0FIB 0ORI 0UNI 0FRY}
+\keywords{absolute integral closure parameter ideals automatic uniqueness all lengths closed fiber finite mass}
+Let \((F,\m_F,k)\) be a positive-dimensional complete Noetherian local domain with \(k\) algebraically closed of characteristic \(p>0\). Fix \(F^+\). There is a unique length \(\Lambda_F\) on discrete \(\m_F\)-power torsion \(F^+\)-modules satisfying
+\[
+        \Lambda_F(F^+/QF^+)=\frac{e_S(Q)}{[\Frac S:\Frac F]}
+\]
+for every finite \(F\)-subalgebra \(S\subset F^+\) and every parameter ideal \(Q\subset S\). Every length finite on \(F^+/\m_F F^+\) is a nonnegative multiple of \(\Lambda_F\). In particular, on discrete \(F^+/\m_FF^+\)-modules there is exactly one length of mass one on the ring.
+
+\proof{proof}{Proof}
+By Lemmas~\ref{0LYR} and~\ref{0BND}, restriction to the closed fiber is a bijection on lengths. Indeed on a bounded module take the sum over the layers, then pass to the supremum on bounded submodules. To obtain a nonzero length of finite mass choose \(J\subset F\) by Lemma~\ref{0PRM}. Theorem~\ref{0SIM} with one factor gives a length of mass one on \(F^+/\m_J F^+\). Its restriction to the quotient by \(\m_F\) is nonzero. Otherwise all layers of the first ring for this finitely generated nilpotent kernel would have zero length.
+
+Let \(\mu\) be any such nonzero length, extended to power torsion. For each finite normal \(F\)-subalgebra \(S\subset F^+\), put \(h(Q)=\mu(F^+/QF^+)\) for parameter ideals of \(S\). The ring \(S\) is complete local with residue field \(k\) and has absolute integral closure \(F^+\). The function reverses inclusions. A composition series of \(S/Q\), tensored with \(F^+\) and filtered by images, gives
+\[
+      h(Q)\le \ell_S(S/Q)\,\mu(F^+/\m_SF^+).
+\]
+For two parameter lists \((\mathbf z,a)\) and \((\mathbf z,b)\), the cofiber sequence for the composite of multiplication by \(b\) and by \(a\) on the Koszul object of \(\mathbf z\) gives
+\[
+ 0\to F^+/(\mathbf z,b)F^+
+ \xrightarrow{a} F^+/(\mathbf z,ab)F^+
+ \to F^+/(\mathbf z,a)F^+\to0 .
+\]
+Indeed all three parameter quotients are discrete by Theorem~\ref{0KRG}. This proves the product rule required by Theorem~\ref{0HIL}. Thus \(h=c_S e_S\).
+
+Fix a parameter ideal \(Q_0\subset F\). Applying the formula to \(Q_0S\) and using Lemma~\ref{0WGT} gives
+\[
+             c_S=\frac{\mu(F^+/Q_0F^+)}
+                              {[\Frac S:\Frac F]\,e_F(Q_0)} .
+\]
+The numerator is positive by the surjection onto the closed fiber, and finite by the same composition series bound over \(F\). Normalizing any finite \(F\)-subalgebra gives a finite normal one by excellence. Applying Lemma~\ref{0WGT} to that extension gives the formula for all \(S\). Rescale \(\mu\) so that \(\mu(F^+/Q_0F^+)=e_F(Q_0)\). Proposition~\ref{0UNQ} now gives uniqueness. A length of mass zero vanishes by finite generation and directed unions.
+
+\para{Remark}
+The normalization by multiplicities is relative to \(F\). The additional assertion here compared with Theorem~\ref{0LEN} is that even a length with no prescribed parameter values has only one free scalar.
+\endentry
+
+\entry{0HIL}{Theorem}{Characterization by the product rule}
+\uses{0CUR 0SFC 0BRT}
+\related{0SOL 0SCV 0WGT}
+\keywords{Hilbert Samuel multiplicity uniqueness axioms parameter ideals products colength}
+Let \(S\) be a complete Noetherian normal local domain of dimension \(d>0\) with infinite residue field. Let \(h\) be a nonnegative real function on its parameter ideals. Suppose
+\begin{enumerate}
+\item \(h(Q)\ge h(Q')\) if \(Q\subseteq Q'\).
+\item For any two parameter lists \((\mathbf z,a),(\mathbf z,b)\) with \(d-1\) entries in common,
+\[
+          h(\mathbf z,ab)=h(\mathbf z,a)+h(\mathbf z,b).
+\]
+\item For some \(C<\infty\), \(h(Q)\le C\ell_S(S/Q)\) for all parameter ideals.
+\end{enumerate}
+Here a list denotes the ideal it generates. There exists a constant \(c\ge0\) such that \(h(Q)=c e_S(Q)\) for every parameter ideal \(Q\).
+
+\proof{proof}{Proof}
+For \(d=1\) apply Lemma~\ref{0CUR} to the discrete valuation ring \(S\). For \(d=2\), raising both entries to the \(n\)-th power gives
+\[
+       n^2 h(f,g)\le C\ell_S(S/(f^n,g^n))
+                    \le C\ell_S(S/(f,g)^{2n}).
+\]
+Divide by \(n^2\) and pass to the limit. Thus \(h(f,g)\le2C e_S(f,g)\) and Proposition~\ref{0SFC} applies.
+
+For \(d\ge3\), Lemma~\ref{0BRT} gives equality of the ratios \(h/e_S\) for two parameter lists sharing \(d-2\) entries. Connect any two lists by changing one entry at a time. Indeed choose \(y_1,\ldots,y_d\) successively so that replacing the first \(i\) entries of either initial list by \(y_1,\ldots,y_i\) still gives a parameter list. For each of the two remaining partial lists of length \(d-1\) it suffices to avoid the finitely many minimal primes of its ideal. Prime avoidance gives such a \(y_i\) in the maximal ideal.
+\endentry
+
+\entry{0CUR}{Lemma}{Orders on the branches of a curve}
+\related{0HIL 0SFC}
+\keywords{dimension one normalization conductor product rule branch orders parameter}
+Let \(B\) be a one-dimensional complete Noetherian local ring. For a minimal prime \(P\subset B\) write \(v_P\) for the normalized valuation on the normalization of \(B/P\). Let \(h\) be a nonnegative real function of principal parameter ideals, reversing inclusions and satisfying \(h(ab)=h(a)+h(b)\) on parameters. There are nonnegative real constants \(a_P\) such that
+\[
+                     h(g)=\sum_P a_P v_P(g).
+\]
+
+\proof{proof}{Proof}
+The normalization of \(B_{\mathrm{red}}\) is a finite product of discrete valuation rings by excellence and completeness. If two parameters \(g,g'\) have the same order vector then \(g/g'\) in the reduced total quotient ring lies in this normalization. Clearing denominators in an integral equation gives an equation of integral dependence of \(g\) on the ideal \((g')\) modulo nilpotents. Raising the equation to a power gives such an equation in \(B\).
+
+It follows that \(g^{n+r}\in(g')^n B\) for all \(n\) with fixed \(r\). Indeed an equation of degree \(r+1\) gives \((g,g')^{r+1}=g'(g,g')^r\). Thus \((n+r)h(g)\ge n h(g')\). Interchanging the parameters and taking limits gives equality.
+
+By the conductor of the reduced curve in its normalization, every vector with all coordinates sufficiently large occurs as an order vector. The group of differences is therefore the full integer lattice. The additive function on order vectors extends to a linear form on this lattice. Letting one coordinate grow with the others fixed gives nonnegative coefficients.
+\endentry
+
+\entry{0PRJ}{Lemma}{Exceptional divisors generated by functions}
+\related{0SFC 0HIL}
+\keywords{surface resolution negative intersection matrix ample cone exceptional curves generated ideals}
+Let \((S,\m,k)\) be a two-dimensional complete Noetherian local domain, regular away from its closed point, with infinite residue field. For any finite collection of \(\m\)-primary ideals there is a regular projective birational surface \(Y\to\Spec S\), an isomorphism away from the closed point, on which these ideals and \(\m\) become invertible.
+
+Let \(E_1,\ldots,E_r\) be the irreducible curves of the closed fiber, and put
+\[
+     N_{ij}=-\deg_k(\mathcal O_Y(E_j)|_{E_i}).
+\]
+The matrix \(N\) is symmetric positive definite. For every strictly positive rational vector \(w\), some positive integer multiple \(d\) of \(N^{-1}w\) is integral with strictly positive entries, and \(\mathcal O_Y(-\sum d_iE_i)\) is generated by elements of \(S\).
+
+\proof{proof}{Proof}
+Blow up the ideals and \(\m\) successively, using their pullbacks, then resolve the resulting excellent surface \cite[Thm.~54.14.5]{StacksSurf}. Normalization is finite and the centers needed to resolve lie over the closed point. The closed fiber is supported on curves since \(\m\) becomes invertible. It is connected by Stein factorization \cite[Tag 03H0]{StacksSurf}, since the finite birational algebra of global functions is local by completeness.
+
+The off-diagonal entries of \(N\) are negatives of the intersection numbers of distinct curves, computed by local lengths with residue degrees. Thus \(N\) is symmetric with nonpositive off-diagonal entries, strictly negative precisely for intersecting curves. Write \(\m\mathcal O_Y=\mathcal O_Y(-\sum_i u_iE_i)\). All \(u_i\) are positive. The degrees \((Nu)_i\) are nonnegative by generation. At least one is positive. In fact a general combination of generators has precisely the prescribed exceptional orders, and its horizontal divisor is nonempty and meets the closed fiber by properness.
+
+The matrix \(\operatorname{diag}(u)N\operatorname{diag}(u)\) has nonnegative row sums, one strictly positive. Its quadratic form is the sum of the row sums times the squares of the corresponding coordinates and the terms
+\[
+             (-N_{ij})u_i u_j(x_i-x_j)^2\qquad(i<j).
+\]
+Connectedness gives positive definiteness. If \(Nv=w>0\), at a minimum of \(v_i/u_i\) one has \(0<w_i\le(v_i/u_i)(Nu)_i\). Thus \(v>0\).
+
+Clear denominators of \(N^{-1}w\) to obtain an integral divisor \(D\). The line bundle \(\mathcal O_Y(-D)\) has positive degree on every component of the closed fiber. It is relatively ample by the curve and fiber criteria \cite[§33.44, Tag 0D2N]{StacksSurf}. Its large powers are generated by global sections.
+
+These sections lie in \(S\) for all sufficiently high powers. Indeed \(M=\Gamma(Y,\mathcal O_Y)\) is finite over \(S\), and \(M/S\) has finite length. The descending submodules \(\Gamma(Y,\mathcal O_Y(-nD))\) have zero intersection, by order along \(E_1\). They eventually lie in any given \(\m^bM\). To see this, their images modulo each \(\m^b M\) stabilize by finite length, and the stable images map surjectively to one another. A nonzero stable image would give by completeness a nonzero element of every submodule, since each submodule is closed. Now choose \(b\) annihilating \(M/S\) by \(\m^b\).
+\endentry
+
+\entry{0SFC}{Proposition}{Rigidity on a surface}
+\uses{0CUR 0PRJ}
+\related{0HIL 0BRT}
+\keywords{two dimensional surface product rule intersection matrix proportionality multiplicity}
+Let \((S,\m,k)\) be a two-dimensional complete Noetherian local domain regular away from \(\m\), with \(k\) infinite. Let \(h\) be a nonnegative real function of parameter ideals, reversing inclusions and satisfying \(h(f,gg')=h(f,g)+h(f,g')\) for parameter pairs \((f,g),(f,g')\). Suppose \(h(Q)\le H e_S(Q)\) for every parameter ideal, for some \(H<\infty\). Then \(h=c e_S\) for one constant \(c\ge0\).
+
+\proof{proof}{Proof}
+Fix two parameter ideals and choose \(Y,E_i,N\) by Lemma~\ref{0PRJ} for this pair. Call an exceptional divisor \(D=\sum_i d_iE_i\), with \(d_i>0\), generated if \(\mathcal O_Y(-D)\) is generated by elements of \(S\). For a general linear combination \(f\) of such generators write
+\[
+                         \operatorname{div}(f)=D+C_f.
+\]
+The horizontal divisor \(C_f\) has no exceptional component and misses the intersections of distinct \(E_i\). It may also be required to miss any prescribed finite set of points on the closed fiber. Each condition excludes a proper linear subspace of the residue coefficients.
+
+Fix such an \(f\). For each height-one prime \(P\) containing \(f\), let \(v_P\) be the order on the normalized curve \(S/P\) and \(k_P\) its residue field. Lemma~\ref{0CUR} applied to \(S/fS\), and the associativity formula for multiplicity \cite[Ch.~IV]{Serre}, give
+\[
+ \begin{aligned}
+ h(f,g)&=\sum_{P\mid f}a_P(f)v_P(g),\\
+ e_S(f,g)&=\sum_{P\mid f} \ell_{S_P}(S_P/fS_P)[k_P:k]v_P(g).
+ \end{aligned}
+\]
+For the second formula one first divides by the nonzerodivisor \(f\) in the Koszul formula, then normalizes each curve. Finite-length errors have zero Euler characteristic against \(g\). Letting one order tend to infinity by the conductor gives
+\[
+        0\le a_P(f)\le H\,\ell_{S_P}(S_P/fS_P)[k_P:k].
+\]
+
+Each branch of \(C_f\) meets just one \(E_i\). Indeed the normalization of the complete local curve has one closed point, and the strict transform is proper and birational over the curve. Let \(m_P\) be the order of a local equation of \(E_i\) on the normalized branch. Choose a general \(g\) for another generated exceptional divisor with vector \(b\), requiring \(C_g\) to miss \(C_f\) on the closed fiber. There is no common branch by properness, and \(v_P(g)=m_P b_i\) on a branch meeting \(E_i\). Thus
+\[
+ \begin{aligned}
+ h(f,g)&=a(f)^{\mathsf t} b,\qquad
+ a_i(f)=\sum_{P\text{ meeting } E_i}a_P(f)m_P,\\
+ 0&\le a_i(f)\le H(Nd)_i,\qquad
+ e_S(f,g)=d^{\mathsf t} N b .
+ \end{aligned}
+\]
+Indeed the sum with the ordinary coefficients is \(C_f\cdot E_i=(Nd)_i\). The multiplicity of the strict transform of \(P\) is \(\ell_{S_P}(S_P/fS_P)\), since \(Y\) is unchanged away from \(\m\). Intersection with the equation of \(E_i\) can be computed on the normalized branch, again because the normalization quotient has finite length.
+
+If \(f_1,f_2\) have the same exceptional divisor, choose \(g\) avoiding both. Symmetry gives
+\[
+      a(f_1)^{\mathsf t}b=a(g)^{\mathsf t}d=a(f_2)^{\mathsf t}b .
+\]
+The available \(b\)'s span by Lemma~\ref{0PRJ}. Thus the vector \(a(f)\) depends only on \(d\). Fixing a basis of such \(b\)'s and solving \(b^{\mathsf t}a(d)=a(b)^{\mathsf t}d\) gives \(a(d)=Md\) for a symmetric real matrix \(M\).
+
+For every strictly positive rational \(w\), use a generated multiple of \(N^{-1}w\). The bounds become
+\[
+                      0\le MN^{-1}w\le H w
+\]
+coordinatewise. Taking limits to the coordinate vectors forces \(MN^{-1}\) to be diagonal. Write \(M=\operatorname{diag}(c_i)N\). Symmetry implies \(c_i=c_j\) whenever \(E_i\) meets \(E_j\). Connectedness gives \(M=cN\).
+
+For each of the two original ideals take two general linear combinations of its generators with invertible coefficient matrix. The horizontal divisors are disjoint on the closed fiber because the pair generates the invertible pullback there. The formulas with \(b=d\) now give \(h(Q)=c e_S(Q)\) for both ideals. The pair was arbitrary.
+\endentry
+
+\entry{0SCV}{Lemma}{Extension to generic coefficients}
+\related{0HIL 0BRT}
+\keywords{generic scalar extension compactness specialized parameter ideals generic freeness}
+Let \((S,\m,k)\) be complete Noetherian local of dimension \(d>0\), with \(k\) infinite. Let \(h\) be a nonnegative function on parameter ideals, reversing inclusions, additive on products in a single parameter, and bounded by \(C\) times colength. For a finite tuple of indeterminates \(\mathbf T\) put
+\[
+                   S'=\widehat{S[\mathbf T]_{\m S[\mathbf T]}} .
+\]
+There exists such a function \(h'\) on \(S'\) with the same bound \(C\) and \(h'(QS')=h(Q)\) for every parameter ideal \(Q\subset S\).
+
+\proof{proof}{Proof}
+For each parameter ideal of \(S'\) take the compact interval from zero to \(C\) times its colength. The product rule, monotonicity and the prescribed values are closed conditions in the product of these intervals. It suffices to satisfy any finite collection.
+
+Approximate the entries of the finitely many parameter lists by elements of \(S[\mathbf T]_{\m S[\mathbf T]}\), keeping entries from \(S\) fixed. In each product relation use the product of the approximations. Every ideal involved is unchanged in \(S'\), since a sufficiently large power of \(\m\) lies in the maximal ideal times each ideal. Equal occurrences of an ideal can be handled by imposing both inclusions.
+
+By faithful flatness of completion these inclusions hold before completion, as does containment of a common power of \(\m\) in the ideals. Clear the finitely many denominators. After localizing at their product the quotients are killed by that power, and the successive \(\m\)-adic layers are finite modules over a localization of \(k[\mathbf T]\). Shrink the nonempty open in the residue variables so that all layers are free, by generic freeness.
+
+Choose a \(k\)-point of this open and lift its coordinates to \(S\). Substitution at the lifts preserves the colengths and the required relations. In detail, the differences of the variables and the lifts act successively regularly on the nonzero free layers over the localized residue polynomial ring. The higher Tor groups for specialization therefore vanish on the layers. The specialized filtration has layers of the generic dimensions. Its colength is the sum of these dimensions, just as at \(\m S[\mathbf T]\). All chosen ideals specialize to parameter ideals of \(S\) with the prescribed inclusions. Evaluating \(h\) fulfills the finite collection of conditions, proving the assertion by compactness.
+\endentry
+
+\entry{0BRT}{Lemma}{Comparison on a common surface section}
+\uses{0SCV 0SFC}
+\related{0HIL}
+\keywords{generic surface slices connectedness normal parameter lists nilpotents}
+Let \(S\) be a complete Noetherian normal local domain of dimension \(d\ge3\) with infinite residue field. Let \(h\) be a nonnegative function on parameter ideals, reversing inclusions, additive on products in a single parameter, and bounded by \(C\) times colength. If the parameter lists of \(Q,Q'\) have \(d-2\) entries in common, then
+\[
+                    \frac{h(Q)}{e_S(Q)}=\frac{h(Q')}{e_S(Q')}.
+\]
+
+\proof{proof}{Proof}
+Write \(\m=\m_S\) and \(z_1,\ldots,z_{d-2}\) for the common list. Choose \(n\) with \(\m^n\subseteq\m Q\cap\m Q'\). Take generators \(u_j\) of \(\m^n\). In the ring \(S'\) of Lemma~\ref{0SCV}, with separate variables \(T_{ij}\), set
+\[
+             z_i'=z_i+\sum_j T_{ij}u_j,\qquad B=S'/(\mathbf z').
+\]
+The two extended ideals do not change under this replacement, by Nakayama's lemma. The map \(S\to S'\) is flat local with maximal ideal extended, hence preserves the colengths of powers and the multiplicities.
+
+The ring \(S'\) is a complete normal local domain of dimension \(d\) by excellence and ascent of normality under regular maps \cite[§15.44]{StacksSurf}. The ring \(B\) has dimension two. Away from its closed point \(B\) is normal and \(\mathbf z'\) is locally a regular sequence along its zero locus. In fact there some \(u_j\) is a unit. Before completion the equations eliminate the variables \(T_{ij}\) with this fixed \(j\), leaving a localization of a polynomial ring over \(S[1/u_j]\). Completion is flat with geometrically regular fibers by excellence.
+
+By Grothendieck connectedness \cite[Lem.~52.14.1]{StacksSurf} the punctured spectrum of \(B\) is connected, since the ideal has \(d-2\) generators in a complete local domain of dimension \(d\). Being normal there, it is irreducible. Thus \(B_{\mathrm{red}}\) is a domain regular off the closed point, and the nilradical of \(B\) has finite length.
+
+For \(h'\) of Lemma~\ref{0SCV}, the function \((f,g)\mapsto h'(\mathbf z',f,g)\) on parameter pairs of \(B\) descends to \(B_{\mathrm{red}}\). Indeed, for \(u^r=0\),
+\[
+                       (f+u)^{n+r}\in(f^n)
+\]
+in \(B\). Apply monotonicity and the power rule with \(g\) fixed, divide by \(n\), take limits and reverse the roles of \(f+u\) and \(f\). This gives independence of nilpotent changes to either entry. An inclusion of parameter ideals in the reduction can be lifted to an inclusion in \(B\) by expressing the first pair in terms of the second and modifying the lifts by nilpotents. The product rule descends by lifting products.
+
+The descended function satisfies the bound of Proposition~\ref{0SFC}. Indeed
+\[
+ n^2 h'(\mathbf z',f,g)\le C\ell_B(B/(f^n,g^n))
+                        \le C\ell_B(B/(f,g)^{2n}).
+\]
+Divide by \(n^2\) and take limits to obtain \(2C e_{B_{\mathrm{red}}}(f,g)\) as an upper bound. The nilradical has finite length.
+
+Finally \(e_{S'}(\mathbf z',f,g)=e_{B_{\mathrm{red}}}(f,g)\). In the Koszul formula \cite[§43.15]{StacksSurf}, take \(\mathbf z'\)-homology first. The positive homology has finite length by the regularity of the sequence off the closed point. All finite-length terms, including the nilradical in degree zero, have zero Euler characteristic against the pair \(f,g\). Proposition~\ref{0SFC} on the reduction now compares the two original ratios.
+\endentry

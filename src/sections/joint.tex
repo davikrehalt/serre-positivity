@@ -1,0 +1,254 @@
+\section{joint}{The joint length}
+
+\entry{0RIG}{Lemma}{A fixed parameter and the residue field}
+\related{0PRM 0GAL 0CLS}
+\keywords{Teichmüller representatives automorphism coefficient lifts residue field}
+Let \((J,\n,k)\) be a complete regular local ring with perfect residue field of characteristic \(p>0\). Suppose \(J^+\) is local with residue field \(k\). Let \(\sigma\) be an automorphism of \(J^+\) inducing the identity on \(k\) and fixing some nonzero \(t\in\n\). Then \(\sigma\) fixes the image of the coefficient homomorphism \(W(k)\to J\) pointwise.
+
+\proof{proof}{Proof}
+Extend the maximal ideal order of \(J\) to a valuation \(v\) on the algebraic closure of \(K=\Frac J\), normalized by \(v(\n)=1\). Its center on \(J^+\) is the maximal ideal by integrality and locality. Hence \(v(\sigma b-b)>0\) for all \(b\in J\).
+
+We claim that the positive values \(v(\sigma b-b)\) are bounded away from zero. Otherwise choose \(b_j\in J\) inductively, for \(j\ge1\), so that for \(L_{j-1}=K(\sigma b_1,\ldots,\sigma b_{j-1})\),
+\[
+          0<v(\sigma b_j-b_j)<\frac1{j[L_{j-1}:K]}.
+\]
+Put \(s=\sum_{j\ge1}t^j b_j\in J\). The remainder
+\[
+          \sigma s-s-\sum_{i<j}t^i(\sigma b_i-b_i)
+\]
+belongs to \(L_{j-1}(\sigma s)\) and has value \(jv(t)+v(\sigma b_j-b_j)\). Indeed the tail after the \(j\)-th term belongs to \(t^{j+1}J^+\). On a finite extension of \(K\) the value group has index over \(\Z\) at most the degree. Thus \([K(\sigma s):K]>j\) for every \(j\), a contradiction.
+
+Let \(\delta>0\) be a lower bound. If \(v(a-b)\ge\delta\) for \(a,b\in J^+\), then
+\[
+        v(a^p-b^p)\ge v(a-b)+\min(1,(p-1)\delta)
+\]
+by the binomial formula. Every Teichmüller representative has \(p^n\)-th roots in \(J\) for all \(n\). The bound forces each representative to be fixed. The coefficient ring consists of convergent sums of their multiples by powers of \(p\). Their tails belong to \(p^nJ\), and \(\sigma\) fixes \(p\).
+\endentry
+
+\entry{0PRM}{Lemma}{A regular subring and its degree}
+\related{0LAM 0JNT 0RIG 0GAL 0CLS 0TWR 0WGT 0NOR}
+\keywords{system of parameters mixed characteristic equal characteristic regular subring degree Cohen normalization}
+Let \(F\) be a complete Noetherian local domain of dimension \(d>0\) with algebraically closed residue field \(k\) of characteristic \(p>0\).
+
+In mixed characteristic, extend \(p\) to a system of parameters \(p,x_2,\ldots,x_d\) of \(F\) and put
+\[
+                      J=W(k)[[x_2,\ldots,x_d]].
+\]
+In characteristic \(p\), choose any system of parameters \(x_1,\ldots,x_d\) of \(F\) and put
+\[
+                      J=k[[x_1,\ldots,x_d]].
+\]
+Then \(J\) is a complete regular local subring of \(F\) and \(F\) is finite over \(J\). The chosen parameter ideal is \(\m_J F\), and
+\[
+                      [F:J]=e_F(\m_J F).
+\]
+
+\proof{proof}{Proof}
+In mixed characteristic \(p\) is a nonzerodivisor, so it extends to a system of parameters. Use the coefficient ring of \(F\) inducing the identity on \(k\). As in \cite[Tag~032D]{Stacks}, the map from the indicated power series ring to \(F\) is finite by completeness and the parameter condition. It is injective since both rings have dimension \(d\) and the source is a domain.
+
+The residue fields agree. By the rank formula for multiplicity,
+\[
+              e_F(\m_J F)=[F:J]\,e_J(\m_J)=[F:J],
+\]
+where the last equality uses regularity of \(J\).
+
+\para{Remark}
+The automorphisms of \(F^+\) fixing the chosen parameters and inducing the identity on \(k\) are precisely \(\operatorname{Aut}_J(F^+)\). Indeed \(J^+=F^+\) is local with residue field \(k\), since every finite extension domain of \(J\) is local by completeness and has residue field \(k\). Lemma~\ref{0RIG} applied to the first parameter gives the assertion on coefficients. The assertion on series follows since \(J^+\) is \(\m_J\)-adically separated by the valuation in that lemma.
+\endentry
+
+\entry{0TRN}{Proposition}{Normalization by a supported Koszul class}
+\uses{0LYR 0BND 0FCL 0KRG 0EUL}
+\related{0IND 0NOR 0FIB 0PTF 0GRD}
+\keywords{Galois invariance multiplicity degree Koszul Euler Hilbert Samuel lift}
+Let \(F\) be a positive-dimensional complete Noetherian local domain with algebraically closed residue field \(k\) of characteristic \(p>0\). Let \(J\subset F\) be a regular subring as in Lemma~\ref{0PRM}. Let \(\nu\) be an \(\operatorname{Aut}_J(F^+)\)-invariant length on discrete \(F^+/\m_J F^+\)-modules with \(\nu(F^+/\m_J F^+)=[F:J]\). Extend \(\nu\) to discrete \(\m_F\)-power torsion \(F^+\)-modules by Lemmas~\ref{0LYR} and~\ref{0BND}.
+
+For every finite \(F\)-subalgebra \(S\subseteq F^+\) and every system of parameters \(\mathbf z\) of \(S\),
+\[
+    [S:F]\,\nu(F^+/(\mathbf z))=e_S((\mathbf z)).
+\]
+Equivalently the right side is the coefficient of \([k]\) in the image of the supported perfect object \(K_S(\mathbf z)\) in the Grothendieck group of finite-length discrete \(S\)-modules.
+
+\proof{proof}{Proof}
+For \(Z=K_S(\mathbf z)\) the Koszul formula for multiplicity \cite[Ch.~IV]{Serre} gives \(\chi_{\ell_S}(Z)=e_S((\mathbf z))\) and \(\chi_{\ell_S}(Z\Lot_S N)=0\) for each finite discrete torsion \(S\)-module \(N\). Apply Corollary~\ref{0FCL} to \(J\subseteq S\). By Theorem~\ref{0KRG} the extension of \(Z\) to \(S^+=F^+\) is discrete, so
+\[
+       [S:J]\,[F^+/(\mathbf z)]=e_S((\mathbf z))\,[F^+/\m_J F^+].
+\]
+Proposition~\ref{0EUL} with \(H=J\) and \(I=\m_J\) gives an invariant Euler characteristic since the extended Koszul generator \(F^+/\m_J F^+\) has finite \(\nu\)-length \([F:J]\). Apply it to this identity and divide by \([F:J]\).
+\endentry
+
+\entry{0LAM}{Construction}{The length on a parameter fiber}
+\uses{0PRM 0SIM}
+\related{0JNT 0EXI 0GSP 0GRC 0LNG 0REL 0GAL 0LEN}
+\keywords{lambda F D E single parameter fiber normalization degree one factor absolute integral closure}
+Let \(F\) be a positive-dimensional complete Noetherian local domain with algebraically closed residue field \(k\) of characteristic \(p>0\). Fix an absolute integral closure \(F^+\). Choose a complete regular local subring \(J_F\subseteq F\) with residue field \(k\) such that \(F\) is finite over \(J_F\) and \(J_F/pJ_F\) is regular (Lemma~\ref{0PRM}). In the chosen algebraic closure of \(\Frac F\) we have \(J_F^+=F^+\) by integrality.
+
+Write \(\operatorname{Mod}(S)^\heartsuit\) for the abelian category of discrete left modules over a ring \(S\), and \(\mathcal A^\simeq\) for the space of objects of a category \(\mathcal A\). We define a length
+\[
+ \lambda_F\colon
+ \big(\operatorname{Mod}(F^+/\m_{J_F}F^+)^\heartsuit\big)^\simeq
+       \longrightarrow [0,\infty].
+\]
+Apply Theorem~\ref{0SIM} to the single ring \(J_F\). Use the invariant length \(\lambda_{J_F}\) of value one on \(F^+/\m_{J_F}F^+\) constructed there. For every discrete \(F^+/\m_{J_F}F^+\)-module \(U\), put
+\[
+             \lambda_F(U)=[F:J_F]\,\lambda_{J_F}(U),
+             \qquad [F:J_F]=[\Frac F:\Frac J_F].
+\]
+Thus \(\lambda_F(F^+/\m_{J_F}F^+)=[F:J_F]\). Twisting the action by any automorphism of \(F^+\) fixing \(J_F\) preserves \(\lambda_F\).
+\endentry
+
+\entry{0WIT}{Lemma}{Lengths and the common closed fiber}
+\uses{0LYR}
+\related{0NUM 0LNG 0SEC 0JNT 0GAL 0IND}
+\keywords{positive finite length nilpotent thickening restriction closed fiber intersection}
+Let \(D,E\) be domain quotients of a Noetherian local ring \((R,\m,k)\) with \(D\otimes_R E\) Artinian. Choose absolute integral closures \(D^+,E^+\). For \(F=D,E\) let \(J_F\subseteq F\) be a local subring inducing an isomorphism on residue fields such that \(\m_{J_F}F\) is \(\m_F\)-primary.
+
+Lengths on discrete \(D^+\otimes_R E^+\)-modules correspond bijectively to lengths on discrete modules over
+\[
+       (D^+/\m_{J_D}D^+)\otimes_k(E^+/\m_{J_E}E^+).
+\]
+Two lengths correspond if their restrictions to discrete modules over the common closed fiber agree. One takes a positive finite value on its ring if and only if the other does.
+
+\proof{proof}{Proof}
+Both rings surject onto
+\[
+  (D^+\otimes_R E^+)\otimes_R k
+      \simeq (D^+/\m_D D^+)\otimes_k(E^+/\m_E E^+).
+\]
+On the intersection ring the kernel is generated by \(\m\), a power of which kills \(D\otimes_R E\). On the other ring it is generated by the images of \(\m_D,\m_E\), each nilpotent by the primary ideal hypotheses. Both kernels are finitely generated.
+
+For either quotient \(A\to A/I\), restriction of lengths is a bijection by Lemma~\ref{0LYR}. Each \(I^i/I^{i+1}\) is a quotient of a finite sum of copies of \(A/I\), and the first layer is \(A/I\) itself. The assertion about positive finite values follows by additivity.
+\endentry
+
+\entry{0JNT}{Construction}{The joint length on the intersection}
+\uses{0PRM 0LAM 0SIM 0WIT}
+\related{0IMP 0NUM 0SEC 0GAL 0IND 0PME 0PUN 0LNG}
+\keywords{joint product length measure dimension parameter fibers intersection normalization lambda}
+Let \((R,\m,k)\) be a complete Noetherian local ring with \(k\) algebraically closed of characteristic \(p>0\). Let \(D,E\) be positive-dimensional domain quotients of \(R\) such that \(D\otimes_R E\) is Artinian. Fix absolute integral closures \(D^+,E^+\). For \(F=D,E\) choose a complete regular local subring \(J_F\subseteq F\) with residue field \(k\) such that \(F\) is finite over \(J_F\) and \(J_F/pJ_F\) is regular (Lemma~\ref{0PRM}). Take \(J_F^+=F^+\). For each \(F=D,E\) take the length \(\lambda_F\) of Construction~\ref{0LAM} on discrete \(F^+/\m_{J_F}F^+\)-modules, retaining the choices of regular stages in Theorem~\ref{0SIM}.
+
+Write \(\operatorname{Mod}(S)^\heartsuit\) for the abelian category of discrete \(S\)-modules and \(\mathcal A^\simeq\) for the space of objects of a category \(\mathcal A\). We construct a length
+\[
+     \Lambda_{D,E}\colon\big(\operatorname{Mod}(D^+\otimes_R E^+)^\heartsuit\big)^\simeq
+                     \longrightarrow [0,\infty].
+\]
+
+Apply Theorem~\ref{0SIM} to \(J_D,J_E\) together, with the same stages. Multiply the resulting length on discrete modules over
+\[
+              (D^+/\m_{J_D}D^+)\otimes_k(E^+/\m_{J_E}E^+)
+\]
+by \([D:J_D][E:J_E]\) and call it \(\nu\). Both groups \(\operatorname{Aut}_{J_F}(F^+)\) preserve \(\nu\). For a discrete \(D^+/\m_{J_D}D^+\)-module \(U\) and a discrete \(E^+/\m_{J_E}E^+\)-module \(V\),
+\[
+               \nu(U\otimes_k V)=\lambda_D(U)\lambda_E(V).
+\]
+
+Define \(\Lambda_{D,E}\) to be the length corresponding to \(\nu\) under Lemma~\ref{0WIT}. Explicitly, for a discrete \(D^+\otimes_R E^+\)-module \(M\),
+\[
+       \Lambda_{D,E}(M)=\sum_{i\ge0}\nu(\m^iM/\m^{i+1}M).
+\]
+Each layer is a discrete module over the common closed fiber, and a power of \(\m\) kills \(M\). Lemma~\ref{0WIT} gives \(0<\Lambda_{D,E}(D^+\otimes_R E^+)<\infty\).
+
+Theorem~\ref{0IND} proves independence of the auxiliary choices.
+\endentry
+
+\entry{0RFI}{Lemma}{Extension of a coefficient length}
+\uses{0REL 0PTF 0LYR}
+\related{0ACT 0GAL 0IND 0TRN}
+\keywords{coefficients relative uniqueness normalize at point extension of length}
+Let \(F\) be a positive-dimensional complete Noetherian local domain with algebraically closed residue field \(k\) of characteristic \(p>0\). Choose \(J\subset F\) as in Lemma~\ref{0PRM}. Construct the finite discrete module \(L_F\) over \(F^+/\m_F F^+\) as in Proposition~\ref{0PTF}.
+
+For a commutative \(k\)-algebra \(B\) with a length \(\mu\) finite on \(B\), there is a unique length \(\rho\) on discrete modules over \(B\otimes_k(F^+/\m_F F^+)\), finite on the ring, respecting the symmetries of Definition~\ref{0ACT} in the \(F\)-factor over \(J\) and satisfying
+\[
+           \rho(V\otimes_k L_F)=\mu(V)
+\]
+for all discrete \(B\)-modules \(V\). Here only automorphisms fixing \(J\) pointwise are required. The length \(\rho\) is the restriction of the length of Proposition~\ref{0REL} along the quotient \(F^+/\m_J F^+\to F^+/\m_F F^+\) tensored with \(B\) over \(k\).
+
+\proof{proof}{Proof}
+Restriction along \(F^+/\m_J F^+\to F^+/\m_F F^+\) after tensoring with \(B\) identifies lengths on the two rings by Lemma~\ref{0LYR}. Finiteness on the rings is equivalent, since the kernel is finitely generated and nilpotent.
+
+Under this identification the required symmetry is precisely invariance over \(J\) on the larger ring. In one direction restrict to each quotient in Definition~\ref{0ACT}. Conversely choose the integral closure \(T\) of \(J\) in a finite normal extension of \(\Frac J\) containing \(\Frac F\). Every automorphism over \(J\) preserves \(T\). Invariance on the quotient by \(\m_T\) lifts by uniqueness in Lemma~\ref{0LYR}.
+
+By Proposition~\ref{0PTF}, using just the relations over \(J\), the class of \(L_F\) times \([F:J]\) is the sum of the classes of the \(\m_F\)-adic layers of \(F^+/\m_J F^+\). Tensor with a finite discrete \(B\)-module \(V\) over \(k\) and apply the length. This identifies the stated normalization with that of Proposition~\ref{0REL}, first for finite \(V\), then for all \(V\) by directed unions. Apply that proposition.
+\endentry
+
+\entry{0GAL}{Proposition}{Normalization of the joint length}
+\uses{0JNT 0WIT 0ONE 0RFI 0EXI 0UNQ 0PUN 0LAM}
+\related{0IMP 0LAM 0JNT 0HSM 0IND 0ACT 0SYM 0INT 0CLS 0JLB 0BOX 0LNG}
+\keywords{joint length normalization Galois positivity intersection tensor over R}
+Let \(D,E\) be positive-dimensional domain quotients of a complete Noetherian local ring \((R,\m,k)\) with \(k\) algebraically closed of characteristic \(p>0\). Suppose \(D\otimes_R E\) is Artinian. Let \(\Lambda_{D,E}\) be the length of Construction~\ref{0JNT}.
+
+This length respects the symmetries of Definition~\ref{0ACT}. For \(L_D,L_E\) as in Definition~\ref{0ONE},
+\begin{equation}\label{1GAL}
+       \Lambda_{D,E}(L_D\otimes_k L_E)=1,\qquad 0<\Lambda_{D,E}(D^+\otimes_R E^+)<\infty.
+\end{equation}
+Interchanging \(D\) and \(E\) in Construction~\ref{0JNT} gives the same length under the symmetry of the tensor product.
+
+\proof{proof}{Proof}
+By Lemma~\ref{0WIT}, the length \(\Lambda_{D,E}\) determines a length on the product of the parameter fibers. By Construction~\ref{0JNT} this length has value \([D:J_D][E:J_E]\) on the ring and is preserved by both groups of automorphisms. Thus \(\Lambda_{D,E}\) has positive finite value on \(D^+\otimes_R E^+\). On an external product \(U\otimes_k V\) its value is \(\lambda_D(U)\lambda_E(V)\) by Construction~\ref{0JNT}. By Corollary~\ref{0PUN} this is the unique invariant length with the specified value on the ring, which proves the assertion about interchanging factors.
+
+\para{Normalization}
+For \(F=D,E\) the length \(\lambda_F\) is the restriction of the length normalized relative to \(F\) by Propositions~\ref{0EXI} and~\ref{0UNQ}. For the choices over \(J_F\), Lemma~\ref{0RFI} with coefficient length \(\dim_k\) gives \(\lambda_F(L_F)=1\). Thus
+\[
+                    \Lambda_{D,E}(L_D\otimes_k L_E)=\lambda_D(L_D)\lambda_E(L_E)=1.
+\]
+
+\para{Finite extensions}
+For a finite extension \(S/D\) in \(D^+\), multiplying the normalized length by \([S:D]\) normalizes it relative to \(S\) by Definition~\ref{0NOR}. An automorphism preserving \(S\) preserves this normalization by Proposition~\ref{0UNQ}. In particular it preserves \(\lambda_D\) on discrete \(D^+/\m_S D^+\)-modules.
+
+Restrict the product on the closed fiber to this quotient in the first factor. Both the restriction and its transform by such an automorphism respect the symmetries over \(J_E\) in the second factor. Both take value \(\lambda_D(M)\) on \(M\otimes_k L_E\), by the product formula. They agree by Lemma~\ref{0RFI}. Interchange \(D\) and \(E\) to obtain the other symmetries. Independence of the class in Definition~\ref{0ONE} gives the same value one for every choice of \(L_D,L_E\).
+\endentry
+
+\entry{0IND}{Theorem}{Uniqueness of the joint length}
+\uses{0GAL 0RFI 0LYR}
+\related{0IMP 0UNI 0JNT 0WIT 0INT 0HSM 0BOX 0GSP 0NOR 0SYM}
+\keywords{characterization independence choices product factor relative uniqueness}
+Let \(D,E\) be positive-dimensional domain quotients of a complete Noetherian local ring \((R,\m,k)\) with \(k\) algebraically closed of characteristic \(p>0\). Suppose \(D\otimes_R E\) is Artinian. Take \(L_D,L_E\) as in Definition~\ref{0ONE}.
+
+The length \(\Lambda_{D,E}\) of Construction~\ref{0JNT} is the unique length on discrete \(D^+\otimes_R E^+\)-modules which is finite on the ring, respects the symmetries of Definition~\ref{0ACT} and satisfies
+\[
+                    \Lambda_{D,E}(L_D\otimes_k L_E)=1.
+\]
+In particular \(\Lambda_{D,E}\) is independent of the regular subrings, parameters and roots.
+
+\proof{proof}{Proof}
+Proposition~\ref{0GAL} gives these properties for \(\Lambda_{D,E}\). The class of \(L_D\otimes_k L_E\) is independent of the parameters and roots by Definition~\ref{0ONE}.
+
+For any length \(\rho\) satisfying the three conditions, Lemma~\ref{0RFI} with coefficient ring \(k\) determines the length \(M\mapsto\rho(M\otimes_k L_E)\) on discrete \(D^+/\m_D D^+\)-modules by its value one on \(L_D\). Apply the same lemma in the \(E\)-factor with this coefficient length. This determines \(\rho\) on the closed fiber. Lemma~\ref{0LYR} determines it on \(D^+\otimes_R E^+\).
+\endentry
+
+\entry{0SYM}{Theorem}{Classification by symmetries on finite extensions}
+\uses{0GAL 0IND 0RFI 0LYR}
+\related{0IMP 0UNI 0ACT 0PRM 0GSP 0INT 0BOX}
+\keywords{unique ray proportional measures invariant restriction finite cover symmetries classification}
+Let \(D,E\) be positive-dimensional domain quotients of a complete Noetherian local ring \(R\) with algebraically closed residue field \(k\) of positive characteristic. Suppose \(D\otimes_R E\) is Artinian. The lengths on discrete modules over \(D^+\otimes_R E^+\) finite on the ring and respecting the symmetries of Definition~\ref{0ACT} are precisely
+\[
+                           c\,\Lambda_{D,E},\qquad c\ge0 .
+\]
+For \(L_D,L_E\) as in Definition~\ref{0ONE}, the scalar is \(c=\lambda(L_D\otimes_k L_E)\).
+
+\proof{proof}{Proof}
+Proposition~\ref{0GAL} gives the stated lengths. Conversely, put \(c=\lambda(L_D\otimes_k L_E)\). If \(c>0\), apply Theorem~\ref{0IND} to \(\lambda/c\). If \(c=0\), repeat its proof with zero coefficient length. Lemma~\ref{0RFI} applies also to this length and forces zero on the closed fiber. Apply Lemma~\ref{0LYR}.
+\endentry
+
+\entry{0JLB}{Proposition}{A unit lower bound on the joint closed fiber}
+\uses{0PTF 0KRG 0LYR}
+\related{0INT 0CON 0IND 0ASY}
+\keywords{thickening lower bound rank residue closed fiber}
+Let \(D,E\) be as in Proposition~\ref{0GAL}. For \(F=D,E\) choose any parameters of \(F\) and let \(L_F\) be the finite discrete module constructed by extracting one root in Proposition~\ref{0PTF}. For every length \(\lambda\) on discrete modules over \(D^+\otimes_R E^+\) finite on the ring,
+\[
+             \lambda((D^+\otimes_R E^+)\otimes_R k)\ge\lambda(L_D\otimes_k L_E).
+\]
+In particular \(\Lambda_{D,E}((D^+\otimes_R E^+)\otimes_R k)\ge1\). The inequality itself requires no symmetry.
+
+\proof{proof}{Proof}
+Fix one factor \(F\). Let \(\mathbf z\) be the chosen \(d\) parameters and put \(Q=(\mathbf z)\) and \(r=e_F(Q)\). For any length \(\rho\) finite on \(F^+/\m_F F^+\) extend \(\rho\) to each quotient by a power of \(Q\) by Lemma~\ref{0LYR}.
+
+Put \(A=\Z[X_1,\ldots,X_d]\), \(I=(X_1,\ldots,X_d)\) and let \(X_i\) act on \(F^+\) by \(z_i\). By Theorem~\ref{0KRG}, \((A/I)\Lot_A F^+\) is discrete. Filter \(A/I^a\) by powers of \(I\). Each layer is free over \(A/I\), so after tensoring with \(F^+\) this gives a filtration of \(F^+/Q^aF^+\) by \(\binom{a+d-1}{d}\) copies of \(F^+/QF^+\). Likewise, writing \(z_1=t^r\), apply the same argument to the parameters \(t,z_2,\ldots,z_d\) and the quotient \(A/(X_1^r,X_2,\ldots,X_d)\). Thus \(\rho(F^+/QF^+)=r\,\rho(L_F)\).
+
+Tensor a composition series of \(F/Q^a\) with \(F^+\) over \(F\) and take images. Every factor is a quotient of \(F^+/\m_F F^+\). Consequently
+\[
+      \binom{a+d-1}{d}\,r\,\rho(L_F)
+           \le\ell_F(F/Q^a)\rho(F^+/\m_F F^+).
+\]
+Divide by the binomial coefficient and let \(a\) tend to infinity. The Hilbert--Samuel formula gives \(\rho(L_F)\le\rho(F^+/\m_F F^+)\).
+
+Apply this inequality first to \(M\mapsto\lambda(M\otimes_k (E^+/\m_E E^+))\), then to \(N\mapsto\lambda(L_D\otimes_k N)\). Both are lengths by exactness over \(k\). For \(\Lambda_{D,E}\) the right side is one by definition.
+\endentry

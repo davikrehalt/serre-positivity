@@ -1,0 +1,205 @@
+\section{fiberrays}{Lengths on products of closed fibers}
+
+\entry{0UNI}{Theorem}{Uniqueness without a symmetry hypothesis}
+\uses{0SOL 0SIM 0HOM 0ORR 0AHR 0PRM 0LYR}
+\related{0FRY 0VCL 0PUN 0GUN 0GSP 0IMP}
+\keywords{tensor product absolute integral closures product measure uniqueness all lengths automatic equivariance}
+Let \(k\) be algebraically closed of characteristic \(p>0\). For \(1\le i\le s\), let \((F_i,\m_i,k)\) be a complete Noetherian local domain of positive dimension and choose \(F_i^+\). Put
+\[
+             C_i=F_i^+/\m_i F_i^+,\qquad
+             C=\bigotimes_{i=1,k}^{s} C_i .
+\]
+There is exactly one length \(\lambda\) on \(\operatorname{Mod}(C)^\heartsuit\) with \(\lambda(C)=1\). It is preserved by every ring automorphism. For arbitrary discrete \(C_i\)-modules \(M_i\) it satisfies
+\[
+       \lambda\left(\bigotimes_{i=1,k}^{s}M_i\right)
+                  =\prod_{i=1}^s\lambda_i(M_i),\qquad 0\cdot\infty=0 ,
+\]
+where \(\lambda_i\) is the length of mass one on \(C_i\). Every length finite on \(C\) is a nonnegative multiple of \(\lambda\).
+
+\proof{proof}{Proof}
+First assume each \(F_i\) and \(F_i/pF_i\) regular. Theorem~\ref{0SIM} gives existence and the product formula. We prove uniqueness by induction. For the empty product use ordinary dimension over \(k\). Theorem~\ref{0SOL} handles one factor.
+
+Separate the first factor \(A=C_1\) from \(B=\bigotimes_{i\ge2,k}C_i\). Let
+\[
+                   G_B=\prod_{i\ge2}\operatorname{Aut}_{F_i}(F_i^+).
+\]
+By Lemmas~\ref{0ORR} and~\ref{0HOM}, a length on \(A\otimes_k B\) invariant under an open normal subgroup of \(G_B\) is determined by the length on \(B\) given by \(M\mapsto\lambda(A\otimes_k M)\). By induction this is fixed by the mass.
+
+For any finitely generated ideal in \(A\otimes_k B\), an open normal subgroup of \(G_B\) fixes its generators. Average an arbitrary length of mass one over this subgroup by Lemma~\ref{0AHR}. The value on the ideal is unchanged and is therefore forced. This determines the length. Uniqueness implies invariance under every automorphism.
+
+For general \(F_i\), choose \(J_i\subset F_i\) by Lemma~\ref{0PRM}. Since \(J_i^+=F_i^+\), the map
+\[
+               \bigotimes_{i=1,k}^s J_i^+/\m_{J_i}J_i^+
+                            \longrightarrow C
+\]
+is surjective with finitely generated nilpotent kernel. Indeed each \(F_i/\m_{J_i}F_i\) is Artinian local. Restriction of lengths is bijective by Lemma~\ref{0LYR}. The mass-one length on the source takes a positive finite value on the quotient. Otherwise all the finitely generated layers of the kernel filtration would have value zero. This value is the product of the corresponding one-factor values by the regular case. Restricting and dividing by it gives the asserted formula on \(C\). A length of mass zero vanishes by finite generation and directed unions.
+\endentry
+
+\entry{0ORR}{Lemma}{Symmetry in the remaining factor}
+\uses{0SOL 0SIM 0HOM 0DIS 0SCA 0LYR 0BND 0IVL 0FRM}
+\related{0UNI 0GUN 0LVL}
+\keywords{finite orbit extremal ray Galois substitution open symmetry propagation}
+Let \(k\) be algebraically closed of characteristic \(p>0\). Let \(J,J_2,\ldots,J_s\) be complete regular local rings of positive dimension with residue field \(k\), all regular modulo \(p\). Choose their absolute integral closures. Write
+\[
+ A=J^+/\m_JJ^+,\quad B=\bigotimes_{i=2,k}^{s}J_i^+/\m_{J_i}J_i^+,
+ \qquad G_B=\prod_{i=2}^s\operatorname{Aut}_{J_i}(J_i^+).
+\]
+Choose \(P\) by the construction in Lemma~\ref{0FRM} for \(J\). Every length on discrete \(A\otimes_k B\)-modules, finite on the ring and invariant under an open normal subgroup \(U\subseteq G_B\), is invariant under \(\Gamma=\operatorname{Aut}_P(J^+)\) acting on the first factor.
+
+\proof{proof}{Proof}
+When \(\dim J=1\), \(J\) is a complete discrete valuation ring. Its integral closures in finite field extensions are complete discrete valuation rings with finite free transitions. Reducing them modulo \(\m_J\) expresses \(A\) as a union of Artinian local \(k\)-algebras \(A_0\) with finite free transitions. For the given length \(\nu\) put \(\mu(M)=\nu(A\otimes_k M)\). Extension from \(A_0\) to \(A\) is exact. A composition series of \(A_0\), tensored over \(k\) with \(M\), gives the value \(\mu(M)/\dim_k A_0\) after extension of \(M\) with the residue action. The radical filtration therefore determines the length on every discrete \(A_0\otimes_k B\)-module after extension. Every finitely generated ideal of \(A\otimes_k B\) is extended from some stage, so Lemma~\ref{0IVL} gives uniqueness for a fixed \(\mu\). Twisting by any \(J\)-automorphism has the same \(\mu\).
+
+Assume \(\dim J\ge2\). In the cone of \(U\)-invariant lengths finite on the ring, those fixed by the finite group \(G_B/U\) form a single nonzero ray. Indeed Lemma~\ref{0HOM} in the \(B\)-positions reduces uniqueness to Theorem~\ref{0SOL} on \(A\). Theorem~\ref{0SIM} gives existence. Lemma~\ref{0DIS} thus gives a finite set of extremal rays spanning this cone.
+
+Write \(J=O[[x_1,\ldots,x_d]]\), with \(O=W(k)\) or \(k\). The substitutions of Lemma~\ref{0SCA} act on this finite set. To justify the power substitution, identify lengths with lengths on discrete
+\[
+                   (J^+/pJ^+)\otimes_k B
+\]
+modules with \((x_1,\ldots,x_d)\)-power torsion, by Lemmas~\ref{0LYR} and~\ref{0BND}. The substitutions lift to automorphisms of \(J^+\) fixing \(O\). The image of the indicated ideal modulo \(p\) has powers cofinal with the original powers. Hence the torsion category is preserved. Finiteness on its original quotient is preserved as well, since all these ideals are finitely generated. The substitutions commute with \(U\) on the other factors.
+
+The permutation action of \(\operatorname{Aut}_J(J^+)\) on the extremal rays is continuous. Normalize the rays to have mass one. Choose finitely many finitely generated ideals distinguishing the resulting lengths by Lemma~\ref{0IVL}. The open subgroup fixing all their generators fixes every ray. By Lemma~\ref{0SCA} every element fixing the algebraic constants acts trivially on the rays. This includes \(\Gamma\) by the construction of \(P\). Since \(\Gamma\) preserves the mass, it fixes every length on every ray, as required.
+\endentry
+
+\entry{0HOM}{Lemma}{An invariant length is determined by its marginal}
+\uses{0RKM 0FRA 0DET}
+\related{0ORR 0UNI 0GUN}
+\keywords{marginal length matrix finite regular stages coefficients group invariance}
+Let \(k\) be algebraically closed of characteristic \(p>0\), and let \(B\) be any commutative \(k\)-algebra. For finitely many positive-dimensional complete regular local rings \(J_i\) with residue field \(k\) and \(J_i/pJ_i\) regular, put
+\[
+        A=\bigotimes_{i,k} J_i^+/\m_{J_i}J_i^+,
+        \qquad \Gamma=\prod_i\operatorname{Aut}_{P_i}(J_i^+),
+\]
+where \(P_i\subseteq J_i^+\) is constructed in Lemma~\ref{0FRM}. A \(\Gamma\)-invariant length \(\nu\) on discrete \(A\otimes_k B\)-modules finite on the ring is determined by the length \(\mu(M)=\nu(A\otimes_k M)\) on discrete \(B\)-modules.
+
+\proof{proof}{Proof}
+For the empty family \(A=k\) and \(\nu=\mu\). Assume the family nonempty. Let \(T\subseteq A\) be a finite stage of Lemma~\ref{0FRA}. For any discrete \(T\otimes_k B\)-module \(N\),
+\[
+                   \nu(A\otimes_T N)=\frac{\mu(N|_B)}{\dim_k T}.
+\]
+Indeed \(A\) is flat over \(T\). First apply a composition series of \(T\) to \(T\otimes_k M\) to get the formula for \(N=M\) with the residue action. Then use the radical filtration of \(N\).
+
+For an \(m\)-row matrix \(X\) over \(A\otimes_k B\), apply Lemma~\ref{0RKM} with error \(\delta\). It gives \(r\) translates, their direct sum \(\widetilde X\), a scalar \(u\in T\) and a matrix \(\Theta\) over \(T\otimes_k B\). The image of \(\Theta\) over \(A\otimes_k B\) is a subquotient of the image of \(\widetilde X\), and the image of \(u^2\widetilde X\) is a subquotient of that of \(\Theta\). The kernel of multiplication by \(u\) on a submodule of \((A\otimes_k B)^{rm}\) has length at most \(rm\delta\mu(B)\), by the displayed formula on \(\operatorname{ann}_T(u)\otimes_k B\). Invariance gives
+\[
+ 0\le\nu(\im X)-\frac{\mu((\im\Theta)|_B)}{r\dim_k T}
+             \le 2m\delta\mu(B).
+\]
+Here \(\im\Theta\) in the numerator is taken over \(T\otimes_k B\), and flatness preserves its image. Since \(\delta\) is arbitrary, this determines the length of every matrix image and thus every finite presentation. Apply Lemma~\ref{0DET}.
+\endentry
+
+\entry{0SCA}{Lemma}{Finite actions of substitutions}
+\uses{0LVL}
+\related{0ORR 0FRM}
+\keywords{field automorphism lifts finite actions translations constants power map substitution}
+Let \(k\) be algebraically closed of characteristic \(p>0\). Take \(O=W(k)\) or \(k\), \(J=O[[x_1,\ldots,x_d]]\) of dimension at least two, \(K=\Frac J\), and an algebraic closure \(\overline K\). Put \(G=\operatorname{Aut}_K(\overline K)\). Choose lifts to \(\overline K\) of the following substitutions, fixing \(O\) and the variables not displayed.
+\begin{enumerate}
+\item For \(O=W(k)\) use \(x_i\mapsto x_i+p^n\) for all \(i\) and \(n\ge1\). For \(O=k\) use \(x_i\mapsto x_i+x_j^n\) for \(i\ne j\) and \(n\ge1\).
+\item In either case use \(\phi(x_i)=x_i^p\) simultaneously for every \(i\).
+\end{enumerate}
+These lifts are automorphisms of \(\overline K\) preserving \(J^+\), since the power substitution is finite and \(J\) is integral over its image.
+
+Suppose the subgroup generated by these lifts and \(G\) acts on a finite set, continuously on restriction to \(G\). Then every element of \(G\) fixing the algebraic constants over \(\Frac O\) acts trivially.
+
+\proof{proof}{Proof}
+Let \(L/K\) be the finite Galois extension in a separable closure cut out by the kernel of the action on \(G\). Write \(T\) for the integral closure of \(J\) in \(L\), finite by excellence. The lifted translations normalize \(G\) and its kernel, so they preserve \(L\) and \(T\).
+
+The height-one primes of \(J\) above which \(T/J\) fails to be étale form a finite invariant set by generic separability. This set is empty in equal characteristic and contained in \(\{(p)\}\) in mixed characteristic. To prove this, a coordinate prime in equal characteristic has infinite orbit since there is a second variable. For any other proposed prime \(\mathfrak p\), excluding \((p)\) in mixed characteristic, fix \(i\). Infinitely many translations in \(x_i\) give the same image of \(\mathfrak p\). Taking differences gives shifts \(x_i\mapsto x_i+h\) preserving \(\mathfrak p\) with \(h\to0\) and \(h\notin\mathfrak p\). The differences are powers of \(p\), or of one fixed \(x_j\), times units.
+
+For \(f\in\mathfrak p\) expand \(f(\mathbf x+Z\mathbf e_i)=\sum_a f_a Z^a\). Inductively subtract the lower terms after substituting \(Z=h\), divide by \(h^a\) using primality, and take limits using closedness of \(\mathfrak p\). This gives \(f_a\in\mathfrak p\) for every \(a\). Iteration over the variables extracts a series with unit constant term from any series with a unit coefficient. Such a series belongs to \(\mathfrak p\), since \(\mathfrak p\ne(p)\) in mixed characteristic. This is impossible.
+
+Write \(\widetilde\phi\) for the power lift. The group \(\widetilde\phi G\widetilde\phi^{-1}\) contains \(G\), so its action kernel intersects \(G\) in exactly the action kernel on \(G\). Equivalently the subgroup of \(G\) fixing \(\widetilde\phi L\) pointwise is the subgroup fixing \(L\). Since \(K\widetilde\phi L/K\) is finite separable, \(K\widetilde\phi L=L\). Hence multiplication gives a generically invertible map
+\[
+              J\otimes_{\phi,J} T\longrightarrow T,
+                   \qquad a\otimes b\longmapsto a\widetilde\phi(b).
+\]
+It is invertible in height one. The finite free map \(\phi\) takes height-one points to height-one points. Away from \((p)\), or everywhere in height one in equal characteristic, both orders are étale and have unit discriminant. At \((p)\) the local map preserves valuation since \(p\) is fixed and the residue substitution is injective. Thus the discriminant valuations are again equal. The change of trace pairing multiplies discriminant by the square of the determinant, so the determinant is a unit \cite[Tag 0BVH]{StacksFixed}.
+
+The finite \(J\)-module \(T\) is reflexive. Normality expresses it as the intersection of its height-one localizations and their primes contract to height-one primes by going down and incomparability \cite[Tags 031T and 0AVB]{StacksFixed}. Its flat pullback is reflexive as well, by finite presentation and base change for duals. Consequently the map is an isomorphism. Lemma~\ref{0LVL} expresses \(T\) as \(J\) extended by constants finite over \(O\). The assertion follows by passing to \(L\).
+\endentry
+
+\entry{0LVL}{Lemma}{Descent to the constant ring}
+\related{0SCA}
+\keywords{contracting variable substitution constants complete local algebra}
+Let \(O\) be Noetherian, \(J=O[[x_1,\ldots,x_d]]\), \(I=(x_1,\ldots,x_d)\) and \(\phi\) an \(O\)-algebra endomorphism with \(\phi(I)\subseteq I^q\) for an integer \(q\ge2\). Suppose a finite commutative \(J\)-algebra \(T\) admits an endomorphism \(\alpha\) over \(\phi\) such that
+\[
+                 J\otimes_{\phi,J}T\xrightarrow{\sim}T,
+                    \quad a\otimes b\longmapsto a\alpha(b).
+\]
+Then reduction \(T\to T/IT\) admits a unique \(\alpha\)-equivariant \(O\)-algebra section. This section induces \(J\otimes_O(T/IT)\simeq T\).
+
+\proof{proof}{Proof}
+The induced map \(\alpha_0\) of \(T/IT\) is an automorphism by reduction of the hypothesis. For \(b\in T/IT\), apply \(\alpha^n\) to any lift of \(\alpha_0^{-n}b\). Modulo \(I^{q^n}T\) the result is independent of the lift, is compatible with increasing \(n\), and is forced for any equivariant section. Completeness gives the required section, and the formulas show that it is an equivariant \(O\)-algebra map.
+
+Iterate the given isomorphism \(n\) times and reduce modulo \(I^{q^n}\). The map \(\phi^n\) then factors through \(O\). The resulting isomorphism from \((J/I^{q^n})\otimes_O(T/IT)\) to \(T/I^{q^n}T\) is induced by the section composed with \(\alpha_0^n\). As \(\alpha_0\) is invertible, the section itself induces an isomorphism at each level. Both \(J\)-modules are finite and \(I\)-adically complete.
+\endentry
+
+\entry{0DIS}{Lemma}{Finite symmetry of a cone of lengths}
+\uses{0MVL}
+\related{0ORR 0IVL}
+\keywords{finite group invariant lengths extreme rays vector lattice disjoint simplicial}
+Let a group \(U\) act by automorphisms on a commutative ring \(A\). Consider the cone of \(U\)-invariant lengths finite on \(A\). Suppose a finite group \(Q\) acts linearly by order automorphisms of its span, preserving the value on \(A\). If the fixed cone is a single nonzero ray, then the initial cone is generated by at most \(|Q|\) linearly independent extremal rays.
+
+\proof{proof}{Proof}
+The span is a vector lattice by Lemma~\ref{0MVL}. Let \(\rho\) be the fixed length of mass one. For every length \(\nu\) of mass one,
+\[
+                         \sum_{g\in Q}g\nu=|Q|\rho .
+\]
+Thus \(\nu\le |Q|\rho\). A pairwise disjoint finite family of such lengths, meaning the infimum of any two distinct members is zero, has sum equal to its supremum. Its sum is therefore bounded by \(|Q|\rho\). Evaluation on \(A\) bounds the size by \(|Q|\).
+
+Take a disjoint family of maximum size. Each member \(u\) spans an extremal ray. Otherwise take \(0\le v\le u\) not proportional to \(u\). Choose \(t\in(0,1)\) strictly between two distinct ratios \(v(M)/u(M)\) for objects with \(u(M)>0\). The positive and negative parts of \(v-tu\) are disjoint, nonzero and bounded by \(u\). After normalization they replace \(u\) and enlarge the family.
+
+From a given positive element subtract the largest multiple of each family member lying below it. The largest multiples exist by the pointwise inequalities and the mass bound. Their sum can be subtracted by disjointness. The remainder is disjoint from each family member by extremality and maximality of the multiples. Thus it vanishes. Disjoint nonzero positive elements are linearly independent.
+\endentry
+
+\entry{0MVL}{Lemma}{The lattice of lengths}
+\uses{0VCL}
+\related{0DIS 0LNG 0AHR}
+\keywords{positive part supremum Riesz space length lattice filtration order}
+Let \(A\) be a commutative ring and \(U\) a group acting by automorphisms. Regard lengths finite on \(A\) as functions on the Serre category \(\mathcal H(A)\) generated by the discrete module \(A\). The real span of the \(U\)-invariant lengths, with pointwise order there, is a vector lattice. For the difference \(v=\alpha-\beta\) of two such lengths,
+\[
+      v^+(M)=\sup_{M_\bullet}
+           \sum_j\max\{v(M_j/M_{j-1}),0\},
+\]
+where the supremum runs over finite filtrations of \(M\) in \(\mathcal H(A)\).
+
+\proof{proof}{Proof}
+The expression is bounded by \(\alpha(M)\). Intersecting and projecting a filtration in a short exact sequence gives the upper bound by the sum of the values on subobject and quotient. Concatenating filtrations gives the reverse bound. Thus the expression is additive. For \(M=\bigcup_i M_i\) directed, the difference between the values on \(M\) and \(M_i\) is bounded by \(\alpha(M/M_i)\), which tends to zero. Lemma~\ref{0VCL} extends the evaluation to a length, and the formula preserves \(U\)-invariance.
+
+Every nonnegative function in the span is additive and continuous on these unions, hence comes from a length by the same argument. The formula dominates both zero and \(v\). Any additive majorant of both dominates each filtration sum, hence the supremum. This gives the positive part and therefore all binary suprema and infima.
+\endentry
+
+\entry{0AHR}{Lemma}{Averaging a length}
+\uses{0IVL}
+\related{0ORR 0UNI}
+\keywords{profinite group Haar integration directed supremum open stabilizer average ideals}
+Let a profinite group \(G\) act on a commutative ring \(A\) with open stabilizer for every element. For a length \(\lambda\) on discrete \(A\)-modules finite on \(A\) and an open subgroup \(U\subseteq G\), there is a \(U\)-invariant length with the same value on every \(U\)-stable ideal, including \(A\).
+
+\proof{proof}{Proof}
+Write \(du\) for Haar probability on \(U\). For each ideal \(I\) set
+\[
+                          m(I)=\int_U\lambda(uI)\,du .
+\]
+The integrand is bounded and lower semicontinuous. It is the supremum over finitely generated subideals of locally constant functions, since the generators have open stabilizers.
+
+The integral commutes with directed suprema of these functions. For a finite list of positive levels approximate the open superlevel sets of the supremum from within by compact subsets. Compactness and directedness give a single index whose function exceeds each chosen level on its compact subset. Approximate the integral by lower sums. This proves continuity on directed unions of ideals.
+
+For each \(u\), multiplication by \(u(a)\) in \(A/uI\) gives the cyclic identity of Lemma~\ref{0IVL} for the function \(I\mapsto\lambda(uI)\). Integration preserves the identity, so \(m\) extends to a length by that lemma. Haar invariance and the formula on stable ideals give the assertion.
+\endentry
+
+\entry{0IVL}{Lemma}{Detecting length on ideals}
+\related{0AHR 0CTY 0VCL 0DET}
+\keywords{colon criterion annihilator additive measures interval lattice ideals unique extension}
+Let \(A\) be a commutative ring. Restriction of lengths finite on \(A\) to ideals of \(A\) gives precisely the monotone functions \(m\) with values in \(\R_{\ge0}\) vanishing at zero, preserving directed unions and satisfying
+\[
+             m(I+Aa)-m(I)=m(A)-m((I:a))
+\]
+for each ideal \(I\) and \(a\in A\), where \((I:a)=\{x:xa\in I\}\). Such a length is determined by its values on finitely generated ideals.
+
+\proof{proof}{Proof}
+The identity follows from \((I+Aa)/I\simeq A/(I:a)\).
+
+Conversely assign \(m(J)-m(I)\) to an interval \(J/I\) of ideals. For a finitely generated interval, adjoin generators in sequence. Each increment is \(m(A)-m(H)\), where \(H\) is the annihilator of the new generator modulo its predecessors. An isomorphism of intervals transports the list and its annihilators, so the value depends only on the module. For arbitrary intervals take the supremum over finite submodules, which gives the assigned difference by continuity.
+
+Every subquotient of an interval is an interval. Add the values over any finite filtration by intervals. The value is independent of the filtration by common refinement and telescoping, and is additive by induced filtrations. It is defined on the entire Serre subcategory generated by \(A\). In each layer choose a finite submodule approaching its value and lift generators to the corresponding filtration term. Together the lifts span a finite submodule approaching the value of the whole object.
+
+For an arbitrary discrete module take the supremum over its finite submodules. For additivity intersect a finite submodule of the middle term with the first term and project to the last. This gives one bound. Combining generators in the first term with lifts of generators in the last gives the other. Directed continuity follows by finite generation. Every ideal is the union of its finitely generated subideals, proving uniqueness.
+\endentry

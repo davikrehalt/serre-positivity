@@ -1,0 +1,67 @@
+\section{tensor}{Functoriality of the product}
+
+\entry{0BCP}{Proposition}{Change of rings for the product}
+\uses{0PRD 0RNG 0CLM}
+\related{0CAT 0ASC 0TEN}
+\keywords{product length measures functoriality change of rings module tensor}
+Let \((O,\m_O,k)\) be a Noetherian local ring, and \(\mathscr L\) the full subcategory of \(\mathrm{RingLen}_O\) in Definition~\ref{0RNG}. Fix \((B,\mu)\in\mathscr L\). Write \(\lambda\boxtimes\mu\) for the product of Theorem~\ref{0PRD}. The assignment
+\[
+ (A,\lambda)\longmapsto(A\otimes_O B,\lambda\boxtimes\mu)
+\]
+defines a functor \(\mathscr L\to\mathscr L\) preserving directed colimits. Its action on morphisms is \(u\mapsto u\otimes_O\id_B\).
+
+More generally, let \(A'\) be a commutative \(O\)-algebra killed by a power of \(\m_O\), let \(U\) be an \(O\)-linear discrete \((A,A')\)-bimodule of finite \(\lambda\)-length, and let \(c>0\). If \(\lambda'(Z)=c\lambda(U\otimes_{A'} Z)\) is a length, then for every discrete \(A'\otimes_O B\)-module \(W\),
+\begin{equation}\label{1BCP}
+  (\lambda'\boxtimes\mu)(W)
+      =c(\lambda\boxtimes\mu)(U\otimes_{A'} W).
+\end{equation}
+
+\proof{proof}{Proof}
+The change of rings argument in the existence proof of Theorem~\ref{0PRD} shows that the right hand side of \eqref{1BCP} is a length satisfying the product formula. Uniqueness gives the equality. In particular, a morphism \((A',\lambda')\to(A,\lambda)\) is the case \(U=A\), \(c=1\), in Definition~\ref{0CAT}. Thus tensoring its ring map with \(B\) preserves length under extension of scalars.
+
+This gives a functor to \(\mathrm{RingLen}_O\). It preserves directed colimits by Corollary~\ref{0CLM} and the colimit step of Theorem~\ref{0PRD}. To see that its values lie in \(\mathscr L\), apply the three clauses of Definition~\ref{0RNG}.
+\begin{enumerate}
+\item For \(A\) of finite \(O\)-length and \(\lambda=c\ell_O\), the product is \(c\mu\) after restriction to \(B\). This is clause \textup{(ii)} with discrete bimodule \(A\otimes_O B\), finite over \(B\).
+\item In \eqref{1BCP} use the discrete \((A\otimes_O B,A'\otimes_O B)\)-bimodule \(U\otimes_O B\). Its product length is finite by Theorem~\ref{0PRD} with \(C=O/\m_O^r\) for \(r\) sufficiently large. Its tensor product with \(W\) over \(A'\otimes_O B\) is canonically \(U\otimes_{A'}W\).
+\item Use preservation of directed colimits.
+\end{enumerate}
+\endentry
+
+\entry{0ASC}{Lemma}{Associativity of products of lengths}
+\uses{0BCP 0RNG 0PRD}
+\related{0TEN 0CAT}
+\keywords{associator triple product Fubini}
+Let \((O,\m_O,k)\) be a Noetherian local ring. Let \((A,\lambda),(B,\mu),(D,\delta)\) belong to the category \(\mathscr L\) of Definition~\ref{0RNG}. Under the canonical associativity isomorphism of tensor products, the lengths of Theorem~\ref{0PRD} satisfy
+\begin{equation}\label{1ASC}
+  (\lambda\boxtimes\mu)\boxtimes\delta
+      =\lambda\boxtimes(\mu\boxtimes\delta).
+\end{equation}
+
+\proof{proof}{Proof}
+All the products in \eqref{1ASC} exist by Proposition~\ref{0BCP} and Theorem~\ref{0PRD}.
+
+Fix \(B,D,\mu,\delta\). Consider the full subcategory of \(\mathscr L\) on the pairs \((A,\lambda)\) satisfying \eqref{1ASC}.
+\begin{enumerate}
+\item For \(A\) of finite \(O\)-length and \(\lambda=c\ell_O\), the product \(\lambda\boxtimes\mu\) is \(c\mu\) after restriction. Applying Proposition~\ref{0BCP} to this restriction shows that the left side is \(c(\mu\boxtimes\delta)\) after forgetting \(A\). This is the right side.
+\item Suppose \(\lambda'=c\lambda(U\otimes_{A'}-)\) as in Proposition~\ref{0BCP}. For a discrete module \(W\) over \(A'\otimes_O B\otimes_O D\), apply Proposition~\ref{0BCP} first with the discrete bimodule \(U\otimes_O B\) and then with \(U\). The two sides for \(\lambda'\) at \(W\) are \(c\) times the respective sides for \(\lambda\) at \(U\otimes_{A'}W\). Hence equality passes from \(\lambda\) to \(\lambda'\).
+\item Both functors of \((A,\lambda)\) preserve directed colimits by Proposition~\ref{0BCP}. Their underlying associativity maps commute with all transition maps. Thus the equality passes to directed colimits.
+\end{enumerate}
+Apply Definition~\ref{0RNG}.
+\endentry
+
+\entry{0TEN}{Theorem}{The symmetric monoidal category of rings with length}
+\uses{0PRD 0BCP 0ASC}
+\related{0CAT 0RNG 0TPR 0TST}
+\keywords{symmetric monoidal tensor product unit lengths measure theory finite exponent}
+Let \((O,\m_O,k)\) be a Noetherian local ring and let \(n\ge1\). In the category \(\mathscr L\) of Definition~\ref{0RNG}, take the full subcategory on the pairs \((A,\lambda)\) with \(\m_O^n A=0\). It has a symmetric monoidal structure with product and unit
+\[
+ (A,\lambda)\otimes(B,\mu)
+  =(A\otimes_O B,\lambda\boxtimes\mu),\qquad (O/\m_O^n,\ell_O).
+\]
+Here \(\lambda\boxtimes\mu\) is the length characterized by Theorem~\ref{0PRD}. The forgetful functor to commutative \(O/\m_O^n\)-algebras with their usual tensor product is symmetric monoidal.
+
+\proof{proof}{Proof}
+By Proposition~\ref{0BCP} the product belongs to \(\mathscr L\), and \(\m_O^n\) kills the tensor product ring. The symmetry of the pairing in Theorem~\ref{0PRD} and uniqueness identify the product lengths under the interchange of factors. Proposition~\ref{0BCP} now gives functoriality in both variables.
+
+Lemma~\ref{0ASC} supplies the associativity constraint. For the unit use the ordinary length case of Theorem~\ref{0PRD} and the identification \((O/\m_O^n)\otimes_O B=B\). These constraints are the canonical ring maps. The forgetful functor is faithful by Definition~\ref{0CAT}, so all coherence diagrams commute.
+\endentry

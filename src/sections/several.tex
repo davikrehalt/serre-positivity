@@ -1,0 +1,157 @@
+\section{several}{Intersections of several domains}
+
+\entry{0MIN}{Theorem}{Integration in any order}
+\uses{0MTC 0IRY 0FRY 0VDV 0PUS 0INS 0XTM 0QTO 0ALC}
+\related{0MPO 0SQP 0QEI 0PSC 0ORI 0EQV}
+\keywords{several factors multivariable intersection product integration any order cube}
+Let \((R,\m,k)\) be complete regular local with \(k\) algebraically closed of characteristic \(p>0\). For \(1\le i\le s\), \(s\ge2\), let \(D_i\) be a positive-dimensional domain quotient and choose \(D_i^+\). Suppose \(\bigotimes_{i,R}D_i\) is Artinian. For a subset \(S\subseteq\{1,\ldots,s\}\) put
+\[
+ X_S=\left(\bigotimes_{i\in S,R}^{\mathbf L}D_i^+\right)
+        \Lot_R\left(\bigotimes_{i\notin S,R}^{\mathbf L}D_i\right).
+\]
+The empty tensor over \(R\) is \(R\). For \(j\in S\), integration in position \(j\) gives an order isomorphism
+\[
+            \int_{D_j}: V(X_S)\longrightarrow V(X_{S\setminus\{j\}}).
+\]
+Its inverse on closed fibers is exterior product with \([\operatorname{rank}_{D_j}]_{D_j^+}\) as in Proposition~\ref{0INS}. For each \(S\) the sum \(\operatorname{cl}(X_S)=\sum_a(-1)^a[\pi_a X_S]\) is defined in \(V(X_S)\), and
+\[
+          \int_{D_j}\operatorname{cl}(X_S)=\operatorname{cl}(X_{S\setminus\{j\}}).
+\]
+All orders of integration agree.
+
+\proof{proof}{Proof}
+The argument of Proposition~\ref{0IRY} identifies \(V(X_S)\) with the ordered space of \(\bigotimes_{i\in S,k}D_i^+/\m_{D_i}D_i^+\). Indeed \(\m\pi_0X_S\) is a finitely generated nilpotent ideal, so Lemma~\ref{0VDV} applies. Each space is an ordered line by Theorem~\ref{0FRY}. The insertions are strictly positive isomorphisms by Lemma~\ref{0XTM}, and commute by symmetry and associativity.
+
+The classes exist by Lemma~\ref{0QTO} after forgetting the groups. In the closed fiber coordinates take the alternating sum of the \(\m\)-adic layers by Lemma~\ref{0ALC}. Apply Theorem~\ref{0MTC} with the closures in \(S\) and with the other factors tensored together as the perfect \(R\)-module. For \(S\ne\varnothing\) this gives
+\[
+      \operatorname{cl}_{\m}(X_S)=
+        \left(\sum_a(-1)^a\ell_R(\pi_a X_\varnothing)\right)
+                         \mathop{\boxtimes}_{i\in S}[\operatorname{rank}_{D_i}]_{D_i^+}.
+\]
+For the empty set this is the composition series formula with empty exterior product \([k]\). Thus each insertion carries the asserted classes to one another.
+
+\para{Remark}
+The action of \(\prod_{i\in S}\operatorname{Aut}_{D_i}(D_i^+)\) may be retained on every homology module. Apply Lemma~\ref{0QTO} and the closed fiber argument of Theorem~\ref{0QEI} at every vertex.
+\endentry
+
+\entry{0MPO}{Corollary}{Positivity for several domain quotients}
+\uses{0MIN 0KRG 0NIL 0FRY 0VDV 0ORI 0SOL}
+\related{0PSC 0TOR 0MTC 0CON 0ASY}
+\keywords{several factors proper complementary intersection Euler characteristic positivity lower bound}
+Let \((R,\m,k)\) be complete regular local of dimension \(n\), with \(k\) algebraically closed of characteristic \(p>0\). Take positive-dimensional domain quotients \(D_1,\ldots,D_s\), \(s\ge2\), with Artinian tensor product over \(R\). Choose \(D_i^+\). If
+\[
+                     \sum_{i=1}^s \dim D_i=(s-1)n ,
+\]
+the derived tensor product of the \(D_i^+\) over \(R\) is discrete. Moreover
+\[
+ \sum_a(-1)^a\ell_R\!\left(\pi_a
+       \left(\bigotimes_{i,R}^{\mathbf L}D_i\right)\right)
+       \ \ge\ \prod_i \Lambda_{D_i}(D_i^+/\m_{D_i}D_i^+)\ \ge\ 1 ,
+\]
+where each length is normalized relative to \(D_i\) by Theorem~\ref{0SOL}.
+
+\proof{proof}{Proof}
+If \(\bigotimes_{i,R}^{\mathbf L}D_i^+\) has nonzero homology in degree \(a\), adjoin Koszul factors for lifts of systems of parameters in all positions. At each step the element acts nilpotently on homology by the Artinian hypothesis. By Lemma~\ref{0NIL} there is nonzero homology in degree \(a+\sum_i\dim D_i\) at the end. By Theorem~\ref{0KRG} the final object is the derived tensor product of \(s\) discrete parameter quotients. Its homology vanishes above \((s-1)n\) by the global dimension bound used \(s-1\) times. Thus \(a\le0\).
+
+Consequently
+\[
+     \operatorname{cl}\left(\bigotimes_{i,R}^{\mathbf L}D_i^+\right)
+       =\left[\bigotimes_{i,R}D_i^+\right].
+\]
+The right hand side dominates the class of the quotient by \(\m\). By Lemma~\ref{0VDV} and Theorem~\ref{0FRY} this quotient class is the exterior product of the closed fiber ring classes. In each position the ring class is \(\Lambda_{D_i}(D_i^+/\m_{D_i}D_i^+)\,[\operatorname{rank}_{D_i}]_{D_i^+}\) by Proposition~\ref{0ORI}. Apply all integrations of Theorem~\ref{0MIN} to this inequality and read the coefficient of \([k]\). The last inequality follows from \([\operatorname{rank}_{D_i}]_{D_i^+}\le[D_i^+/\m_{D_i}D_i^+]\) in Proposition~\ref{0ORI}, since \([\operatorname{rank}_{D_i}]_{D_i^+}\) has length one in the normalization relative to \(D_i\).
+\endentry
+
+\entry{0MTC}{Theorem}{The product formula with a perfect test module}
+\uses{0EDG 0MDI 0TRA 0MVA 0PRM 0ALC 0XTM}
+\related{0MIN 0MPO 0TOP 0SQP}
+\keywords{homology class test perfect homology product many insertions compare}
+Let \((R,\m,k)\) be complete regular local with \(k\) algebraically closed of characteristic \(p>0\). Let \(D_1,\ldots,D_s\) be positive-dimensional domain quotients, \(s\ge1\), with chosen absolute integral closures. Let \(M\) be a perfect \(R\)-module such that the intersection of its support with all \(\Spec D_i\) is contained in the closed point. Put
+\[
+ \begin{aligned}
+    Z&=\left(\bigotimes_{i,R}^{\mathbf L} D_i\right)\Lot_R M,\\
+    Z^+&=\left(\bigotimes_{i,R}^{\mathbf L} D_i^+\right)\Lot_R M .
+ \end{aligned}
+\]
+In \(V(\bigotimes_{i,k}D_i^+/\m_{D_i}D_i^+)\) the alternating class of the \(\m\)-adic homology layers of \(Z^+\) is defined and satisfies
+\[
+           \operatorname{cl}_{\m}(Z^+)=
+            \left(\sum_a(-1)^a\ell_R(\pi_a Z)\right)
+                        \mathop{\boxtimes}_{i=1}^s[\operatorname{rank}_{D_i}]_{D_i^+}.
+\]
+
+\proof{proof}{Proof}
+Induct on \(s\). At each stage it suffices to prove the assertion for a finite discrete \(M\), by filtering a perfect \(R\)-module by homology. Its homology modules are perfect by regularity, their supports satisfy the same condition, and Lemma~\ref{0ALC} applies to the resulting cofiber sequences. For \(s=1\) this is Proposition~\ref{0EDG}.
+
+If \(M=0\) the formula is immediate. For \(s>1\) and \(M\ne0\), put \(F=D_s\). Choose \(J\subset F\) by Lemma~\ref{0PRM}. Use Lemma~\ref{0MDI} with \(D_1,\ldots,D_{s-1}\), \(F\) and \(M\). It gives a supported perfect module to which Proposition~\ref{0TRA} applies once the torsion condition is verified.
+
+For a finite discrete \(F\)-module \(N\), the class before adjoining the last closure is computed by the induction hypothesis for the perfect test \(M\Lot_R N\). The support condition holds since \(\operatorname{Supp}N\subseteq\Spec F\). Write \(\chi_R\) of a list of perfect modules for the alternating sum of the ordinary lengths of the homology of their derived tensor product, whenever those lengths are finite. The resulting class is
+\[
+     \chi_R(D_1,\ldots,D_{s-1},M,N)
+           \mathop{\boxtimes}_{i<s}[\operatorname{rank}_{D_i}]_{D_i^+}.
+\]
+If \(N\) is torsion over \(F\) the coefficient vanishes by Lemma~\ref{0MVA}. For \(N=F\) it is the Euler characteristic of \(Z\). Proposition~\ref{0TRA} therefore gives the required class after inserting \([\operatorname{rank}_F]_{F^+}\). The support ideal of Lemma~\ref{0MDI} acts on the homology after this extension by \(\m\), which already contains the action of \(\m_F\). The exterior products are those of Lemma~\ref{0XTM}.
+\endentry
+
+\entry{0MDI}{Lemma}{A supported perfect module for several factors}
+\uses{0WVT 0RFT 0DIA 0DSP 0ADC 0EDG 0ALC 0XTM}
+\related{0MTC 0TRA 0KTH}
+\keywords{several variables simultaneous joint support Witt Fontaine diagonal tensor over common base}
+Let \((R,\m,k)\) be complete regular local with \(k\) algebraically closed of characteristic \(p>0\). Let \(D_1,\ldots,D_t,F\) be positive-dimensional domain quotients, \(t\ge1\), and \(M\) a finite discrete \(R\)-module. Suppose
+\[
+       \left(\bigotimes_{i,R}D_i\right)\otimes_R F\otimes_R M
+                 \quad\text{has finite length}.
+\]
+Choose \(D_i^+\) and a complete regular local subring \(J\subset F\) with residue field \(k\) and \(F\) finite over \(J\). Complete each \(D_i^+\) at \(\m_{D_i}\). Set
+\[
+ \begin{aligned}
+ H&=\bigotimes_{i,J} W_J((\widehat{D_i^+})^\flat),\\
+ I&=\ker\left(H\longrightarrow
+       \bigotimes_{i,k}D_i^+/\m_{D_i}D_i^+\right).
+ \end{aligned}
+\]
+The ideal \(I\) is finitely generated and contains \(\m_J H\). There is a Koszul object on generators of \(I\) with homology in the Serre category generated by \(H/I\). There exists \(Z\in\Perf_I(H\Lot_J F)\) such that naturally for every discrete \(F\)-module \(N\),
+\[
+       Z\Lot_F N\simeq
+       \left(\bigotimes_{i,R}^{\mathbf L}D_i^+\right)
+                           \Lot_R M\Lot_R N.
+\]
+On homology this identifies the \(I\)-adic and \(\m\)-adic filtrations, including the \(H/I\)-actions on the layers.
+
+\proof{proof}{Proof}
+Choose regular parameters \(z_a\) of \(R\) and compatible roots of their images in every \(D_i^+\). Denote the resulting tilt elements by \(z_{ia}^\flat\). By the closed fiber calculation of Proposition~\ref{0DIA} and Lemma~\ref{0DSP} in each factor, \(I\) is generated by regular parameters of \(J\), taken once, followed by all the \([z_{ia}^\flat]\) in their respective factors. Indeed the \(W_J((\widehat{D_i^+})^\flat)\) are flat over \(J\) by Lemma~\ref{0WVT}. Killing the parameters of \(J\) first gives the tensor of the tilts over \(k\). The remaining Koszul object is
+\[
+                      \bigotimes_{i,k}
+                           (D_i^+\Lot_R k).
+\]
+The homology belongs to the stated Serre category by Proposition~\ref{0EDG} with test module \(k\), Lemmas~\ref{0ALC} and~\ref{0XTM}, and the Künneth formula over \(k\).
+
+By finite base change in Lemma~\ref{0WVT} one has
+\[
+       H\Lot_J F\simeq\bigotimes_{i,F}W_F((\widehat{D_i^+})^\flat).
+\]
+For each \(i\) take the perfect \(W_F((\widehat{D_i^+})^\flat)\)-module
+\[
+       \widehat{D_i^+}
+         \Lot_{W_R((\widehat{D_i^+})^\flat)}
+                        W_F((\widehat{D_i^+})^\flat)
+\]
+of Proposition~\ref{0RFT} after base change. Its underlying \(F\)-module is \(\widehat{D_i^+}\Lot_R F\). Tensor these perfect modules over \(F\), then tensor over \(F\) with the perfect module \(F\Lot_R M\). This defines \(Z\), perfect over the displayed product algebra.
+
+For an \(F\)-module \(N\) as in the statement, \(Z\Lot_F N\) therefore has the required description with all closures completed. Remove the completions one at a time. To apply Lemma~\ref{0ADC} in position \(i\), filter the derived product of the remaining factors with \(M\) and \(N\) by its bounded homology. Each homology module is annihilated by the sum of the defining ideals of the other domains, the defining ideal of \(F\) and \(\operatorname{Ann}_R M\). Adding the defining ideal of \(D_i\) gives an ideal containing a power of \(\m\), by the finite length assumption. Thus the natural completion map is an equivalence at each step.
+
+On the product, each \([z_{ia}^\flat]\) acts as the image of \(z_a\) in \(F\) by Proposition~\ref{0RFT}. Hence \(I\) and \(\m\) act by the same ideal on homology. The action on the layers is the tensor of the defining projections in the factors. Taking \(N=F\), a power of \(\m\) kills all homology by the same annihilator calculation, proving support.
+
+\para{Remark}
+No individual intersection \(D_i\otimes_R F\) is required to be Artinian. The completions are removed only after forming the entire product.
+\endentry
+
+\entry{0MVA}{Lemma}{Vanishing with a torsion factor}
+\related{0SVN 0MTC}
+\keywords{higher intersection vanishing Adams operations codimension perfect K theory support}
+Let \((R,\m,k)\) be complete regular local of dimension \(n\), with \(k\) algebraically closed of characteristic \(p>0\). Let \(M_1,\ldots,M_t\) be nonzero finite discrete \(R\)-modules whose tensor product has finite length. Let \(F\) be a domain quotient of \(R\) occurring as one of the \(M_i\). Replacing this position by a finite discrete torsion \(F\)-module makes the Euler characteristic of the derived product zero.
+
+\proof{proof}{Proof}
+For a nonzero finite discrete module \(M\), put \(c(M)=n-\dim M\). Then \(\sum_i c(M_i)\ge n\). Indeed the dimension inequality \cite[Ch.~V]{Serre} gives \(\dim(M\otimes_R N)\ge\dim M+\dim N-n\) for nonzero finite discrete modules. To obtain this form from the closed point case, cut the intersection down by \(\dim(M\otimes_R N)\) parameters in the first module. Its dimension drops by at most that number. Iterate.
+
+After the replacement, the sum of codimensions is strictly greater than \(n\), unless the new module is zero, in which case the result is immediate. Let \(Z_i\) be the new supports. A prime \(\ell\ne p\) is invertible in \(R\), and \(R\) contains a primitive \(\ell\)-th root of unity by Hensel's lemma. On \(K_0(\Perf_{Z_i}(R))_\Q\), the Adams operation of degree \(\ell\) has weights between \(\operatorname{codim}Z_i\) and \(n\), and weights add under tensor products with supports \cite[§5]{GS}, \cite[Thm.~3.7 and Cor.~3.12]{BMTW}. Here weight \(a\) means eigenvalue \(\ell^a\). The product thus vanishes in \(K_0(\Perf_{\{\m\}}(R))_\Q\), which has only weight \(n\). Apply the Euler characteristic.
+\endentry

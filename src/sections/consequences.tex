@@ -1,0 +1,106 @@
+\section{consequences}{Consequences of normalization}
+
+\entry{0KSZ}{Proposition}{Derived parameter quotients}
+\uses{0KRG 0CMV 0CMP 0LEN}
+\related{0RES 0STR}
+\keywords{Koszul homology parameter ideals completion quotient}
+Let \(F\) be a complete Noetherian local domain of positive dimension with algebraically closed residue field \(k\) of characteristic \(p>0\). Let \(S\subset F^+\) be a finite \(F\)-subalgebra and let \(\mathbf z\) be a system of parameters of \(S\). Put \(Q=(\mathbf z)\). Write \(\widehat{F^+}_p\) for the \(p\)-adic completion of \(F^+\). The canonical maps
+\[
+ K(\mathbf z;F^+)\longrightarrow K(\mathbf z;\widehat{F^+}_p)
+               \longrightarrow \widehat{F^+}_p/Q\widehat{F^+}_p
+\]
+are equivalences. For the length of Theorem~\ref{0LEN},
+\[
+       \Lambda_F(\widehat{F^+}_p/Q\widehat{F^+}_p)=\frac{e_S(Q)}{[S:F]}.
+\]
+
+\proof{proof}{Proof}
+The ring \(S\) is a complete local domain with \(S^+=F^+\). Theorems~\ref{0KRG} and~\ref{0CMV} applied to \(S\) give discreteness of the two Koszul objects. Since \(Q\) contains a power of \(\m_F S\), Lemma~\ref{0CMP} identifies \(F^+/QF^+\) with \(\widehat{F^+}_p/Q\widehat{F^+}_p\). The length follows from the normalization in Definition~\ref{0NOR}.
+\endentry
+
+\entry{0ASY}{Proposition}{Asymptotic agreement with ordinary length}
+\uses{0MON 0LEN 0WGT}
+\related{0LOW 0RSD}
+\keywords{positive lower bound primary ideal powers}
+Let \(k\) be an algebraically closed field of characteristic \(p>0\). Put \(O=W(k)\). Let \(F\) be a complete Noetherian local \(O\)-domain of positive dimension with residue field \(k\). Write \(\Lambda_F\) for the length of Theorem~\ref{0LEN}. Let \(I\) be an \(\m_F\)-primary ideal. Then
+\[
+        \lim_{a\to\infty}
+        \frac{\Lambda_F(F^+/I^a F^+)}{\ell_F(F/I^a)}=1 .
+\]
+In particular \(\Lambda_F(F^+/\m_F F^+)\ge1\).
+
+\proof{proof}{Proof}
+Write \(s=\dim F\), \(A=F^+\), and choose a parameter reduction
+\(Q=(x_1,\ldots,x_s)\) of \(I\) \cite[Prop.~8.3.7]{HS}.
+Normalization (Theorem~\ref{0LEN}) and the power rule for multiplicities (Lemma~\ref{0WGT}) give
+\[
+          \Lambda_F\bigl(A/(x_1^a,\ldots,x_s^a)A\bigr)
+                              =a^s e_F(Q).
+\]
+Lemma~\ref{0MON} gives
+\[
+                \Lambda_F(A/Q^a A)=\binom{a+s-1}{s}e_F(Q).
+\]
+For some fixed integer \(c\ge0\) and all large \(a\) one has
+\(Q^a\subseteq I^a\subseteq Q^{a-c}\), since \(Q\) is a reduction.
+The limit follows from \(e_F(Q)=e_F(I)\) and the Hilbert--Samuel
+polynomial. Finally a composition series and right exactness give
+\[
+       \Lambda_F(A/I^a A)\le \ell_F(F/I^a)\,\Lambda_F(A/\m_F A).
+\]
+Pass to the limit.
+\endentry
+
+\entry{0LOW}{Remark}{The mixed characteristic lower bound}
+\related{0ASY 0HKM}
+Let \(k\) be an algebraically closed field of characteristic \(p>0\). Put \(O=W(k)\). Let \(F\) be a complete Noetherian local \(O\)-domain of positive dimension with residue field \(k\). Write \(\Lambda_F\) for the length of Theorem~\ref{0LEN}. If \(F\) has mixed characteristic, the bound \(\Lambda_F(F^+/\m_F F^+)\ge1\) of Proposition~\ref{0ASY} also follows from \cite[Prop.~4.0.20]{CLMST} and Corollary~\ref{0HKM}.
+\endentry
+
+\entry{0KRG}{Theorem}{Koszul regularity on the absolute integral closure}
+\related{0TOR 0KSZ 0CMV 0CRI 0STR}
+\keywords{Bhatt Hochster Huneke Koszul regular parameters positive characteristic}
+Let \(F\) be an excellent Noetherian local domain of positive residue characteristic. Choose an absolute integral closure \(F^+\). For every system of parameters \(\mathbf z\) of \(F\), the Koszul chain complex satisfies
+\[
+           \HH_i K(\mathbf z;F^+)=0\qquad(i>0).
+\]
+This is \cite[Thm.~5.1(2)]{Bhatt}. See also \cite{HH92}.
+\endentry
+
+\entry{0CMV}{Theorem}{Cohen–Macaulayness after completion}
+\related{0KRG 0TOR 0KSZ 0CRI 0STR}
+Let \(F\) be a complete Noetherian local domain of residue characteristic \(p>0\). Every system of parameters of \(F\) is a regular sequence on both \(\widehat{F^+}_p\) and \(\widehat{F^+}_{\m_F F^+}\).
+
+The two assertions are \cite[Cor.~5.17 and Rem.~5.18]{Bhatt} and \cite[Thm.~5.1(3)]{Bhatt}, respectively.
+\endentry
+
+\entry{0CRI}{Theorem}{Determination by a single closed fiber}
+\uses{0AUT 0FIB 0UNQ 0LEN}
+\related{0STR 0EXI}
+\keywords{characterization closed fiber uniform comparison}
+Let \(k\) be an algebraically closed field of characteristic \(p>0\). Put \(O=W(k)\). Let \(J\subset F\) be a finite extension of complete Noetherian local
+domains over \(O\) with residue field \(k\), with \(J\) regular of
+positive dimension. Write \(A=J^+=F^+\). Use \(\Lambda_F\) and \(h_F\) of Theorem~\ref{0LEN}. Among lengths on
+discrete \(\m_F\)-power torsion \(A\)-modules, \(\Lambda_F\) is characterized by
+\[
+   \Lambda_F(A/\m_J A)=[F:J]
+   \qquad\text{and invariance under }\operatorname{Aut}_J(A).
+\]
+If \(\Frac F/\Frac J\) is separable, there is a nonzero \(c\in J\)
+such that for every finite-length discrete \(F\)-module \(M\)
+\begin{equation}\label{1ERR}
+     \big|h_F(M)-\ell_F(M)\big|\le [F:J]\,\ell_F(M/cM).
+\end{equation}
+
+\proof{proof}{Proof}
+By Corollary~\ref{0AUT}, \(\Lambda_F\) has the two stated
+properties. Conversely, if \(\lambda\) has these properties, then \(\lambda/[F:J]\) gives length one to \(A/\m_J A\). Lemma~\ref{0FIB} and Proposition~\ref{0UNQ} identify this length with \(\Lambda_J\). Hence \(\lambda=\Lambda_F\). Taking \(S=F\) in the trace estimate of Lemma~\ref{0FIB} gives the stated inequality by Theorem~\ref{0LEN}.
+\endentry
+
+\entry{0STR}{Remark}{Systems of parameters before and after completion}
+\related{0KRG 0CMV 0FIB 0KSZ 0TOR}
+\keywords{Cohen Macaulay Bhatt uncompleted Koszul regular sequence}
+Let \(F\) be a complete Noetherian local domain of residue characteristic \(p>0\) and let \(x_1,\ldots,x_s\) be a system of parameters.
+Theorem~\ref{0KRG} identifies the Koszul object on the full list over \(F^+\) with the ordinary quotient. This is the assertion used in Lemma~\ref{0FIB} and Corollary~\ref{0TOR}.
+
+On \(\widehat{F^+}_p\), Theorem~\ref{0CMV} gives a regular sequence. In particular the same Koszul assertion holds there for every initial segment of the list.
+\endentry

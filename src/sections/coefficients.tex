@@ -1,0 +1,236 @@
+\section{coefficients}{Scalar extension in abelian categories}
+
+\entry{0MOB}{Definition}{Module objects and their spans}
+\related{0LNG 0PME 0SPN 0DCL 0SML 0GSP 0GEX 0REX}
+\keywords{scalar extension abelian coefficients free module copower Grothendieck algebra action internal modules}
+Let \(O\) be a commutative ring and \(\mathcal A\) an \(O\)-linear Grothendieck abelian category. For an associative \(O\)-algebra \(S\), let \(\operatorname{Mod}_S^\heartsuit(\mathcal A)\) be the category of objects \(Y\in\mathcal A\) with a unital \(O\)-algebra map \(S\to\operatorname{End}_{\mathcal A}(Y)\). Morphisms commute with the actions.
+
+The free \(S\)-object on \(X\in\mathcal A\) is \(S\otimes_O X\). Tensoring \(X\) with a discrete \(O\)-module is defined by taking a presentation by free discrete modules, replacing them by the corresponding coproducts of \(X\), and taking the cokernel. Thus
+\[
+ \operatorname{Hom}_{\mathcal A}(V\otimes_O X,Y)
+ \simeq \operatorname{Hom}_O(V,\operatorname{Hom}_{\mathcal A}(X,Y)).
+\]
+For an \(O\)-algebra map \(S\to T\), extension of scalars \(T\otimes_S(-)\) is left adjoint to restriction. It is the coequalizer of the two actions in \(T\otimes_O S\otimes_O Y\rightrightarrows T\otimes_O Y\).
+
+For an \(S\)-object \(Y\) and a subobject \(X\subseteq Y\) in \(\mathcal A\), put
+\[
+                SX=\operatorname{im}(S\otimes_O X\to Y).
+\]
+This is the smallest \(S\)-subobject containing \(X\). The forgetful functor creates kernels, cokernels and colimits. In particular \(\operatorname{Mod}_S^\heartsuit(\mathcal A)\) is Grothendieck abelian, with a generator obtained by applying the free functor to a generator of \(\mathcal A\).
+
+\para{Ring coefficients}
+For an associative \(O\)-algebra \(B\), the two commuting actions give
+\[
+       \operatorname{Mod}_S^\heartsuit(\operatorname{Mod}(B)^\heartsuit)
+       \simeq\operatorname{Mod}(B\otimes_O S)^\heartsuit.
+\]
+Here \(\operatorname{Mod}(B)^\heartsuit\) denotes discrete left modules.
+
+\para{Remark}
+For a field \(k\), an arbitrary \(k\)-linear abelian category need not admit the indicated coproducts. In finite-dimensional vector spaces, for example, \(S\otimes_k k\) lies outside the category if \(S\) is infinite-dimensional.
+\endentry
+
+\entry{0PME}{Definition}{Products of lengths over a field}
+\related{0LNG 0MOB 0FUB 0GSP 0GRC 0PUN 0KPR}
+\keywords{product measures Grothendieck categories external tensor product separately cocontinuous actions}
+Let \(k\) be a field. Let \(\mathcal A,\mathcal B\) be \(k\)-linear Grothendieck abelian categories with lengths \(\mu,\lambda\) as in Definition~\ref{0LNG}. On their tensor product over \(k\), a \emph{product length} is a length \(d\) satisfying
+\[
+          d(X\boxtimes M)=\mu(X)\lambda(M)
+           \quad(X\in\mathcal A,\ M\in\mathcal B).
+\]
+We use \(0\cdot\infty=0\). Here the tensor product represents \(k\)-bilinear functors preserving colimits separately in the two variables.
+
+\para{One module category}
+For an associative \(k\)-algebra \(S\) the tensor product with \(\mathcal B=\operatorname{Mod}(S)^\heartsuit\) is \(\operatorname{Mod}_S^\heartsuit(\mathcal A)\) of Definition~\ref{0MOB}. The external product is
+\[
+                  X\boxtimes M=M\otimes_k X
+\]
+with \(S\) acting on \(M\).
+
+Indeed, for a separately colimit-preserving \(k\)-bilinear functor \(H\) on \(\mathcal A\times\operatorname{Mod}(S)^\heartsuit\), its extension on an \(S\)-object \(Y\) must be the coequalizer
+\[
+               H(S\otimes_k Y,S)\rightrightarrows H(Y,S).
+\]
+One map uses the action on \(Y\). For the other, identify the source with \(H(Y,S\otimes_k S)\), with \(S\) acting on the first tensor factor, and use multiplication. This formula preserves colimits. On \(M\otimes_k X\) it gives \(H(X,M)\) by the free presentation \(S\otimes_k S\otimes_k M\rightrightarrows S\otimes_k M\to M\). The free presentation of \(Y\) in \(\operatorname{Mod}_S^\heartsuit(\mathcal A)\) gives uniqueness, also for natural transformations.
+\endentry
+
+\entry{0SPN}{Construction}{The function defined by spans}
+\uses{0MOB}
+\related{0DCL 0LNG 0COL 0GAM 0GSP}
+\keywords{colimit directed filtered spans coefficient length sup inf generator}
+Let \(O\) be a commutative ring. Let \(\mathcal A\) be an \(O\)-linear Grothendieck abelian category with a length \(\mu\) as in Definition~\ref{0LNG}. Suppose every object is a directed union of subobjects of finite \(\mu\)-length.
+
+Let \(S=\colim_i S_i\) be a directed colimit of associative \(O\)-algebras. For each \(i\) take a length \(d_i\) on \(\operatorname{Mod}_{S_i}^\heartsuit(\mathcal A)\). Assume that for every \(X\in\mathcal A\), every \(V\in\operatorname{Mod}_{S_i}^\heartsuit(\mathcal A)\) and every \(j\ge i\),
+\[
+ \begin{aligned}
+ d_i(S_i\otimes_O X)&=\mu(X),\\
+ d_j(S_j\otimes_{S_i} V)&=d_i(V).
+ \end{aligned}
+\]
+For \(Y\in\operatorname{Mod}_S^\heartsuit(\mathcal A)\) and \(X\subseteq Y\) in \(\mathcal A\) with \(\mu(X)<\infty\), take the span \(S_iX\) of Definition~\ref{0MOB} after restricting the action. Put
+\[
+ a_Y(X)=\inf_i d_i(S_iX),\qquad
+ d(Y)=\sup_{\substack{X\subseteq Y\\ \mu(X)<\infty}} a_Y(X).
+\]
+In this supremum \(X\) need not be preserved by \(S\).
+\endentry
+
+\entry{0DCL}{Lemma}{Lengths over a directed colimit of scalar algebras}
+\uses{0SPN}
+\related{0MOB 0COL 0FUB 0GAM 0GSP 0GUN}
+\keywords{uniqueness colimit coefficient scalar extension spans finite measured length categorical}
+Let \(O\) be a commutative ring and let \(\mathcal A\) be an \(O\)-linear Grothendieck abelian category with a length \(\mu\). Suppose every object is a directed union of subobjects of finite \(\mu\)-length. Let \(S=\colim_i S_i\) and let \(d_i\) be compatible lengths as in Construction~\ref{0SPN}. The function \(d\) of that construction is the unique length on \(\operatorname{Mod}_S^\heartsuit(\mathcal A)\) satisfying
+\[
+       d(S\otimes_{S_i}V)=d_i(V)
+       \quad (V\in\operatorname{Mod}_{S_i}^\heartsuit(\mathcal A)).
+\]
+
+\proof{proof}{Proof}
+\para{Spans and directed unions}
+For \(X\subseteq Y\) of finite \(\mu\)-length the values \(d_i(S_iX)\) decrease, by the surjections \(S_j\otimes_{S_i} S_iX\to S_jX\). For \(X'\subseteq X\), the quotient \(S_iX/S_iX'\) is an image of \(S_i\otimes_O(X/X')\). Hence
+\[
+      0\le a_Y(X)-a_Y(X')\le\mu(X/X').
+\]
+For \(Y=\bigcup_\alpha Y_\alpha\) a directed union of \(S\)-subobjects, apply the inequality to \(X'=X\cap Y_\alpha\). It follows that \(d(Y)=\sup_\alpha d(Y_\alpha)\).
+
+If \(Y=SX\) then \(d(Y)=a_Y(X)\). Indeed \(SX=\bigcup_i S_iX\) in \(\mathcal A\). For every \(Z\subseteq Y\) of finite \(\mu\)-length one has \(S_j(Z\cap S_iX)\subseteq S_jX\) for \(j\ge i\). Thus \(a_Y(Z\cap S_iX)\le a_Y(X)\). The displayed inequality gives \(a_Y(Z)\le a_Y(X)\).
+
+\para{Additivity}
+First take \(Y=SX\) and \(U=SX'\subseteq Y\) with \(\mu(X),\mu(X')<\infty\). Replacing \(X\) by \(X+X'\), assume \(X'\subseteq X\). The span formula gives
+\[
+ \begin{aligned}
+ d(Y/U)&=\inf_i d_i(S_iX/(S_iX\cap U))\\
+       &=\inf_i d_i(S_iX/S_iX').
+ \end{aligned}
+\]
+For the second equality, \(S_iX\cap U=\bigcup_{j\ge i}(S_iX\cap S_jX')\). Since \(d_i(S_iX)<\infty\), the quotient length on the first line is the infimum over \(j\ge i\) of the lengths of \(S_iX/(S_iX\cap S_jX')\). Each such quotient extends to an object surjecting onto \(S_jX/S_jX'\). This gives one inequality. The other follows from \(S_iX'\subseteq S_iX\cap U\). Taking decreasing limits of the stagewise sums proves additivity.
+
+For arbitrary \(U\subseteq SX\), exhaust \(U\) by \(SX'\) for \(X'\subseteq U\) of finite \(\mu\)-length. Interchanging infima over \(i\) and \(X'\) in the first line gives \(d(Y/U)=\inf_{X'}d(Y/SX')\). Use continuity and \(d(Y)<\infty\). Finally exhaust arbitrary \(Y\) by \(SX\), intersect with \(U\) and take images in \(Y/U\).
+
+\para{Extension of scalars}
+Fix \(V\in\operatorname{Mod}_{S_i}^\heartsuit(\mathcal A)\) and \(X\subseteq V\) in \(\mathcal A\) with \(\mu(X)<\infty\). Let \(Q_j\) be the image of
+\[
+        S_j\otimes_{S_i} S_iX\longrightarrow S_j\otimes_{S_i}V
+        \qquad(j\ge i).
+\]
+Then \(d_j(Q_j)=d_i(S_iX)\). Indeed if \(d_i(V)<\infty\), subtract the length of the extension of \(V/S_iX\) from that of the extension of \(V\). In general exhaust \(V\) by the subobjects \(S_iZ\) with \(X\subseteq Z\) and \(\mu(Z)<\infty\). The kernels for this directed family have length zero and exhaust the kernel of the displayed map.
+
+For \(l\ge j\) the image of \(Q_j\to Q_l\) generates \(Q_l\) over \(S_l\). Compatibility and \(d_l(Q_l)=d_j(Q_j)<\infty\) imply that the kernel has \(d_j\)-length zero. These kernels exhaust the kernel of \(Q_j\to S\otimes_{S_i}V\) by exactness of directed colimits. Thus the \(S_j\)-span of the image of \(X\) in \(S\otimes_{S_i}V\) has length \(d_i(S_iX)\). The span formula and directed unions give the assertion.
+
+\para{Uniqueness}
+For \(Y=SX\) with \(\mu(X)<\infty\), the maps
+\[
+      S\otimes_O X\twoheadrightarrow S\otimes_{S_i} S_iX
+                \twoheadrightarrow Y
+\]
+exhibit \(Y\) as the directed colimit of the middle terms. Indeed the kernel of \(S\otimes_O X\to Y\) is exhausted by the images of the kernels of \(S_i\otimes_O X\to Y\), by exactness of directed colimits. These images generate the respective kernels of the first arrows over \(S\). Every candidate length has value \(\mu(X)<\infty\) on \(S\otimes_O X\). Continuity on the increasing kernels therefore forces the value \(\inf_i d_i(S_iX)\) on \(Y\). Directed unions determine all other values.
+\endentry
+
+\entry{0SML}{Lemma}{Comparison by scalar multiples}
+\uses{0MOB}
+\related{0FUB 0GSP 0GUN 0GAM 0GFL 0EVA}
+\keywords{interpolation small scalar discriminant estimate length subquotient comparison}
+Let \(O\) be a commutative ring, \(S\) a commutative \(O\)-algebra and \(\mathcal A\) an \(O\)-linear Grothendieck abelian category with a length \(\mu\). Assume every object is a directed union of subobjects of finite \(\mu\)-length. Give \(\operatorname{Mod}_S^\heartsuit(\mathcal A)\) a length \(d\).
+
+Let \(Y,Z\) be \(S\)-objects. Suppose that for every \(\epsilon>0\) there are \(S\)-linear maps \(Y\to Z\to Y\) whose two composites are multiplication by a scalar \(u\in S\) satisfying
+\[
+      d((S/uS)\otimes_O X)\le\epsilon\mu(X)
+\]
+for every \(X\in\mathcal A\) of finite \(\mu\)-length. Then \(d(Y)=d(Z)\).
+
+\proof{proof}{Proof}
+For a subobject \(X\subseteq Y\) of finite \(\mu\)-length in \(\mathcal A\), put \(W=SX\) as in Definition~\ref{0MOB}. The image \(uW\) is a subquotient of \(Z\), and \(W/uW\) is a quotient of \((S/uS)\otimes_O X\). Thus
+\[
+          d(W)\le d(Z)+\epsilon\mu(X).
+\]
+Let \(\epsilon\) tend to zero for fixed \(X\). The spans \(W\) exhaust \(Y\), so \(d(Y)\le d(Z)\). Interchange \(Y,Z\).
+\endentry
+
+\entry{0FUB}{Lemma}{Products of lengths by normalized restriction}
+\uses{0SML 0DCL}
+\related{0PME 0MOB 0SPN 0GAM 0GSP 0GRC 0PUN}
+\keywords{product length almost finite free transition directed colimit normalized restriction scalar quotient error}
+Let \(k\) be a field and \(\mathcal A\) a \(k\)-linear Grothendieck abelian category. For a commutative \(k\)-algebra \(B\), write \(\operatorname{Mod}_B^\heartsuit(\mathcal A)\) for objects of \(\mathcal A\) with a \(B\)-action. If \(M\) is a discrete \(B\)-module and \(X\in\mathcal A\), then \(B\) acts on \(M\otimes_k X\) through \(M\).
+
+Let \(\mu,\lambda,d\) be lengths on \(\mathcal A\), discrete \(B\)-modules and \(\operatorname{Mod}_B^\heartsuit(\mathcal A)\), respectively. A length takes values in \([0,\infty]\), vanishes at zero, is additive on short exact sequences and preserves directed unions. Suppose each object of \(\mathcal A\) is a directed union of subobjects of finite \(\mu\)-length. Assume \(\lambda(B)=1\) and, for every discrete \(B\)-module \(M\) and \(X\in\mathcal A\),
+\[
+                 d(M\otimes_k X)=\lambda(M)\mu(X)
+                         \qquad(0\cdot\infty=0).
+\]
+
+Let \(S=\colim_i S_i\) be a directed colimit of commutative \(B\)-algebras with initial stage \(S_0=B\). Choose positive integers \(r_i\) with \(r_0=1\) and \(r_i\mid r_j\) for \(i\le j\). Suppose that for each \(i\le j\) and each \(\epsilon>0\) there are \(S_i\)-linear maps
+\[
+                 S_i^{\oplus r_j/r_i}\longrightarrow S_j
+                       \longrightarrow S_i^{\oplus r_j/r_i}
+\]
+whose two composites are multiplication by some \(u\in B\) with \(\lambda(B/uB)<\epsilon\).
+
+Then there are unique lengths \(\lambda_S\) on discrete \(S\)-modules and \(d_S\) on \(\operatorname{Mod}_S^\heartsuit(\mathcal A)\) satisfying
+\[
+ \begin{aligned}
+        \lambda_S(S\otimes_{S_i}N)&=\frac{\lambda(N|_B)}{r_i},\\
+              d_S(S\otimes_{S_i}V)&=\frac{d(V|_B)}{r_i}
+ \end{aligned}
+\]
+for every stage \(i\), every discrete \(S_i\)-module \(N\) and every \(V\in\operatorname{Mod}_{S_i}^\heartsuit(\mathcal A)\). The vertical bars denote restriction of scalars. Moreover \(\lambda_S(S)=1\) and, for every discrete \(S\)-module \(M\) and \(X\in\mathcal A\),
+\[
+                d_S(M\otimes_k X)=\lambda_S(M)\mu(X).
+\]
+\proof{proof}{Proof}
+Give \(S_i\)-objects the length \(d_i(V)=d(V|_B)/r_i\). Tensor the two maps over \(S_i\) with \(V\). The resulting maps compare \(V^{\oplus r_j/r_i}\) with \(S_j\otimes_{S_i}V\) as \(B\)-objects. For \(\mu(X)<\infty\),
+\[
+           d((B/uB)\otimes_k X)=\lambda(B/uB)\mu(X)
+                                    \le\epsilon\mu(X).
+\]
+Lemma~\ref{0SML} gives \(d_j(S_j\otimes_{S_i}V)=d_i(V)\). Taking \(i=0\) and \(V=B\otimes_k X\) gives \(d_j(S_j\otimes_k X)=\mu(X)\). Lemma~\ref{0DCL} now gives existence and uniqueness of \(d_S\).
+
+For \(\lambda_S\) apply the same argument with \(\mathcal A=\operatorname{Mod}(k)^\heartsuit\), \(\mu=\dim_k\) and \(d=\lambda\). The required identity for \(d\) follows from additivity and directed unions. The stage \(0\) gives \(\lambda_S(S)=1\).
+
+It remains to prove the product formula. Fix \(X\in\mathcal A\) with \(0<\mu(X)<\infty\). The functor \(M\mapsto M\otimes_k X\) on discrete \(S\)-modules preserves colimits and is exact, since exactness is tested after forgetting the action and short exact sequences of vector spaces split. Hence
+\[
+              M\longmapsto d_S(M\otimes_k X)/\mu(X)
+\]
+is a length. It has the prescription defining \(\lambda_S\), since tensoring over \(k\) with \(X\) commutes with extension of scalars. Uniqueness gives the product formula. If \(\mu(X)=0\), every \(M\otimes_k X\) is a quotient of a sum of copies of \(S\otimes_k X\) of length zero. Directed unions in \(X\) give the general case.
+\endentry
+
+\entry{0SFM}{Lemma}{Objects exhausted by subobjects of finite length}
+\related{0LNG 0GEX 0TRF 0GSP}
+\keywords{finite measured length generators locally finite Grothendieck abelian category}
+Let \(\mathcal A\) be a Grothendieck abelian category with a length \(\mu\) in the sense of Definition~\ref{0LNG}. Let \(\mathcal U\) be the full subcategory of objects which are directed unions of subobjects of finite \(\mu\)-length. Then \(\mathcal U\) is Grothendieck abelian and closed under subobjects, quotients and arbitrary sums in \(\mathcal A\).
+
+In particular \(\mathcal U=\mathcal A\) if and only if \(\mathcal A\) has a small generating family of objects of finite \(\mu\)-length.
+
+\proof{proof}{Proof}
+Intersect an exhaustion with a subobject or take its image in a quotient. For a coproduct take finite sums of the subobjects in the given exhaustions. Thus kernels, cokernels and colimits in \(\mathcal U\) are computed in \(\mathcal A\), so directed colimits are exact.
+
+Choose a generator \(G\) of \(\mathcal A\). The quotients of \(G\) of finite \(\mu\)-length form a small family. They generate \(\mathcal U\), since each of its subobjects of finite \(\mu\)-length is a sum of images of \(G\). Conversely every quotient of a sum of objects of finite \(\mu\)-length lies in \(\mathcal U\).
+\endentry
+
+\entry{0TRF}{Lemma}{The greatest extension of a length}
+\related{0LNG 0SFM 0GEX 0NUN}
+\keywords{maximal largest extension filtration subquotients transfinite ordinal Grothendieck abelian}
+Let \(\mathcal A\) be a Grothendieck abelian category. Let \(\mathcal V\) be a full subcategory closed under subobjects, quotients and arbitrary sums. Every length on \(\mathcal V\) has a pointwise greatest extension to \(\mathcal A\).
+
+Its value on \(Y\) is the sum of the lengths of the successive quotients of any increasing filtration
+\[
+    0=Y_0\subseteq Y_1\subseteq\cdots\subseteq Y_\alpha=Y
+\]
+indexed by an ordinal, with \(Y_\delta=\bigcup_{i<\delta}Y_i\) at limit ordinals and \(Y_{i+1}/Y_i\in\mathcal V\). If no such filtration exists, its value is \(\infty\).
+
+\proof{proof}{Proof}
+\para{Independence}
+For two filtrations \(X_i,Y_j\) of the same object, filter \(X_{i+1}/X_i\) by the images of \(X_{i+1}\cap Y_j\), and likewise with \(X,Y\) interchanged. Exactness of directed colimits gives continuity at limits. The successive quotients in the two refinements are canonically identified with
+\[
+ \frac{X_{i+1}\cap Y_{j+1}}
+ {(X_i\cap Y_{j+1})+(X_{i+1}\cap Y_j)}.
+\]
+All these refinements take place inside \(\mathcal V\) on each original factor. By additivity and continuity the two sums equal the sum of this family of nonnegative numbers.
+
+\para{Additivity}
+The objects admitting such filtrations are closed under subobjects and quotients by intersection and passage to images. They are closed under extensions by concatenation of filtrations. This gives additivity, including when a term has no filtration. They are also closed under arbitrary sums, by adjoining one summand at a time, and hence under directed unions.
+
+\para{Continuity}
+For \(Y=\bigcup_a U_a\) a directed union, intersect each \(U_a\) with a filtration of \(Y\). In each successive quotient the images exhaust the quotient. Directed suprema commute with sums of nonnegative increasing families, by first taking finite subsums. If \(Y\) has no filtration, some \(U_a\) has none either.
+
+The formula extends the given length by the filtration with a single factor. Transfinite induction forces its values on all objects admitting filtrations. On the remaining objects it takes the largest possible value.
+\endentry

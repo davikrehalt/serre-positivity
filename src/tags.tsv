@@ -1,0 +1,336 @@
+tag	kind	title	parent
+0PSC	Theorem	Positivity by integration	
+0SQP	Theorem	Integration of alternating sums	
+0PEV	Lemma	The pairing with perfect modules	
+0RKV	Construction	Normalizing the pairing at an intersection	
+0PUS	Construction	Integration as the transpose of pullback	
+0INS	Proposition	Integration on the closed fiber	
+0IRY	Proposition	The four ordered lines	
+0ORI	Proposition	Parameter ideals and the class of generic rank	
+0ECK	Corollary	Comparison on the Grothendieck group of perfect modules	
+0IMP	Corollary	The length determined by integration	
+0KEX	Corollary	Extending the Euler characteristic from perfect modules	
+0TOP	Proposition	The second comparison in the ordered space	
+0EDG	Proposition	Adjoining the first closure	
+0VDS	Proposition	Two maps on supported K-theory	
+0TRA	Proposition	Reduction to a finite normal cover	
+0FVR	Lemma	Scalar extension and homology layers	
+0WVT	Lemma	Witt vectors over a complete local ring	
+0MFT	Lemma	Fontaine's map after completion at the closed point	
+0RFT	Proposition	The relative Fontaine map	
+0DIA	Proposition	Base change of the relative Fontaine map	
+1DIA	Equation	Evaluation of the relative diagonal	0DIA
+0DSP	Lemma	Support after base change	
+0LFT	Lemma	Lifting a regular local presentation	
+1LFT	Equation	Base change of the lift	0LFT
+0PDI	Proposition	The polynomial diagonal at finite levels	
+0RES	Lemma	The closed fiber over the regular subring	
+1RES	Equation	The closed fiber over the regular subring	0RES
+0SCX	Lemma	Scalar extension of a linear category	
+0SUP	Definition	Support and length	
+0KTH	Lemma	A generator for perfect modules with support	
+0ORB	Lemma	Orbits on geometric fibers	
+0DSN	Theorem	Rational K-theory descent with connective coefficients	
+1DSN	Equation	Rational descent for supported K-theory	0DSN
+0DCT	Lemma	Rational descent with coefficients and support	
+0AVG	Lemma	Testing invariant homomorphisms	
+0GTR	Lemma	Transfer and the sum of conjugates	
+1GTR	Equation	Transfer and the sum of conjugates	0GTR
+0COI	Proposition	Coinvariants over the absolute integral closure	
+0EUL	Proposition	Extending an Euler characteristic	
+1EUL	Equation	Extending an Euler characteristic	0EUL
+0VEC	Definition	The ordered space and its positive cone	
+0ARC	Lemma	Closed cones and the Archimedean condition	
+0VUP	Lemma	The universal property of the ordered space	
+0VCL	Lemma	Lengths and positive functionals	
+0VDV	Lemma	Nilpotent thickenings	
+0XTM	Lemma	Exterior products of classes	
+0ALC	Lemma	Homology classes on a closed fiber	
+0JAC	Lemma	Separation by positive linear functionals	
+0FRY	Theorem	The cone on a product of closed fibers	
+0CTY	Proposition	Positive functionals on the closed fiber	
+0PAV	Lemma	The sum over a finite orbit	
+0RKM	Lemma	Finite matrices and conjugates	
+0FRA	Lemma	Normalized rank at a finite stage	
+0QRY	Proposition	Real dimensions from rational classes	
+0URT	Lemma	Passage from rational to real coefficients	
+0OMG	Definition	From the generic fiber to the closed fiber	
+0RKP	Lemma	The supported pairing detects the class over the closure	
+0RST	Lemma	Averaging at a finite normal extension	
+0MUL	Definition	Intersection multiplicity	
+0HYP	Definition	Proper intersection and notation	
+1HYP	Equation	Proper intersection	0HYP
+0INT	Theorem	Intersection formula	
+1INT	Equation	The intersection formula and lower bound	0INT
+0NUM	Theorem	Serre positivity by comparison of lengths	
+0POS	Corollary	Positivity of intersection multiplicity	
+0SCM	Lemma	The finite Cohen–Macaulay case	
+0FIN	Theorem	Intersection multiplicity in the cone over R	
+1FIN	Equation	The cone formula for intersection multiplicity	0FIN
+0SVN	Theorem	Serre vanishing	
+0GEN	Lemma	Localization at the generic point	
+0RNK	Lemma	Comparison by generic rank	
+0VAN	Proposition	Averaging on a finite normal cover	
+1VAN	Equation	The average on a finite normal cover and the extended restriction	0VAN
+0FCL	Corollary	The class over one absolute integral closure	
+0NCP	Lemma	Comparison on a finite normal cover	
+0FST	Corollary	The first comparison over a regular ring	
+1FST	Equation	First replacement	0FST
+0SEC	Proposition	The second comparison of Euler characteristics	
+1SEC	Equation	The Euler characteristic after replacing the second domain	0SEC
+0RPL	Theorem	Comparison of the three Euler characteristics	
+1RPL	Equation	Both replacements	0RPL
+0RSD	Lemma	The residue field bound	
+0NIL	Lemma	Removing a Koszul factor	
+0ACY	Lemma	A Tor bound from two Koszul chain complexes	
+0CON	Proposition	The lower bound from the two closed fibers	
+0TOR	Corollary	Vanishing of higher Tor	
+0ADC	Lemma	Completion at the intersection	
+0PAD	Lemma	Completion at a single element	
+0RIG	Lemma	A fixed parameter and the residue field	
+0PRM	Lemma	A regular subring and its degree	
+0TRN	Proposition	Normalization by a supported Koszul class	
+0LAM	Construction	The length on a parameter fiber	
+0WIT	Lemma	Lengths and the common closed fiber	
+0JNT	Construction	The joint length on the intersection	
+0RFI	Lemma	Extension of a coefficient length	
+0GAL	Proposition	Normalization of the joint length	
+1GAL	Equation	Normalization of the joint length	0GAL
+0IND	Theorem	Uniqueness of the joint length	
+0SYM	Theorem	Classification by symmetries on finite extensions	
+0JLB	Proposition	A unit lower bound on the joint closed fiber	
+0SOL	Theorem	All lengths on one closed fiber	
+0HIL	Theorem	Characterization by the product rule	
+0CUR	Lemma	Orders on the branches of a curve	
+0PRJ	Lemma	Exceptional divisors generated by functions	
+0SFC	Proposition	Rigidity on a surface	
+0SCV	Lemma	Extension to generic coefficients	
+0BRT	Lemma	Comparison on a common surface section	
+0UNI	Theorem	Uniqueness without a symmetry hypothesis	
+0ORR	Lemma	Symmetry in the remaining factor	
+0HOM	Lemma	An invariant length is determined by its marginal	
+0SCA	Lemma	Finite actions of substitutions	
+0LVL	Lemma	Descent to the constant ring	
+0DIS	Lemma	Finite symmetry of a cone of lengths	
+0MVL	Lemma	The lattice of lengths	
+0AHR	Lemma	Averaging a length	
+0IVL	Lemma	Detecting length on ideals	
+0SMO	Definition	The order for smooth equivariant modules	
+0EQV	Theorem	Forgetting the Galois action	
+0EQF	Corollary	Equivariant classes on the intersection	
+0QEI	Theorem	Integration with the Galois actions	
+0QTO	Lemma	Smoothness and finiteness of the homology classes	
+0EQD	Lemma	Equivariant nilpotent thickenings	
+0EQA	Proposition	Equivariant classes over regular subrings	
+0EQB	Lemma	An index bound for stable ideals	
+0TEQ	Lemma	Permutation modules	
+0TAM	Lemma	Representations of the group acting on the regular stages	
+0GVE	Lemma	The domain in its fraction field	
+0FQA	Proposition	Automorphisms of the fraction fields	
+0MIN	Theorem	Integration in any order	
+0MPO	Corollary	Positivity for several domain quotients	
+0MTC	Theorem	The product formula with a perfect test module	
+0MDI	Lemma	A supported perfect module for several factors	
+0MVA	Lemma	Vanishing with a torsion factor	
+0NRS	Proposition	Normalized restriction on the closed fiber	
+0DVR	Example	Forgetting the action on the residue field	
+0FRP	Proposition	Restriction on a derived intersection at a finite stage	
+0SPC	Lemma	Specializing a regular system of parameters	
+0FLC	Lemma	Recording homology lengths by finite equations	
+0SPZ	Proposition	Specialization preserving all Tor lengths	
+0ZER	Example	Higher Tor in residue characteristic zero	
+0GRD	Definition	The Grothendieck group generated by closed subschemes	
+0SQT	Lemma	The class of a submodule	
+0FGM	Proposition	Computation by finitely generated modules	
+0FTR	Lemma	A supported class with values in the closed fiber	
+0ACT	Definition	Symmetries on finite extensions	
+0KCL	Proposition	Descent of a supported class	
+1KCL	Equation	Descent of the supported class	0KCL
+0PTF	Proposition	A finite module on the closed fiber	
+0ONE	Definition	The module on the intersection	
+0CLS	Theorem	The intersection class	
+1CLS	Equation	The class of the derived intersection	0CLS
+0PCT	Lemma	A perfectoid completion criterion	
+0FRM	Lemma	A union of regular subrings preserved by Galois	
+0GEL	Lemma	The normalized colength of a scalar	
+0STG	Lemma	The closed fiber as a colimit of fixed rings	
+0GSE	Lemma	Discriminants in a fixed ring	
+0GFL	Lemma	Interpolation for a finite group action	
+0SIM	Theorem	A length on a tensor product of closed fibers	
+0GAM	Lemma	The product over the initial fixed ring	
+0GSP	Theorem	Product with the closed fiber of an absolute integral closure	
+0GRC	Corollary	Product lengths for ring coefficients	
+0EVA	Lemma	Evaluation along a finite group	
+0GUN	Proposition	Uniqueness of the invariant extension	
+0PUN	Corollary	The invariant product of closed fibers	
+0GEX	Theorem	Invariant extension of an arbitrary length	
+0NUN	Example	Two invariant extensions of the same length	
+0LNG	Definition	Lengths on abelian categories	
+0LYR	Lemma	Extending a length across a nilpotent ideal	
+1LYR	Equation	Extending a length along a filtration	0LYR
+0BND	Lemma	From bounded quotients to power torsion	
+1BND	Equation	Extension from bounded exponents	0BND
+0DET	Lemma	Determination by finite presentations	
+0CAT	Definition	Rings with length	
+0CRT	Lemma	When tensoring defines a length	
+0COL	Lemma	Extension of lengths to directed colimits	
+1COL	Equation	Compatible lengths at finite stages	0COL
+0FLT	Proposition	Normalized length along flat local maps	
+0NRM	Lemma	Dividing lengths by the degree	
+0CLM	Corollary	Directed colimits of rings with length	
+0RNG	Definition	The subcategory generated by ordinary length	
+1RNG	Equation	Change of rings through a bimodule	0RNG
+0BCH	Lemma	Changing the local ring for a length	
+0MOB	Definition	Module objects and their spans	
+0PME	Definition	Products of lengths over a field	
+0SPN	Construction	The function defined by spans	
+0DCL	Lemma	Lengths over a directed colimit of scalar algebras	
+0SML	Lemma	Comparison by scalar multiples	
+0FUB	Lemma	Products of lengths by normalized restriction	
+0SFM	Lemma	Objects exhausted by subobjects of finite length	
+0TRF	Lemma	The greatest extension of a length	
+0FNC	Definition	Convergence on finite-length modules	
+0CNE	Definition	The cone of tensor product functions	
+0RPR	Proposition	Tensor product on the cone over a local ring	
+1STR	Equation	Tensor product on the cone over R	0RPR
+0PBC	Lemma	Change of rings for the cone	
+0ECN	Remark	Euler characteristic and the topology of the cone	
+0DUA	Example	Tensor products over the dual numbers	
+0PAR	Lemma	Pairing on an Artinian local ring	
+0RAT	Lemma	Approximation by a single module	
+0APR	Definition	Tensor product functions for a length	
+0EST	Lemma	Approximation by a finite presentation	
+1EST	Equation	Finite presentation error	0EST
+0APP	Proposition	Approximation by finite modules	
+0EXT	Lemma	Extending the product formula	
+1MUL	Equation	The product over a field at bounded exponent	0EXT
+1TOR	Equation	Bounds on the tensor product and the first Tor group	0EXT
+0SQZ	Lemma	Presentations by tensoring over a square-zero extension	
+1SQZ	Equation	Cokernels as summands of tensor products	0SQZ
+0TST	Proposition	Uniqueness from a single test algebra	
+0PRD	Theorem	The product of two lengths	
+1ART	Equation	The product formula at bounded exponent	0PRD
+0KPR	Corollary	Products over a field	
+1FLD	Equation	Multiplicativity over a field	0KPR
+0TPR	Theorem	Products on power torsion modules	
+1TPR	Equation	Product formula for power torsion modules	0TPR
+0ANN	Proposition	Detecting the defining ideal	
+0LOS	Example	The product alone can lose higher Tor	
+0RIM	Lemma	The image on Tor between two finite quotients	
+0TRP	Theorem	Tor lengths from two cone points	
+0CUT	Lemma	A bound for reduction in one parameter	
+0ACN	Theorem	Acyclicity for points of the cone	
+0CIF	Corollary	Two evaluations of the intersection number	
+0BCP	Proposition	Change of rings for the product	
+1BCP	Equation	Change of rings for the product	0BCP
+0ASC	Lemma	Associativity of products of lengths	
+1ASC	Equation	Associativity of products of lengths	0ASC
+0TEN	Theorem	The symmetric monoidal category of rings with length	
+0NOR	Definition	Normalization by parameter ideals	
+1NOR	Equation	Normalization on a parameter ideal	0NOR
+0CST	Definition	The infimum over finite extensions	
+1CST	Equation	The cost of a cyclic filtration	0CST
+1INF	Equation	Infimum over finite extensions	0CST
+0LEN	Theorem	Normalized length on an absolute integral closure	
+1BAS	Equation	Evaluation after base change	0LEN
+0BOX	Theorem	The joint length over R	
+1FBR	Equation	The product on the closed fiber of the intersection	0BOX
+1JNT	Equation	The joint length from the closed fiber	0BOX
+0PNT	Proposition	The point of the cone supplied by an absolute integral closure	
+1PRF	Equation	The point of a domain quotient over R	0PNT
+0HSM	Theorem	The joint length from Hilbert–Samuel multiplicities	
+1HSM	Equation	The joint length on finite extensions	0HSM
+0BAL	Proposition	Tensoring the two points over R	
+1PRD	Equation	The product on the cone and the joint length	0BAL
+0CMP	Lemma	Completion at a finitely generated ideal	
+0MAX	Remark	Completion at the maximal ideal	
+0AUT	Corollary	Change of domain and automorphisms	
+0SPL	Corollary	The regular case and splitting	
+0WGT	Lemma	Multiplicity divided by degree	
+1RNK	Equation	The multiplicity rank formula	0WGT
+1POW	Equation	The power rule for multiplicity	0WGT
+0SND	Lemma	Bounding an ideal by parameter ideals	
+0UTS	Definition	Filtrations by quotients of parameter ideals	
+0UNQ	Proposition	Uniqueness of the length	
+0INF	Proposition	Computing the length by finite extensions	
+0MON	Lemma	Pure powers and ordinary powers	
+0FIB	Lemma	From one closed fiber to all parameter ideals	
+1TRC	Equation	The error in the trace comparison	0FIB
+0TWR	Construction	A generically separable regular subring	
+1REG	Equation	The regular subring	0TWR
+0SCL	Construction	Parameter roots and normalized length	
+0ORD	Lemma	The order bound for normalized colength	
+1ORD	Equation	Bounding colength by order	0ORD
+0EMB	Definition	Functions on the set of embeddings	
+0FIX	Lemma	Fixed elements after completion	
+0ITP	Lemma	Comparison by maps with small scalar composites	
+1ITP	Equation	Lengths and scalars of small order	0ITP
+0LIN	Lemma	Interpolation on the fibers of the restriction of embeddings	
+1MAP	Equation	The two interpolation maps	0LIN
+0DEG	Proposition	Degree and independence of precision	
+1DEG	Equation	Multiplication by the degree	0DEG
+1PCS	Equation	Independence of precision	0DEG
+0LOC	Lemma	Locally constant functions on the coset space	
+0REL	Proposition	Extending a length to a parameter fiber	
+1REL	Equation	Extension of a length to a parameter fiber	0REL
+0EXI	Proposition	Existence from a single parameter quotient	
+0SWP	Lemma	Commuting two extensions of length	
+1SWP	Equation	Interchanging the two extensions of length	0SWP
+0MEM	Proposition	The normalized length at bounded exponents	
+0MTR	Proposition	Evaluation on a tower of parameter roots	
+1NUB	Equation	Evaluation at bounded exponent	0MTR
+0PFD	Construction	Perfectoidization and evaluation	
+0PRI	Remark	A primitive element suffices	
+0SEP	Lemma	Separation at finite precision	
+0HKM	Corollary	Comparison with perfectoid base change	
+1HKM	Equation	The perfectoid base change formula	0HKM
+0VAL	Notation	The generic algebra of the parameter tower	
+0CHT	Definition	Valuation charts and their rings	
+0VLT	Lemma	Divisibility on a valuation chart	
+0PWR	Lemma	Approximation by powers	
+1PWR	Equation	Approximation by powers	0PWR
+0BDY	Lemma	Returning to the absolute integral closure	
+0TRC	Lemma	The trace pairing	
+1CRD	Equation	Trace coordinates	0TRC
+0BAS	Lemma	Small discriminants and Frobenius	
+0FLD	Lemma	Integral bases over valued fields	
+0SUB	Lemma	Subdivision into charts with small discriminants	
+0TWO	Notation	A cover by two charts	
+0GLU	Lemma	Gluing the scalar rings	
+0ROT	Lemma	Extending a root across the overlap	
+1ROT	Equation	Extending a root	0ROT
+0OVR	Lemma	Splitting sections on the overlap	
+1OVR	Equation	Splitting over the overlap	0OVR
+0DSC	Theorem	Small discriminants on a valuation chart	
+0KSZ	Proposition	Derived parameter quotients	
+0ASY	Proposition	Asymptotic agreement with ordinary length	
+0LOW	Remark	The mixed characteristic lower bound	
+0KRG	Theorem	Koszul regularity on the absolute integral closure	
+0CMV	Theorem	Cohen–Macaulayness after completion	
+0CRI	Theorem	Determination by a single closed fiber	
+1ERR	Equation	The error from a single closed fiber	0CRI
+0STR	Remark	Systems of parameters before and after completion	
+0FIL	Definition	The polynomial of the intersection	
+0LAR	Corollary	The value of the polynomial at one	
+0POL	Corollary	The coefficients from the product of two functions	
+0REG	Lemma	The regular cover calculation	
+0EXM	Example	A family with fixed derived intersection	
+0ADD	Remark	Additivity before and after base change	
+0FAB	Definition	Finite linear abelian categories	
+0PCN	Definition	The cone of functions on an abelian category	
+0FUN	Proposition	Functoriality under right exact functors	
+0MAT	Lemma	From Hom to tensor product	
+0REX	Proposition	Tensoring with a finite abelian category	
+1REX	Equation	Tensor product and right exact functors	0REX
+0OUT	Proposition	External products of cones	
+1OUT	Equation	External product of cones	0OUT
+0EVL	Lemma	Evaluation on the diagonal	
+0APX	Proposition	Approximation with an associative test algebra	
+1APX	Equation	Approximation for an associative algebra	0APX
+0ETA	Theorem	The natural transformation associated to a length	
+1NAT	Equation	The natural transformation associated to a length	0ETA
+0DBL	Lemma	Balancing over an associative algebra by a square-zero extension	
+1DBL	Equation	Tensor product of the doubled modules	0DBL
+0BIM	Lemma	The product formula with an associative algebra	
+0XPR	Proposition	Compatibility of the two external products	
+1BOX	Equation	Compatibility with external products	0XPR

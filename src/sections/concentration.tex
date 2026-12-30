@@ -1,0 +1,138 @@
+\section{concentration}{Koszul homology and Tor}
+
+\entry{0RSD}{Lemma}{The residue field bound}
+\uses{0RES 0ASY}
+\related{0TWR 0SEC 0TOR}
+\keywords{Tor bounds residue dimension}
+Let \((R,\m,k)\) be a complete regular local ring of dimension \(n\) with \(k\) algebraically closed of characteristic \(p>0\). Let \(F\) be a domain quotient of \(R\) of dimension \(s>0\). Write \(\widehat{F^+}_p\) for the \(p\)-adic completion of \(F^+\). Then
+\[
+             \Tor_i^R(\widehat{F^+}_p,k)=0\qquad(i>n-s).
+\]
+For every \(i\ge 0\) the Tor group has finite \(\Lambda_F\)-length, and the degree-zero length is at least one. Here the length is that of Theorem~\ref{0LEN} and Lemma~\ref{0CMP}.
+
+\proof{proof}{Proof}
+Choose \(J\subset F\) by Construction~\ref{0TWR}. Lift a regular system of parameters of \(J\) to a list \(\mathbf x\) in \(\m\). By Lemma~\ref{0RES},
+\[
+     K(\mathbf x;\widehat{F^+}_p)\simeq F^+/\m_J F^+
+\]
+is discrete of finite \(\Lambda_F\)-length. Tensoring over \(R\) with \(k\) gives finite-length homology in degrees \(0\) through \(n\), since a finite free resolution of \(k\) of length \(n\) computes it.
+
+The same object is \(\widehat{F^+}_p\Lot_R K(\mathbf x;k)\). The differential of \(K(\mathbf x;k)\) is zero, so the top exterior degree gives a direct summand \((\widehat{F^+}_p\Lot_R k)[s]\). This gives finiteness and the asserted vanishing. The lower bound follows from Proposition~\ref{0ASY} and Lemma~\ref{0CMP}.
+\endentry
+
+\entry{0NIL}{Lemma}{Removing a Koszul factor}
+\related{0ACY 0TOR 0ADC}
+\keywords{t-structure heart nilpotent kernel subquotient cofiber filtration}
+Let \(\mathcal C\) be a stable \(\infty\)-category with a \(t\)-structure. Write \(\HH_i(Z)=\tau_{\le 0}\tau_{\ge 0}(Z[-i])\) in the heart \(\mathcal C^\heartsuit\). Let
+\[
+             W\xrightarrow{x}W\longrightarrow V
+\]
+be a cofiber sequence in \(\mathcal C\). Fix \(i\in\Z\) and \(b\ge1\). If \(\HH_i(x)^b=0\), then \(\HH_i W\) has a filtration of \(b\) steps whose successive quotients are subquotients of \(\HH_{i+1}V\). In particular, \(\HH_{i+1}V=0\) implies \(\HH_iW=0\).
+
+Let \(\mathcal A\subseteq\mathcal C^\heartsuit\) be a Serre subcategory containing \(\HH_{i+1}V\). Then \(\HH_iW\in\mathcal A\). For any \(\lambda\colon\mathcal A^\simeq\to[0,\infty]\) vanishing at zero and additive on short exact sequences,
+\[
+             \lambda(\HH_i W)\le b\,\lambda(\HH_{i+1}V).
+\]
+
+\proof{proof}{Proof}
+Put \(u=\HH_i(x)\). The cofiber sequence induces an exact sequence in the heart
+\[
+  \HH_{i+1}V\longrightarrow\HH_iW\xrightarrow{u}\HH_iW .
+\]
+In particular \(\ker u\) is a quotient of \(\HH_{i+1}V\). The filtration \(F_j=\ker(u^j)\) satisfies \(F_0=0\) and \(F_b=\HH_iW\). For \(1\le j\le b\), the map \(u^{j-1}\) induces a monomorphism \(F_j/F_{j-1}\hookrightarrow\ker u\). This proves the filtration assertion. The inequality follows by additivity and nonnegativity.
+\endentry
+
+\entry{0ACY}{Lemma}{A Tor bound from two Koszul chain complexes}
+\uses{0NIL}
+\related{0TOR 0RSD}
+\keywords{acyclicity amplitude intersection nilpotent Koszul global dimension}
+Let \((R,\m)\) be a regular local ring of dimension \(n\). Let \(M,N\) be discrete \(R\)-modules, with no finiteness assumption. Suppose that for some \(b\ge1\)
+\[
+       \m^b\subseteq\operatorname{Ann}_R(M)+\operatorname{Ann}_R(N).
+\]
+Let \(\mathbf x,\mathbf y\) be sequences in \(\m\) of lengths \(d,e\), respectively. Suppose the Koszul chain complexes \(K(\mathbf x;M)\) and \(K(\mathbf y;N)\) have zero homology in positive degrees. Then
+\[
+               \Tor_i^R(M,N)=0\qquad(i>n-d-e).
+\]
+
+\proof{proof}{Proof}
+Suppose \(\Tor_i^R(M,N)\ne0\). Starting with \(M\Lot_R N\), adjoin the Koszul factors of \(\mathbf x,\mathbf y\) one at a time. At every stage the homology is annihilated by \(\m^b\), since scalar multiplication can be computed on either \(M\) or \(N\). By Lemma~\ref{0NIL}, each factor takes nonvanishing in degree \(j\) to nonvanishing in degree \(j+1\).
+
+Thus the object
+\[
+  K(\mathbf x,\mathbf y;M\Lot_R N)
+      \simeq K(\mathbf x;M)\Lot_R K(\mathbf y;N)
+\]
+has nonzero homology in degree \(i+d+e\). Both factors on the right are discrete. Since \(R\) has global dimension \(n\), it follows that \(i+d+e\le n\).
+\endentry
+
+\entry{0CON}{Proposition}{The lower bound from the two closed fibers}
+\uses{0BOX 0ASY}
+\related{0RPL 0TOR 0INT}
+\keywords{inequality residue field product length intersection lower bound}
+Let \((R,\m,k)\) be a complete regular local ring with \(k\) algebraically closed of characteristic \(p>0\). Let \(D,E\) be positive-dimensional domain quotients of \(R\) such that \(D\otimes_R E\) is Artinian. For the normalized lengths of Theorem~\ref{0LEN} and the joint length of Theorem~\ref{0BOX},
+\[
+  \Lambda_{D,E}(D^+\otimes_R E^+)\ge
+     \Lambda_D(D^+/\m_D D^+)\,\Lambda_E(E^+/\m_E E^+)\ge1 .
+\]
+
+\proof{proof}{Proof}
+The term of index zero in Theorem~\ref{0BOX} is the product length of
+\[
+        (D^+/\m_D D^+)\otimes_k(E^+/\m_E E^+).
+\]
+By the product formula in Theorem~\ref{0BOX} this term equals the product of the two closed-fiber lengths. All further terms are nonnegative. Each factor is at least one by Proposition~\ref{0ASY}.
+\endentry
+
+\entry{0TOR}{Corollary}{Vanishing of higher Tor}
+\uses{0KRG 0ACY}
+\related{0INT 0RPL 0STR 0CON 0ADC 0ZER}
+\keywords{actual vanishing Bhatt Hochster Huneke absolute integral closure Koszul regular}
+Let \(R\) be an excellent regular local ring of positive residue characteristic. Let \(D=R/\mathfrak p\) and \(E=R/\mathfrak q\) be domain quotients such that \(D\otimes_R E\) is Artinian. Choose absolute integral closures \(D^+\) and \(E^+\). Then
+\[
+   \Tor_i^R(D^+,E^+)=0\qquad(i>\dim R-\dim D-\dim E).
+\]
+In particular, if \(\dim D+\dim E=\dim R\), the canonical map
+\[
+               D^+\Lot_R E^+\longrightarrow D^+\otimes_R E^+
+\]
+is an equivalence.
+
+\proof{proof}{Proof}
+Lift systems of parameters of \(D\) and \(E\) to the maximal ideal of \(R\). The corresponding Koszul chain complexes on \(D^+\) and \(E^+\) have zero positive homology by Theorem~\ref{0KRG}. The annihilators of \(D^+\) and \(E^+\) over \(R\) are \(\mathfrak p\) and \(\mathfrak q\). Their sum contains a power of the maximal ideal since \(R/(\mathfrak p+\mathfrak q)\) is Artinian. Apply Lemma~\ref{0ACY}.
+\endentry
+
+\entry{0ADC}{Lemma}{Completion at the intersection}
+\uses{0KRG 0CMV 0CMP 0NIL}
+\related{0RPL 0TOR 0DIA 0MFT}
+\keywords{completion at maximal ideals p-adic absolute integral closure}
+Let \((R,\m,k)\) be a complete regular local ring with \(k\) algebraically closed of characteristic \(p>0\). Let \(F\) be a positive-dimensional domain quotient of \(R\). Let \(M\) be a discrete \(R\)-module such that \(\operatorname{Ann}_R(F)+\operatorname{Ann}_R(M)\) contains a power of \(\m\). For \(I=(p)\) or \(I=\m_F F^+\), the canonical map
+\[
+      F^+\Lot_R M\longrightarrow \widehat{F^+}_I\Lot_R M
+\]
+is an equivalence.
+
+\proof{proof}{Proof}
+Choose lifts \(\mathbf x\) in \(\m\) of a system of parameters of \(F\). Over \(F^+\) and over \(\widehat{F^+}_I\) the Koszul chain complexes on \(\mathbf x\) are discrete by Theorems~\ref{0KRG} and~\ref{0CMV}. Lemma~\ref{0CMP} identifies their ordinary quotients.
+
+Thus the cofiber of the displayed map becomes zero after adjoining the Koszul factors of \(\mathbf x\). At every stage the homology is a discrete \(F\)-module annihilated by \(\operatorname{Ann}_R(M)\). Each \(x_i\) acts nilpotently on homology, so successive applications of Lemma~\ref{0NIL} give the vanishing of the cofiber.
+\endentry
+
+\entry{0PAD}{Lemma}{Completion at a single element}
+\related{0CLS 0ADC 0PDI}
+\keywords{p completion invisible derived tensor support element}
+Let \(R\) be a commutative ring, \(p\in R\), and \(M,N\) discrete \(R\)-modules with \(p^a\in\operatorname{Ann}_R(M)+\operatorname{Ann}_R(N)\) for some \(a\ge1\). Assume that the \(p\)-power torsion of \(M\) is bounded. Then
+\[
+            M\Lot_R N\longrightarrow\widehat M_p\Lot_R N
+\]
+is an equivalence for the ordinary \(p\)-adic completion.
+
+\proof{proof}{Proof}
+Let \(T=M[p^\infty]\) and choose \(c\ge1\) with \(p^c T=0\). For \(j\ge c\) one has \(T\cap p^jM=0\), so passage to inverse limits gives
+\[
+            0\to T\to\widehat M_p\to\widehat{(M/T)}_p\to0 .
+\]
+Multiplication by \(p\) on \(M/T\) is injective. By cancellation in the inverse system of quotients this remains true on its completion, and reduction modulo \(p\) is unchanged. Thus the cofiber of the completion map on \(M/T\) has invertible \(p\)-action. The exact sequence identifies it with the cofiber for \(M\).
+
+The latter is defined over \(R/\operatorname{Ann}_R(M)\). After tensoring with \(N\) its homology is therefore killed by \(p^a\). Since \(p\) acts invertibly, this tensor product vanishes.
+\endentry

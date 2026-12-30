@@ -1,0 +1,254 @@
+\section{lengths}{Lengths on modules}
+
+\entry{0LNG}{Definition}{Lengths on abelian categories}
+\related{0LAM 0JNT 0PME 0MOB 0LYR 0CAT 0BND 0NOR 0LEN 0GSP}
+\keywords{measurement measure additive power torsion modules abelian category}
+Let \(\mathcal A\) be an abelian category admitting directed unions of subobjects. A \emph{length} on \(\mathcal A\) is a function \(\lambda\colon\mathcal A^\simeq\to[0,\infty]\) with the following properties.
+\begin{enumerate}
+\item \(\lambda(0)=0\).
+\item For every short exact sequence \(0\to M'\to M\to M''\to0\) in \(\mathcal A\),
+\(\lambda(M)=\lambda(M')+\lambda(M'')\).
+\item For every directed union \(M=\bigcup_i M_i\) in \(\mathcal A\), one has \(\lambda(M)=\sup_i\lambda(M_i)\).
+\end{enumerate}
+Here \(\mathcal A^\simeq\) is the space of objects of \(\mathcal A\).
+
+\para{Modules}
+For a ring \(A\) and an ideal \(I\subseteq A\), write \(\operatorname{Mod}(A)^\heartsuit\) for the abelian category of discrete left \(A\)-modules. We also use its full subcategory of discrete modules with \(I\)-power torsion. Here \(I\)-power torsion means \(M=\bigcup_{b\ge1}M[I^b]\), where \(M[I^b]=\{x\in M:I^bx=0\}\). The same convention applies to simultaneous torsion for several ideals.
+
+Write \(\ell_A\) for ordinary module length. A discrete module is finite if it is finitely generated. In the theory of lengths, \(\otimes\) denotes ordinary tensor product.
+\endentry
+
+\entry{0LYR}{Lemma}{Extending a length across a nilpotent ideal}
+\related{0LNG 0BND 0BOX 0SUP}
+\keywords{nilpotent thickening closed fiber filtration extension of lengths refinement}
+Let \(A\) be a commutative ring, \(I\subseteq A\) an ideal and \(I^b=0\) for some \(b\ge1\). Every length \(\lambda\) on discrete \(A/I\)-modules extends uniquely to a length on discrete \(A\)-modules. Its value on \(M\) is
+\begin{equation}\label{1LYR}
+        \sum_{i=0}^{b-1}\lambda(I^iM/I^{i+1}M).
+\end{equation}
+Any finite filtration of \(M\) with factors killed by \(I\) gives the same sum.
+
+\proof{proof}{Proof}
+Additivity forces the formula. Two such filtrations have refinements with the same factors in a different order. Refinement preserves the sum by additivity over \(A/I\).
+
+For \(N\subseteq M\), use the induced filtrations on \(N\) and \(M/N\). The exact sequences on the factors give additivity. For a directed union \(M=\bigcup_\alpha M_\alpha\), filter \(M_\alpha\) by the intersections \(M_\alpha\cap I^iM\). In each degree the factors increase to \(I^iM/I^{i+1}M\). Continuity of \(\lambda\) and finiteness of the filtration give continuity of the extension.
+\endentry
+
+\entry{0BND}{Lemma}{From bounded quotients to power torsion}
+\related{0LNG 0COL 0FLT 0EXI 0LEN}
+\keywords{union torsion two ideals bounded exponent}
+Let \(I\) be an ideal of a ring \(L\). For \(b\ge1\) let \(\lambda_b\) be a length on discrete \(L/I^b\)-modules. Assume that \(\lambda_{b+1}\) restricts to \(\lambda_b\) on discrete \(L/I^b\)-modules. There is a unique length on discrete \(I\)-power torsion \(L\)-modules restricting to every \(\lambda_b\). It is given by
+\begin{equation}\label{1BND}
+           \lambda(M)=\sup_b\lambda_b(M[I^b]),\qquad
+           M[I^b]=\{x\in M:I^bx=0\}.
+\end{equation}
+The same assertion holds for simultaneous torsion for two ideals \(I,J\), using \(L/(I^b+J^b)\).
+
+\proof{proof}{Proof}
+The bounded submodules exhaust each discrete module, so continuity forces the formula. Given a short exact sequence, intersect the first term with the bounded submodules of the middle term and take their images in the last term. The resulting systems exhaust all three terms. Additivity follows by taking directed suprema. For a directed union, intersection with \(M[I^b]\) commutes with that union, hence the formula is continuous. For two ideals use \(M[I^b]\cap M[J^b]\).
+\endentry
+
+\entry{0DET}{Lemma}{Determination by finite presentations}
+\related{0LNG 0COL 0PRD}
+Let \(A\) be a commutative ring. Let \(\lambda\) be a length on discrete \(A\)-modules with \(\lambda(A)<\infty\). The values of \(\lambda\) on finitely presented discrete \(A\)-modules determine it on all discrete \(A\)-modules.
+
+\proof{proof}{Proof}
+If \(M=A^r/K\), with \(r\) finite, continuity on the directed union of the finite submodules \(K'\subseteq K\) gives
+\[
+       \lambda(M)=r\lambda(A)-\lambda(K)
+                      =\inf_{K'}\lambda(A^r/K').
+\]
+For arbitrary \(M\), take the supremum over the finite submodules of \(M\).
+\endentry
+
+\entry{0CAT}{Definition}{Rings with length}
+\related{0LNG 0RNG 0COL}
+\keywords{RingLen morphisms}
+Let \((O,\m_O,k)\) be a Noetherian local ring.
+An object of \(\mathrm{RingLen}_O\) is a commutative \(O\)-algebra \(A\) annihilated by a power of \(\m_O\), equipped with a length \(\lambda\) on all discrete \(A\)-modules (Definition~\ref{0LNG}) with \(\lambda(A)<\infty\). A morphism \((A,\lambda)\to(B,\mu)\) is an \(O\)-algebra homomorphism such that
+\[
+      \mu(B\otimes_A M)=\lambda(M)
+\]
+for every discrete \(A\)-module \(M\). Composition is composition of ring homomorphisms.
+
+For an Artinian local \(O\)-algebra \(C\), the condition that \(C\) have residue field \(k\) means that \(O\to C\) induces an isomorphism on residue fields. In particular, \(\ell_O(M)=\ell_C(M)\) for every finite discrete \(C\)-module \(M\), by a composition series.
+\endentry
+
+\entry{0CRT}{Lemma}{When tensoring defines a length}
+\related{0CAT 0RNG 0COL}
+\keywords{additivity change of rings kernel zero}
+Let \((O,\m_O,k)\) be a Noetherian local ring. Let \((A,\lambda)\) be an object of \(\mathrm{RingLen}_O\) (Definition~\ref{0CAT}). Let \(A'\) be a commutative \(O\)-algebra killed by a power of \(\m_O\), let \(U\) be an \(O\)-linear discrete \((A,A')\)-bimodule with \(\lambda(U)<\infty\), and let \(c>0\).
+The function \(Z\mapsto c\lambda(U\otimes_{A'} Z)\) on discrete \(A'\)-modules is a length if and only if for every inclusion \(V'\subseteq V\) of finite discrete \(A'\)-modules,
+\[
+ \lambda\big(\ker(U\otimes_{A'}V'\longrightarrow U\otimes_{A'}V)\big)=0.
+\]
+
+\proof{proof}{Proof}
+For finite \(V\), the length \(\lambda(U\otimes_{A'} V)\) is finite. Necessity follows by additivity on the image and right exactness.
+
+For an arbitrary inclusion take the directed union of its finite subinclusions. Tensor product commutes with these colimits, and filtered colimits of discrete modules are exact. The kernel is the directed union of the images of the finite-stage kernels, hence has length zero. Right exactness now gives additivity. For a directed union, the images after tensoring exhaust the tensor product and have the lengths of their sources. This gives continuity.
+\endentry
+
+\entry{0COL}{Lemma}{Extension of lengths to directed colimits}
+\uses{0DET}
+\related{0NRM 0FLT 0DCL 0SPN 0RNG 0CRT 0BND 0CAT}
+\keywords{filtered direct limit colimits measure}
+Let \(A=\colim_i A_i\) be a directed colimit of commutative rings. For each \(i\) let \(\lambda_i\) be a length on discrete \(A_i\)-modules with \(\lambda_i(A_i)<\infty\). Suppose that for \(i\le j\) and every finite discrete \(A_i\)-module \(V\),
+\begin{equation}\label{1COL}
+                 \lambda_j(A_j\otimes_{A_i} V)=\lambda_i(V).
+\end{equation}
+Then there is a unique length \(\lambda\) on \(A\) with
+\(\lambda(A\otimes_{A_i}V)=\lambda_i(V)\) for every \(i\) and finite \(V\).
+
+\proof{proof}{Proof}
+For a finite discrete \(A\)-module \(W\), choose generators and let \(W_i\) be
+their \(A_i\)-span inside \(W\). Define
+\[
+                         \lambda(W)=\inf_i\lambda_i(W_i).
+\]
+The values decrease by \eqref{1COL}, since
+\(A_j\otimes_{A_i}W_i\to W_j\) is surjective.
+Two finite generating lists have the same span at all sufficiently large
+indices. For arbitrary \(W\) take the supremum over finite submodules.
+
+For finite \(U\subseteq W\), include generators of \(U\) in the list for
+\(W\), giving \(U_i\subseteq W_i\). Then
+\[
+     \lambda(W/U)=\inf_i\lambda_i(W_i/(W_i\cap U))
+                  =\inf_i\lambda_i(W_i/U_i).
+\]
+For the second equality one inequality follows from \(U_i\subseteq W_i\cap U\).
+For the other use \(W_i\cap U=\bigcup_{j\ge i}(W_i\cap U_j)\),
+continuity within \(W_i\), and the surjection
+\[
+        A_j\otimes_{A_i}\bigl(W_i/(W_i\cap U_j)\bigr)
+                \twoheadrightarrow W_j/U_j .
+\]
+Taking limits in the finite-stage exact sequences proves additivity.
+If \(U\) is arbitrary and \(W\) is finite, the formula with \(W_i\cap U\)
+gives \(\lambda(W/U)=\inf_{U'}\lambda(W/U')\) over finite \(U'\subseteq U\)
+by interchanging the two infima. This proves additivity for finite \(W\).
+In general, apply this case to the finite submodules of \(W\) and their
+intersections with \(U\), and take the directed supremum. Continuity on
+directed unions follows from the definition.
+
+For finite \(V\) over \(A_i\) put \(V_j=A_j\otimes_{A_i}V\).
+The kernel of \(V_j\to V_l\) for \(l\ge j\) has length zero, since
+the quotient by this kernel still extends to \(V_l\) and
+\eqref{1COL} applies to both modules. These kernels exhaust the
+kernel of \(V_j\to A\otimes_{A_i}V\). Hence the spans of the original
+generators all have the required length from stage \(i\) on.
+
+Every finite presentation over \(A\) descends to some \(A_i\). The value on the presented module is therefore prescribed. Apply Lemma~\ref{0DET}.
+\endentry
+
+\entry{0FLT}{Proposition}{Normalized length along flat local maps}
+\uses{0COL 0BND}
+\related{0LNG 0GAM 0SCL 0DCL}
+\keywords{Cauchy completions Hexagon Faltings flat local directed system tower normalized length finite flat closed fiber Artinian}
+Let \((R_i,\m_i)\) be a directed system of commutative local rings with initial term \(R_0\) and flat local transition maps. Assume that \(\m_0\) is finitely generated and that each closed fiber \(R_i/\m_0 R_i\) is Artinian. Put
+\[
+       R_\infty=\colim_i R_i,\qquad d_i=\ell_{R_i}(R_i/\m_0 R_i).
+\]
+There is a unique length \(\lambda\) on the \(\m_0\)-power torsion objects of \(\operatorname{Mod}(R_\infty)^\heartsuit\) such that
+\[
+       \lambda(R_\infty\otimes_{R_i} M)=\frac{\ell_{R_i}(M)}{d_i}
+\]
+for every \(i\) and every discrete \(\m_i\)-power torsion \(R_i\)-module \(M\).
+
+\proof{proof}{Proof}
+We follow the calculation for finite flat local towers in \cite[Proposition~8.1]{CauchyLength}. For \(i\leq j\) and \(M\) of finite length, flatness and a composition series give
+\[
+     \ell_{R_j}(R_j\otimes_{R_i}M)
+          =\ell_{R_j}(R_j/\m_i R_j)\,\ell_{R_i}(M).
+\]
+Taking \(M=R_i/\m_0 R_i\) gives \(d_j=\ell_{R_j}(R_j/\m_i R_j)d_i\). Thus division by \(d_i\) makes the lengths compatible with extension of scalars.
+
+Fix \(b\geq 1\). Each \(R_i/\m_0^b R_i\) is Artinian since the successive quotients for the powers of \(\m_0\) are finite discrete modules over the closed fiber. Lemma~\ref{0COL} over \(R_0/\m_0^b\) gives the unique length on discrete \(R_\infty/\m_0^bR_\infty\)-modules with the prescribed values on extensions of finite discrete modules. Uniqueness gives compatibility in \(b\), so Lemma~\ref{0BND} gives the length on discrete power torsion modules.
+
+Every discrete \(\m_i\)-power torsion module is a directed union of finite-length submodules, since each finitely generated submodule is killed by a power of \(\m_0\). Flatness of \(R_\infty\) over \(R_i\) and continuity give the formula for arbitrary \(M\) in the statement.
+\endentry
+
+\entry{0NRM}{Lemma}{Dividing lengths by the degree}
+\uses{0COL}
+\related{0SIM 0FUB 0SML 0FLT 0LNG}
+\keywords{normalized restriction scalar small error finite free transition colength}
+Let \(B\) be a commutative ring with a length \(\eta\) on discrete \(B\)-modules such that \(\eta(B)=1\). Let \(S=\colim_i S_i\) be a directed colimit of commutative \(B\)-algebras with initial term \(S_0=B\). Choose positive integers \(r_i\) with \(r_0=1\) and \(r_i\mid r_j\) for \(i\le j\).
+
+Suppose that for every \(i\le j\) and \(\epsilon>0\) there are \(S_i\)-linear maps
+\[
+                S_i^{\oplus r_j/r_i}\longrightarrow S_j
+                   \longrightarrow S_i^{\oplus r_j/r_i}
+\]
+whose two composites are multiplication by some \(u\in B\) with \(\eta(B/uB)<\epsilon\). It suffices to check this on transitions generating the system under composition.
+
+There is a unique length \(\nu\) on discrete \(S\)-modules such that for every discrete \(S_i\)-module \(M\),
+\[
+          \nu(S\otimes_{S_i} M)=\frac{\eta(M|_B)}{r_i}.
+\]
+Here \(M|_B\) denotes restriction of scalars. In particular \(\nu(S)=1\).
+
+\proof{proof}{Proof}
+Fix a transition admitting the two maps for every \(\epsilon>0\). Tensor them with \(M\) over \(S_i\). Write \(Y=M^{\oplus r_j/r_i}\) and \(Z=S_j\otimes_{S_i}M\), viewed as discrete \(B\)-modules. For any submodule \(W\subseteq Y\) generated over \(B\) by \(n\) elements, \(uW\) is a subquotient of \(Z\), and \(W/uW\) is a quotient of \((B/uB)^n\). Thus
+\[
+                    \eta(W)\le\eta(Z)+n\epsilon.
+\]
+Let \(\epsilon\) tend to zero with \(W\) fixed, then take the supremum over \(W\). This gives \(\eta(Y)\le\eta(Z)\). Interchanging \(Y,Z\) gives equality.
+
+The lengths \(\eta(-|_B)/r_i\) therefore agree under extension of scalars, first for the given transitions and then for their composites. Taking \(M=B\) at the initial stage shows that each assigns value one to its ring. Apply Lemma~\ref{0COL} and pass to directed unions of finite discrete modules.
+\endentry
+
+\entry{0CLM}{Corollary}{Directed colimits of rings with length}
+\uses{0COL 0CRT}
+\related{0CAT 0RNG}
+Let \((O,\m_O,k)\) be a Noetherian local ring. Let \((A_i,\lambda_i)\) be a directed system in \(\mathrm{RingLen}_O\). Then its colimit exists, and the underlying \(O\)-algebra is \(\colim_i A_i\).
+
+\proof{proof}{Proof}
+Write \(A=\colim_i A_i\). A power of \(\m_O\) killing one \(A_i\) kills \(A\). Give \(A\) the length \(\lambda\) of Lemma~\ref{0COL}. For a fixed \(i\) the functions \(V\mapsto\lambda(A\otimes_{A_i}V)\) and \(\lambda_i(V)\) agree on finite discrete modules. Lemma~\ref{0CRT} implies that the former is a length, since additivity on finite discrete modules forces its kernels on finite inclusions to have zero length. Directed unions give agreement on all discrete modules.
+
+Let \((A_i,\lambda_i)\to(B,\mu)\) be a compatible family. For every finitely presented discrete \(A\)-module \(M\), descent of a presentation gives \(\mu(B\otimes_A M)=\lambda(M)\). If \(M=A^r/K\) with \(r\) finite, the kernels of \(B^r\to B\otimes_A(A^r/K')\), for finite \(K'\subseteq K\), have union the kernel of \(B^r\to B\otimes_A M\). Taking the infimum proves the same equality for finite \(M\). Apply Lemma~\ref{0CRT} again and pass to directed unions. Hence the unique induced homomorphism \(A\to B\) is a morphism of rings with length.
+\endentry
+
+\entry{0RNG}{Definition}{The subcategory generated by ordinary length}
+\uses{0CLM}
+\related{0CAT 0CRT 0APP 0PRD}
+\keywords{RingLen script L sieve monotone class construction pullback operation}
+Let \((O,\m_O,k)\) be a Noetherian local ring. In the category \(\mathrm{RingLen}_O\) of Definition~\ref{0CAT}, let \(\mathscr L\) be the intersection of all full subcategories satisfying the following three conditions.
+\begin{enumerate}
+\item If \(A\) is a commutative \(O\)-algebra of finite \(O\)-length and \(c>0\), then \((A,c\ell_O)\) belongs to the subcategory.
+\item Suppose \((A,\lambda)\) belongs to the subcategory. Let \(A'\) be a commutative \(O\)-algebra killed by a power of \(\m_O\), let \(U\) be an \(O\)-linear discrete \((A,A')\)-bimodule with \(\lambda(U)<\infty\), and let \(c>0\). If
+\begin{equation}\label{1RNG}
+                    \lambda'(Z)=c\,\lambda(U\otimes_{A'} Z)
+\end{equation}
+defines a length on discrete \(A'\)-modules, then \((A',\lambda')\) belongs to the subcategory.
+\item The subcategory is closed under directed colimits in \(\mathrm{RingLen}_O\) (Corollary~\ref{0CLM}).
+\end{enumerate}
+\endentry
+
+\entry{0BCH}{Lemma}{Changing the local ring for a length}
+\uses{0RNG 0CLM}
+\related{0EXI 0PNT 0BOX 0PRD}
+\keywords{change of base restriction of scalars residue field finite length product relative}
+Let \(O\to R\) be a local map of Noetherian local rings inducing an isomorphism on residue fields. Let \(A\) be a commutative \(R\)-algebra killed by \(\m_R^b\) for some \(b\ge1\), with a length \(\lambda\) on its discrete modules, finite on \(A\). For the classes of Definition~\ref{0RNG},
+\[
+             (A,\lambda)\in\mathscr L_R
+             \quad\Longleftrightarrow\quad
+             (A,\lambda)\in\mathscr L_O .
+\]
+
+\proof{proof}{Proof}
+Restriction to \(O\) preserves ordinary length by composition series, preserves the bimodule formula, and preserves directed colimits by Corollary~\ref{0CLM}. This proves the forward implication.
+
+For the converse put \(S=R/\m_R^b\), of finite \(O\)-length. For every \((B,\mu)\in\mathscr L_O\) give \(B\otimes_O S\) the \(R\)-action through \(S\), and measure its discrete modules by \(\mu\) after restriction to \(B\). This length is finite on the ring since \(S\) is finite over \(O\). The resulting pair belongs to \(\mathscr L_R\). Indeed, the three clauses of Definition~\ref{0RNG} apply as follows.
+\begin{enumerate}
+\item If \(B\) has finite \(O\)-length, so does \(B\otimes_O S\). On its discrete modules ordinary \(O\)-length equals ordinary \(R\)-length.
+\item For a change by a discrete bimodule \(U\) from \(B\) to \(B'\), use \(U\otimes_O S\). It has finite length after restriction to \(B\), and for a discrete \(B'\otimes_O S\)-module \(Z\),
+\[
+       (U\otimes_O S)\otimes_{B'\otimes_O S} Z
+                  \simeq U\otimes_{B'} Z .
+\]
+Thus the same length formula holds.
+\item For a directed system, tensoring with \(S\) commutes with the colimit of rings. The displayed identity with \(U\) a later ring shows that extension preserves the restricted lengths, also for the maps to the colimit. Apply Corollary~\ref{0CLM}.
+\end{enumerate}
+
+Apply this assertion to \(B=A\). The \(S\)-action gives a quotient \(A\otimes_O S\to A\). Restriction to discrete \(A\)-modules gives back \(\lambda\) and is clause \textup{(ii)} with discrete bimodule \(A\).
+\endentry

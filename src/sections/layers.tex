@@ -1,0 +1,123 @@
+\section{layers}{The p-adic filtration}
+
+\entry{0FIL}{Definition}{The polynomial of the intersection}
+\related{0LAR 0EXM 0POL}
+\keywords{p-adic filtration polynomial}
+Let \((R,\m,k)\) be a complete regular local ring with \(k\) algebraically closed of characteristic \(p>0\). Let \(D=R/\mathfrak p\) and \(E=R/\mathfrak q\) be positive-dimensional domain quotients of \(R\). Suppose \(D\otimes_R E\) is Artinian. Assume \(\dim D+\dim E=\dim R\). Set \(C=D\otimes_R E\). The discrete \(C\)-module \(D^+\otimes_R E^+\) is killed by a power of \(p\), since \(C\) is Artinian local of residue characteristic \(p\). For a discrete \(R\)-module \(M\), write \(\operatorname{gr}^j_{(p)}M=p^jM/p^{j+1}M\). For the joint length \(\Lambda_{D,E}\) of Theorem~\ref{0BOX}, put
+\[
+          P_{D,E}(z)=\sum_{j\ge0}
+                   \Lambda_{D,E}(\operatorname{gr}^j_{(p)}(D^+\otimes_R E^+))\,z^j .
+\]
+\endentry
+
+\entry{0LAR}{Corollary}{The value of the polynomial at one}
+\uses{0INT}
+\related{0FIL 0POL 0EXM}
+Let \((R,\m,k)\) be a complete regular local ring with \(k\) algebraically closed of characteristic \(p>0\). Let \(D=R/\mathfrak p\) and \(E=R/\mathfrak q\) be positive-dimensional domain quotients of \(R\). Suppose \(D\otimes_R E\) is Artinian. Assume \(\dim D+\dim E=\dim R\). For the polynomial \(P_{D,E}\) of Definition~\ref{0FIL}, one has \(P_{D,E}(1)=\chi_R(D,E)\).
+
+\proof{proof}{Proof}
+Additivity on the finite \(p\)-adic filtration of \(D^+\otimes_R E^+\) gives
+\[
+    P_{D,E}(1)=\sum_{j\ge0}\Lambda_{D,E}(\operatorname{gr}^j_{(p)}(D^+\otimes_R E^+))
+               =\Lambda_{D,E}(D^+\otimes_R E^+).
+\]
+Apply Theorem~\ref{0INT}.
+\endentry
+
+\entry{0POL}{Corollary}{The coefficients from the product of two functions}
+\uses{0PNT 0BAL 0LEN}
+\related{0FIL 0FIN 0CST 0RPR}
+\keywords{polynomial p-adic coefficients cone}
+Let \((R,\m,k)\) be a complete regular local ring with \(k\) algebraically closed of characteristic \(p>0\). Let \(D,E\) be positive-dimensional domain quotients with \(D\otimes_R E\) Artinian and \(\dim D+\dim E=\dim R\). Choose \(b\ge1\) with \(\m^b(D\otimes_R E)=0\). For \(j\ge0\) put
+\[
+        a_j=(h_D\star h_E)\big(R/(\m^b,p^j)\big),
+\]
+using the two functions of Proposition~\ref{0PNT}. The coefficient of \(z^j\) in the polynomial of Definition~\ref{0FIL} is \(a_{j+1}-a_j\). It is independent of \(b\), the parameter towers and the algebraic closures.
+
+\proof{proof}{Proof}
+Since \(\m^b\) kills \(D^+\otimes_R E^+\), Proposition~\ref{0BAL} gives
+\[
+ a_j=\Lambda_{D,E}\big((D^+\otimes_R E^+)\otimes_R R/p^jR\big).
+\]
+The kernel of reduction from level \(j+1\) to level \(j\) is \(\operatorname{gr}^j_{(p)}(D^+\otimes_R E^+)\). Apply additivity. By Theorem~\ref{0LEN}, \(h_F(V)\) is the infimum in Definition~\ref{0CST} evaluated on \(F\otimes_R V\). Thus the two functions involve only finite extensions.
+\endentry
+
+\entry{0REG}{Lemma}{The regular cover calculation}
+\uses{0AUT 0SPL}
+\related{0CST 0EXM}
+Let \(F\) be a complete Noetherian local domain of positive dimension with algebraically closed residue field \(k\) of characteristic \(p>0\). Use \(h_F\) of Definition~\ref{0CST}. Suppose \(F\) has a module-finite extension \(F\subset S\) with \(S\) a regular local
+domain. Then for every finite-length discrete \(F\)-module \(M\),
+\[
+                         h_F(M)=\frac{\ell_S(S\otimes_F M)}{[S:F]} .
+\]
+
+\proof{proof}{Proof}
+In mixed characteristic see \cite[eq.~(24)]{DY}. Identify \(S^+=F^+\). Corollary~\ref{0AUT} gives
+\(\Lambda_S=[S:F]\Lambda_F\), and Corollary~\ref{0SPL} computes
+\(h_S\) on finite-length discrete modules. Hence
+\[
+    [S:F]h_F(M)=\Lambda_S(S^+\otimes_F M)
+             =h_S(S\otimes_F M)=\ell_S(S\otimes_F M).
+\]
+\endentry
+
+\entry{0EXM}{Example}{A family with fixed derived intersection}
+\uses{0REG 0POL 0RPR 0SPL 0LAR}
+\related{0FIL 0ADD}
+\keywords{u^n-pt hypersurface regular cover example}
+Let \(k\) be an algebraically closed field of characteristic \(p>0\). Put \(O=W(k)\). Let \(R=O[[t,u]]\). For each integer \(n\ge2\) set \(D_n=R/(u^n-pt)\) and \(E=R/(u,t-p)\). For the polynomial of Definition~\ref{0FIL} one has
+\[
+  D_n\Lot_R E\simeq O/p^2,\qquad
+  P_{D_n,E}(z)=2-\frac1n+\frac zn .
+\]
+The equivalence is one of derived \(R\)-algebras. In particular the derived \(R\)-algebra \(D_n\Lot_R E\) does not determine \(P_{D_n,E}\).
+
+\proof{proof}{Proof}
+For the surface \(D_n\) see \cite[\S7, eq.~(25)]{DY}. The polynomial \(u^n-pt\) is Eisenstein at \(p\) over \(O[[t]]_{(p)}\).
+Thus \(D_n\) is a domain, finite free of rank \(n\) over \(O[[t]]\).
+On \(E\simeq O\) its defining equation restricts to \(-p^2\), so
+the natural map
+\[
+                  D_n\Lot_R E\longrightarrow O/p^2
+\]
+is an equivalence of derived \(R\)-algebras for every \(n\).
+
+Set \(S=(O[v]/(v^n-p))[[w]]\) and map \(t\mapsto w^n,\ u\mapsto vw\).
+The coefficient ring of \(S\) is a discrete valuation ring with uniformizer \(v\).
+The resulting map \(D_n\to S\) is injective since it is so on \(O[[t]]\)
+and \(D_n\) is a finite domain over that ring. The ring \(S\) is regular
+and finite of rank \(n^2\) over \(O[[t]]\), so \([S:D_n]=n\).
+By Lemma~\ref{0REG},
+\[
+ h_{D_n}(k)=\frac1n\ell_S\bigl(S/(v^n,w^n,vw)\bigr)=2-\frac1n .
+\]
+Indeed the classes of \(1,v,\ldots,v^{n-1},w,\ldots,w^{n-1}\)
+form a basis over \(k\).
+
+Since \(E\) is regular, Corollary~\ref{0SPL} gives \(h_E=f_E\) on finite-length discrete \(R\)-modules. For \(b\ge2\),
+\[
+ (h_{D_n}\star f_E)(R/(\m_R^b,p))=h_{D_n}(k)
+\]
+by Proposition~\ref{0RPR}, since \(E/pE=k\). This is the constant coefficient by Corollary~\ref{0POL}.
+By Corollary~\ref{0LAR} the sum of the coefficients is \(\ell_O(O/p^2)=2\), and there are no terms of degree \(>1\) since \(p^2(D_n\otimes_R E)=0\).
+\endentry
+
+\entry{0ADD}{Remark}{Additivity before and after base change}
+\uses{0EXM 0RPR 0FIN}
+\related{0CST 0LEN}
+\keywords{nonadditive h_F}
+Let \(k\) be an algebraically closed field of characteristic \(p>0\). Put \(O=W(k)\). Put \(R=O[[t,u]]\), \(D_n=R/(u^n-pt)\) for \(n\ge2\), \(E=R/(u,t-p)\), and \(C=D_n\otimes_R E=O/p^2\). The function \(h_{D_n}\) of Definition~\ref{0CST} is not additive on finite-length discrete modules. Indeed \(C\) has a filtration with two factors \(k\), whereas
+\[
+             h_{D_n}(C)=2 < 2h_{D_n}(k)=4-2/n.
+\]
+Indeed \(h_E=f_E\) and, for \(b\ge2\), \(D_n\otimes_R(E/\m_R^b E)=C\). Thus \(h_{D_n}(C)=|h_{D_n}\star f_E|=2\) by Proposition~\ref{0RPR}, Theorem~\ref{0FIN} and Example~\ref{0EXM}.
+More precisely, tensor the exact sequence
+\(0\to k\xrightarrow{\,1\mapsto p\,}C\to k\to0\) over \(D_n\)
+with \(D_n^+\). If \(K\) is the kernel of the resulting map
+\(D_n^+\otimes_{D_n}k\longrightarrow D_n^+\otimes_{D_n}C\),
+additivity gives
+\[
+                   \Lambda_{D_n}(K)=2h_{D_n}(k)-h_{D_n}(C)
+                                      =2-\frac2n .
+\]
+\endentry

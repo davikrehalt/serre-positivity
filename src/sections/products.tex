@@ -1,0 +1,440 @@
+\section{products}{Products of lengths}
+
+\entry{0FNC}{Definition}{Convergence on finite-length modules}
+\related{0CNE 0RPR 0RAT 0PAR}
+Let \((R,\m,k)\) be a Noetherian local ring. Consider real functions \(f\) on the space of finite-length discrete \(R\)-modules, vanishing at zero. For \(b\ge1\) put
+\[
+        \norm{f}_b=\sup_{\substack{V\ne 0\\ \m^b V=0}}
+                      \frac{|f(V)|}{\ell_R(V)} .
+\]
+Use the vector space of functions for which each of these seminorms is finite, with the topology they define. It is complete. Indeed, after division by \(\ell_R(V)\) on nonzero discrete modules, a Cauchy family converges uniformly for each fixed \(b\), and the limits agree on overlaps.
+
+If \(R\) is Artinian the seminorms stabilize at the norm \(\norm f\) given by the supremum over all nonzero finite discrete modules.
+\endentry
+
+\entry{0CNE}{Definition}{The cone of tensor product functions}
+\related{0FNC 0RPR 0SCM 0PNT 0FIN 0PAR 0DUA}
+\keywords{P_R P_C real cone discrete modules continuous points tensor profile rank}
+Let \((R,\m,k)\) be a Noetherian local ring. Every finite discrete \(R\)-module \(M\) gives a function on finite-length discrete \(R\)-modules
+\[
+                   f_M(V)=\ell_R(M\otimes_R V).
+\]
+Write \(\mathcal P_R\) for the closure of the cone of finite nonnegative real linear combinations of these functions in the topology of Definition~\ref{0FNC}. Thus approximation is uniform after division by \(\ell_R(V)\) on discrete modules killed by any fixed power of \(\m\).
+
+A surjection \(R^r\to M\) gives \(f_M(V)\le r\ell_R(V)\). Direct sum of discrete modules gives addition of functions.
+\endentry
+
+\entry{0RPR}{Proposition}{Tensor product on the cone over a local ring}
+\uses{0FNC 0CNE}
+\related{0PNT 0SCM 0FIN 0BAL 0PAR 0ECN}
+\keywords{multiplication star degree mass pi zero ordinary tensor product over R semiring}
+Let \((R,\m,k)\) be a Noetherian local ring. The cone \(\mathcal P_R\) of Definition~\ref{0CNE} has a unique continuous biadditive product satisfying
+\begin{equation}\label{1STR}
+                 f_M\star f_N=f_{M\otimes_R N}
+\end{equation}
+for finite discrete \(R\)-modules \(M,N\). It is commutative and associative with unit \(f_R\). For \(f,g\in\mathcal P_R\) and \(V\) of finite length,
+\[
+ \begin{aligned}
+ (f\star f_M)(V)&=f(M\otimes_R V),\\
+ (f\star g)(k)&=f(k)g(k).
+ \end{aligned}
+\]
+Set \(\lvert f\rvert=\sup_{b\ge1} f(R/\m^b)\). Then
+\[
+          |f_M|=\ell_R(M),\qquad |f\star g|\ge f(k)g(k).
+\]
+
+\proof{proof}{Proof}
+On finite nonnegative combinations the first evaluation formula gives independence of the expression for \(f\). Symmetry gives independence in the other variable. If \(\m^bV=0\), then \(\m^b(M\otimes_R V)=0\). Consequently
+\[
+ \begin{aligned}
+ \norm{f\star g-f'\star g'}_b
+ &\le \norm{f-f'}_b\norm{g}_b\\
+ &\quad+\norm{f'}_b\norm{g-g'}_b .
+ \end{aligned}
+\]
+Indeed the error from changing \(f\) at \(V\) is at most \(\norm{f-f'}_b\,g(V)\). Interchange the variables for the other error. Completeness gives the continuous extension. Continuous additive maps of real cones preserve nonnegative real multiples by rational approximation. The identities on generators therefore give uniqueness and the stated identities throughout the cone.
+
+For a finite discrete module \(M\), the lengths of \(M/\m^b M\) increase to \(\ell_R(M)\). If they stabilize, Nakayama's lemma gives \(\m^bM=0\) for some \(b\). Taking \(b=1\) in the supremum for \(f\star g\) gives the inequality.
+\endentry
+
+\entry{0PBC}{Lemma}{Change of rings for the cone}
+\uses{0RPR 0FNC}
+\related{0CNE 0BAL 0HSM}
+\keywords{semiring functor finite residue field degree scalar extension}
+Let \(u\colon A\to B\) be a local homomorphism of Noetherian local rings inducing a finite residue field extension of degree \(r\). The formula
+\[
+              (u_! f)(V)=\frac{1}{r}f(V|_A)
+\]
+for finite-length discrete \(B\)-modules \(V\) gives a continuous homomorphism of semirings \(\mathcal P_A\to\mathcal P_B\). It takes \(f_M\) to \(f_{B\otimes_A M}\) and is compatible with composition.
+
+\proof{proof}{Proof}
+A composition series gives \(\ell_A(V)=r\ell_B(V)\). If \(\m_B^b V=0\), then \(\m_A^b V=0\). Thus the map is a contraction for each seminorm of Definition~\ref{0FNC}. The formula on generators follows by associativity of tensor product. It preserves the unit and products by Proposition~\ref{0RPR}, first on generators and then by continuity. Residue degrees multiply in towers.
+\endentry
+
+\entry{0ECN}{Remark}{Euler characteristic and the topology of the cone}
+\related{0TRP 0CIF 0RPR 0SCM 0FIN}
+\keywords{noncontinuous Euler characteristic limitation counterexample}
+Let \(R=k[[x,y]]\) for a field \(k\), \(D=R/(x)\), \(E=R/(y)\). In the cone of Definition~\ref{0CNE},
+\[
+                f_{D/y^jD}\longrightarrow f_D .
+\]
+Indeed the functions agree on discrete modules killed by \(\m_R^b\) as soon as \(j\ge b\). But resolving \(E\) by multiplication by \(y\) gives
+\[
+     \chi_R(D/y^jD,E)=0,\qquad \chi_R(D,E)=1.
+\]
+On \(D/y^jD\) the kernel and cokernel of \(y\) both have length one. On \(D\) the kernel is zero. Thus even with one factor fixed, the ordinary Euler characteristic on finite discrete modules cannot extend continuously to this cone.
+\endentry
+
+\entry{0DUA}{Example}{Tensor products over the dual numbers}
+\related{0CNE 0PAR}
+Let \(k\) be a field and \(C=k[\epsilon]/(\epsilon^2)\). Then
+\[
+   \ell_C(C)=\ell_C(k^{\oplus2})=2,\qquad
+   f_C(C)=2,\qquad f_{k^{\oplus2}}(k^{\oplus2})=4 .
+\]
+In particular the two ordinary lengths of finite discrete \(C\)-modules do not determine the length of their tensor product.
+\endentry
+
+\entry{0PAR}{Lemma}{Pairing on an Artinian local ring}
+\uses{0RPR}
+\related{0CNE 0BAL 0PRD 0FIN}
+\keywords{biadditive norm evaluation}
+Let \(C\) be an Artinian local ring with residue field \(k\). Let \(f_V,\PC\) be as in Definition~\ref{0CNE}. On the cone \(\PC\)
+there is a unique continuous biadditive pairing such that
+\(\pair{f_V}{f_W}=\ell_C(V\otimes_C W)\). It is given by \(\pair{f}{g}=(f\star g)(C)\). For \(f,g\in\PC\),
+\[
+       \pair{f}{f_V}=f(V),\qquad
+       \norm{f}=f(k),\qquad
+       \pair{f}{g}\ge f(k)g(k).
+\]
+
+\proof{proof}{Proof}
+Proposition~\ref{0RPR} gives the pairing and both evaluation identities. Its values on the generators determine it by continuity. The
+surjection \(C^{\oplus f_V(k)}\twoheadrightarrow V\) gives
+\(f_V(M)\le f_V(k)\ell_C(M)\). Reduction modulo \(\m_C\) gives
+\(\ell_C(V\otimes_C W)\ge f_V(k)f_W(k)\). Both inequalities pass to
+nonnegative combinations and limits.
+\endentry
+
+\entry{0RAT}{Lemma}{Approximation by a single module}
+\related{0FIN 0FNC 0CNE}
+Let \(C\) be an Artinian local ring. Let \(\PC\) be the closed cone of Definition~\ref{0CNE}. For every \(f\in\PC\) and \(\epsilon>0\), there exist a finite discrete \(C\)-module \(V\) and a positive integer \(r\) such that
+\[
+   |f(M)-\ell_C(V\otimes_C M)/r|\le\epsilon\ell_C(M)
+\]
+for every finite discrete \(C\)-module \(M\).
+
+\proof{proof}{Proof}
+Choose a finite sum \(\sum_i a_i f_{V_i}\) with \(a_i\ge0\) at distance less than \(\epsilon/2\) from \(f\). Choose nonnegative rationals \(n_i/r\) with common denominator such that
+\(\sum_i |a_i-n_i/r|\cdot\norm{f_{V_i}}<\epsilon/2\).
+Take \(V=\bigoplus_i V_i^{\oplus n_i}\). Then \(f_V=\sum_i n_i f_{V_i}\).
+\endentry
+
+\entry{0APR}{Definition}{Tensor product functions for a length}
+\related{0RNG 0APP 0EST 0CNE}
+Let \((O,\m_O,k)\) be a Noetherian local ring. Let \((A,\lambda)\) be an object of \(\mathrm{RingLen}_O\) (Definition~\ref{0CAT}). Let \(C\) be an Artinian local \(O\)-algebra with residue field \(k\). Let \(X\) be a discrete \(A\otimes_O C\)-module with \(\lambda(X)<\infty\). For a finite discrete \(C\)-module \(M\), put
+\[
+      f_X^\lambda(M)=\lambda(X\otimes_C M).
+\]
+A composition series of \(M\) gives \(0\le f_X^\lambda(M)\le\lambda(X)\ell_C(M)\). In particular \(f_X^\lambda\) belongs to the normed space of Definition~\ref{0FNC}.
+\endentry
+
+\entry{0EST}{Lemma}{Approximation by a finite presentation}
+\related{0CNE 0APR}
+\keywords{error embedding dimension norm}
+Let \((O,\m_O,k)\) be a Noetherian local ring. Let \((A,\lambda)\) be an object of \(\mathrm{RingLen}_O\) (Definition~\ref{0CAT}). Let \(C\) be an Artinian local \(O\)-algebra with residue field \(k\). Let \(X\) be a discrete \(A\otimes_O C\)-module with \(\lambda(X)<\infty\). Use \(f_X^\lambda\) as in Definition~\ref{0APR}. For every \(\delta>0\) there is a map \(Z\to X\) of discrete \(A\otimes_O C\)-modules
+with \(Z\) finitely presented and kernel and cokernel of \(\lambda\)-length
+at most \(\delta\) each. For every such map,
+\begin{equation}\label{1EST}
+        \norm{f_Z^\lambda-f_X^\lambda}\le (2+\edim C)\delta ,
+        \qquad \edim C=\dim_k(\m_C/\m_C^2).
+\end{equation}
+
+\proof{proof}{Proof}
+Choose a finite submodule \(X'\subset X\) with \(\lambda(X/X')\le\delta\).
+Map a finite free discrete \(A\otimes_O C\)-module onto \(X'\).
+Its kernel has finite \(\lambda\)-length since \(C\) is finite over \(O\).
+Choose a finite submodule of the kernel with quotient of length at most
+\(\delta\), and divide the free discrete module by this submodule.
+
+Let \(K,Q\) be the kernel and cokernel of \(Z\to X\). Factoring through
+the image bounds the absolute difference at \(M\) by the sum of the
+lengths of
+\[
+           K\otimes_C M,\qquad Q\otimes_C M,\qquad \Tor_1^C(Q,M).
+\]
+The first two are bounded by \(\delta\ell_C(M)\) each. For the last,
+use a composition series of \(M\) and the long exact sequence of Tor.
+The minimal free resolution of \(k\) exhibits \(\Tor_1^C(Q,k)\) as a
+subquotient of \((\edim C)\) copies of \(Q\).
+\endentry
+
+\entry{0APP}{Proposition}{Approximation by finite modules}
+\uses{0EST 0COL 0RNG}
+\related{0CNE 0APR 0BAL}
+\keywords{finite approximation approximation property}
+Let \((O,\m_O,k)\) be a Noetherian local ring. Let \(C\) be an Artinian local \(O\)-algebra with residue field \(k\). Let \((A,\lambda)\) belong to \(\mathscr L\) (Definition~\ref{0RNG}). For every discrete \(A\otimes_O C\)-module \(X\) with \(\lambda(X)<\infty\), the function \(f_X^\lambda\) of Definition~\ref{0APR} belongs to the cone \(\PC\) of Definition~\ref{0CNE}.
+
+\proof{proof}{Proof}
+For a multiple of ordinary length, \(X\) itself is finite over \(C\).
+For the change of rings in Definition~\ref{0RNG}, associativity gives
+\(f_X^{\lambda'}=c f_{U\otimes_{A'}X}^\lambda\).
+For a directed colimit, first take \(X\) finitely presented over
+\(A\otimes_O C\). Descend its presentation to a discrete \(A_i\otimes_O C\)-module
+\(X_i\). For every finite discrete \(C\)-module \(M\), the discrete \(A_i\)-module
+\(X_i\otimes_C M\) is finite. Thus
+\[
+      \lambda(X\otimes_C M)=
+      \lambda_i(X_i\otimes_C M)\qquad\text{for all } M .
+\]
+One index works for all \(M\). Lemma~\ref{0EST} and closedness
+of \(\PC\) now give the assertion for arbitrary \(X\).
+\endentry
+
+\entry{0EXT}{Lemma}{Extending the product formula}
+\uses{0EST 0PAR 0APP}
+\related{0PRD 0RNG}
+\keywords{Tor bounds finite approximation}
+Let \((O,\m_O,k)\) be a Noetherian local ring. Let \((A,\lambda),(B,\mu)\) belong to the full subcategory \(\mathscr L\) of Definition~\ref{0RNG}. Let \(\nu\) be a length on discrete \(A\otimes_O B\)-modules finite on the ring. Suppose that for every Artinian local \(O\)-algebra \(C\) with residue field \(k\), the equality
+\[
+      \nu(X\otimes_C Y)=\pair{f_X^\lambda}{f_Y^\mu}
+\]
+holds for \(X\) finitely presented over \(A\otimes_O C\) and \(Y\) a discrete \(B\otimes_O C\)-module finite over \(B\). Then it holds for all discrete modules \(X,Y\) over these two rings with \(\lambda(X),\mu(Y)<\infty\).
+
+\proof{proof}{Proof}
+By Proposition~\ref{0APP} the functions lie in \(\PC\). First take \(C=k\). For finite \(X\) over \(A/\m_O A\) and \(Y\) over \(B/\m_O B\)
+the identity
+\begin{equation}\label{1MUL}
+                    \nu(X\otimes_k Y)=\lambda(X)\mu(Y)
+\end{equation}
+follows by imposing the relations of \(X\) a finite subset at a time in a
+finite free discrete \(A/\m_O A\)-module. Indeed tensoring over \(k\) is exact, and
+the initial tensor product has finite length by hypothesis.
+Directed unions give \eqref{1MUL} for all \(X,Y\) of finite respective
+lengths with compatible \(k\)-actions.
+
+For arbitrary \(C\), filter \(Y\) by powers of \(\m_C\). On each layer
+\(W\) one has, for \(i=0,1\),
+\[
+       \Tor_i^C(X,W)\simeq\Tor_i^C(X,k)\otimes_k W .
+\]
+The first factor has \(\lambda\)-length at most \(\lambda(X)\) for \(i=0\)
+and at most \((\edim C)\lambda(X)\) for \(i=1\), by the minimal resolution
+of \(k\). Equation \eqref{1MUL} and the long exact sequence give
+\begin{equation}\label{1TOR}
+ \begin{aligned}
+    \nu(X\otimes_C Y)&\le \lambda(X)\mu(Y),\\
+    \nu(\Tor_1^C(X,Y))&\le(\edim C)\lambda(X)\mu(Y).
+ \end{aligned}
+\end{equation}
+All actions in these formulas are the commuting actions induced from
+\(X,Y\). In particular the Tor groups are discrete \(A\otimes_O B\)-modules.
+
+If \(Z\to X\) has kernel and cokernel of length at most \(\delta\) each,
+the proof of Lemma~\ref{0EST} with \eqref{1TOR} gives
+\[
+    |\nu(Z\otimes_C Y)-\nu(X\otimes_C Y)|
+        \le(2+\edim C)\delta\,\mu(Y).
+\]
+The analogous bound holds in the other variable. Approximate each factor
+by Lemma~\ref{0EST}. The lengths of the approximating modules are
+bounded, and their functions converge in norm. Continuity of the pairing
+proves the assertion.
+\endentry
+
+\entry{0SQZ}{Lemma}{Presentations by tensoring over a square-zero extension}
+\related{0PRD 0TST 0DET}
+\keywords{square zero presentation balanced tensor reduction cokernel}
+Let \(O\) be a commutative ring, \(A,B\) commutative \(O\)-algebras, and \(r\ge1\). Put
+\[
+        C=O[t_1,\ldots,t_r]/(t_1,\ldots,t_r)^2 .
+\]
+Let \(f_i\colon X\to X'\) be \(A\)-linear and \(g_i\colon Y\to Y'\) be \(B\)-linear for \(1\le i\le r\). Put \(H=\operatorname{coker}(X\xrightarrow{(f_i)}(X')^{\oplus r})\) and write \(u_i\colon X'\to H\) for the maps from the summands. On \(X'\oplus H\) and \(Y\oplus Y'\), let \(t_i\) act by \(u_i\) and \(g_i\) from the first summand to the second, and by zero on the second. There is a canonical isomorphism of discrete \(A\otimes_O B\)-modules
+\begin{equation}\label{1SQZ}
+ \begin{aligned}
+ &(X'\oplus H)\otimes_C(Y\oplus Y')\\
+ &\qquad\simeq (X'\otimes_O Y)\oplus
+     \operatorname{coker}\Big(\sum_{i=1}^r f_i\otimes_O g_i\Big).
+ \end{aligned}
+\end{equation}
+
+\proof{proof}{Proof}
+Give the first summands degree zero, the second summands degree one and each \(t_i\) degree one. The balancing relations leave degree zero unchanged. They kill degree two since the maps \(u_i\) are jointly surjective.
+
+In degree one take the cokernel of
+\[
+  (X'\otimes_O Y)^{\oplus r}\longrightarrow
+    (H\otimes_O Y)\oplus(X'\otimes_O Y')
+\]
+with components \((u_i\otimes 1)_i\) and \(-(1\otimes g_i)_i\). The first component is surjective. By right exactness its kernel is the image of the column \((f_i\otimes 1)_i\). Thus the map from \(X'\otimes_O Y'\) onto the cokernel has kernel the image of \(\sum_i f_i\otimes_O g_i\).
+\endentry
+
+\entry{0TST}{Proposition}{Uniqueness from a single test algebra}
+\uses{0SQZ 0DET}
+\related{0PRD 0TEN}
+\keywords{three operators finite test algebra square zero measure uniqueness Schur complement matrix}
+Let \(O\) be an Artinian local ring. Let \(A,B\) be commutative \(O\)-algebras. Set
+\[
+     C=O[x,y,z]/(x,y,z)^2 .
+\]
+A length on discrete \(A\otimes_O B\)-modules, finite on the ring, is determined by its values on \(X\otimes_C Y\) for discrete \(A\otimes_O C\)-modules \(X\) finite over \(A\) and discrete \(B\otimes_O C\)-modules \(Y\) finite over \(B\).
+
+\proof{proof}{Proof}
+The value on the ring is obtained by taking \(X=A\), \(Y=B\) with \(x,y,z\) acting by zero. By Lemma~\ref{0DET} it suffices to recover the value on the cokernel of any finite matrix over \(A\otimes_O B\). Padding by zero rows and columns produces a square matrix and adds a known finite free summand to the cokernel.
+
+Write this square matrix as \(\sum_{i=1}^r f_i\otimes_O g_i\) on \(U\otimes_O V\), with \(U,V\) finite free over \(A,B\), respectively. Indeed one can take \(V=B\) and let each \(g_i\) be multiplication by a scalar in \(B\). We reduce this sum to three terms.
+
+On \(U^{\oplus(r+1)}\), indexed from \(0\) to \(r\), let \(S_U\) shift each summand to the next and kill the last. Let \(j_U\) include the zeroth summand and let \(F\) be the row \((1,f_1,\ldots,f_r)\). Define \(S_V,j_V,G\) likewise using the \(g_i\). Put
+\[
+ H=1-S_U\otimes S_V,\qquad j=j_U\otimes j_V,\qquad P=F\otimes G .
+\]
+The inverse of \(H\) is a finite geometric series. Eliminating either diagonal block of
+\[
+       \begin{pmatrix}H&j\\P&1\end{pmatrix}
+\]
+identifies the cokernel of \(H-jP\) with that of
+\[
+   1-PH^{-1}j=-\sum_{i=1}^r f_i\otimes_O g_i .
+\]
+The map
+\[
+  H-jP=1\otimes1-S_U\otimes S_V-(j_UF)\otimes(j_VG)
+\]
+is a sum of three terms. Apply Lemma~\ref{0SQZ}. The other summand in that decomposition is finite free over \(A\otimes_O B\), so its length can be subtracted.
+\endentry
+
+
+\entry{0PRD}{Theorem}{The product of two lengths}
+\uses{0DET 0SQZ 0RNG 0APP 0PAR 0CRT 0COL 0EXT}
+\related{0KPR 0CNE 0TPR 0TEN 0BOX 0TST}
+\keywords{measure additivity two lengths uniqueness existence product measure tensor product}
+Let \((O,\m_O,k)\) be a Noetherian local ring. Let \((A,\lambda),(B,\mu)\) belong to the full subcategory \(\mathscr L\) of Definition~\ref{0RNG}. There is a unique length \(\nu\) on discrete \(A\otimes_O B\)-modules such that
+\begin{equation}\label{1ART}
+              \nu(X\otimes_C Y)=\pair{f_X^\lambda}{f_Y^\mu}
+\end{equation}
+for every Artinian local \(O\)-algebra \(C\) with residue field \(k\)
+and all discrete \(A\otimes_O C\)-modules \(X\) and discrete \(B\otimes_O C\)-modules
+\(Y\) with \(\lambda(X)<\infty\) and \(\mu(Y)<\infty\). The functions are those of Definition~\ref{0APR} and the pairing is that of Lemma~\ref{0PAR}.
+
+\proof{unique}{Uniqueness}
+Choose \(n\ge1\) such that \(\m_O^n\) kills both \(A\) and \(B\). For \(C=O/\m_O^n\), equation \eqref{1ART} applied to \(A\) and \(B\) gives a finite value on \(A\otimes_O B\).
+
+A finite presentation over \(A\otimes_O B\) has matrix \(\sum_i f_i\otimes g_i\), where \(f_i\) are matrices over \(A\) and each \(g_i\) is multiplication on \(B\) by an element of \(B\). Apply Lemma~\ref{0SQZ} over \(O/\m_O^n\). Both factors of the resulting tensor product are finite over their respective rings, so \eqref{1ART} fixes the length of their tensor product. The first summand on the right is finite free. Subtraction gives the value on the presented module. Apply Lemma~\ref{0DET}.
+
+\proof{local}{Uniqueness by descent to an Artinian subalgebra}
+Assume in addition that \(B\) is a directed union of Artinian local \(O\)-subalgebras with residue field \(k\). Any finite presentation over \(A\otimes_O B\) descends to \(A\otimes_O C\) for one such subalgebra \(C\). Thus the presented module has the form \(X\otimes_C B\) with \(X\) finite over \(A\). Equation \eqref{1ART} prescribes its value, including for the free discrete module of rank one. Apply Lemma~\ref{0DET}.
+
+\proof{exist}{Existence}
+Fix \(B,\mu\). Proposition~\ref{0APP} puts both functions in \(\PC\). We verify that the pairs \((A,\lambda)\in\mathscr L\)
+admitting the required product satisfy the three conditions of Definition~\ref{0RNG}.
+
+\para{Ordinary length}
+If \(A\) has finite \(O\)-length and \(\lambda=c\ell_O\), take \(c\mu\) after forgetting the \(A\)-action.
+It is finite on \(A\otimes_O B\) since \(A\) is finite over \(O\).
+Now \(X\) is finite over \(C\), and \eqref{1ART} is the evaluation
+identity of Lemma~\ref{0PAR}.
+
+\para{Change of rings}
+Suppose \(\nu\) is the product for \(A\) and let
+\(\lambda'=c\lambda(U\otimes_{A'}-)\) be as in Definition~\ref{0RNG}.
+For a discrete \(A'\otimes_O B\)-module \(W\) set
+\[
+                   \nu'(W)=c\,\nu(U\otimes_{A'} W).
+\]
+Associativity gives \eqref{1ART}. Take \(C=O/\m_O^N\) for \(N\)
+large enough that \(\m_O^N\) kills \(A,A'\) and \(B\). The product formula for \(U,B\) shows
+finiteness on \(A'\otimes_O B\). For an injection, the kernel \(K\)
+after tensoring with \(U\) has \(\lambda(K)=0\) by
+Lemma~\ref{0CRT}. Since \(f_K^\lambda=0\) over \(C\),
+\[
+             \nu(K)\le\nu(K\otimes_C B)=\pair{f_K^\lambda}{f_B^\mu}=0.
+\]
+Here the inequality uses the action map onto \(K\). This proves that
+\(\nu'\) is a length by Lemma~\ref{0CRT}.
+
+\para{Directed colimits}
+Let \(A=\colim_i A_i\) as in Lemma~\ref{0COL}, and suppose
+\(\nu_i\) is the product on \(A_i\otimes_O B\).
+For \(j\ge i\) the preceding change of rings with \(U=A_j\)
+gives a product on \(A_i\otimes_O B\) by Lemma~\ref{0COL}.
+Uniqueness identifies it with \(\nu_i\). Thus Lemma~\ref{0COL}
+gives a length \(\nu\) on \(A\otimes_O B\).
+
+If \(X\) is finitely presented over \(A\otimes_O C\), write
+\(X=A\otimes_{A_i}X_i\) by descending its presentation. For \(Y\) finite
+over \(B\), \(X_i\otimes_C Y\) is finite over \(A_i\otimes_O B\). Hence
+\[
+ \nu(X\otimes_C Y)=\nu_i(X_i\otimes_C Y)
+        =\pair{f_{X_i}^{\lambda_i}}{f_Y^\mu}
+        =\pair{f_X^\lambda}{f_Y^\mu}.
+\]
+Apply Lemma~\ref{0EXT} to finish the proof.
+\endentry
+
+\entry{0KPR}{Corollary}{Products over a field}
+\uses{0PRD}
+\related{0RNG 0LYR 0BOX 0SEC}
+\keywords{residue field closed fiber multiplication quotients automorphisms tensor product length}
+Let \(k\) be a field. Let \(A,B\) be commutative \(k\)-algebras with lengths \(\lambda,\mu\) belonging to \(\mathscr L\) over \(k\) (Definition~\ref{0RNG}). Write \(\lambda\boxtimes_k\mu\) for the length on discrete \(A\otimes_k B\)-modules constructed in Theorem~\ref{0PRD}. For a discrete \(A\)-module \(X\) and a discrete \(B\)-module \(Y\) of finite respective lengths,
+\begin{equation}\label{1FLD}
+   (\lambda\boxtimes_k\mu)(X\otimes_k Y)=\lambda(X)\mu(Y).
+\end{equation}
+The product commutes with restriction to quotient algebras in either variable and is preserved by pairs of \(k\)-algebra automorphisms preserving the individual lengths.
+
+\proof{proof}{Proof}
+For \(C=k\) the two functions in Theorem~\ref{0PRD} are \(\lambda(X)\dim_k\) and \(\mu(Y)\dim_k\). Their pairing is \(\lambda(X)\mu(Y)\).
+
+For a quotient \(A\to A'\), the restricted length belongs to \(\mathscr L\) by Definition~\ref{0RNG} with discrete bimodule \(A'\). The product on \(A\otimes_k B\), restricted to \(A'\otimes_k B\), satisfies every identity in Theorem~\ref{0PRD} for \(A',B\) by restriction of scalars. Uniqueness gives the claim. The same proof applies in the second variable and to transport along isomorphisms.
+\endentry
+
+\entry{0TPR}{Theorem}{Products on power torsion modules}
+\uses{0PRD 0BND 0APP 0EST 0EXT 0PAR}
+\related{0LNG 0RNG 0PRD 0KPR}
+\keywords{measures product tensor power torsion continuous extension}
+Let \((O,\m_O,k)\) be a Noetherian local ring. Let \(A,B\) be commutative \(O\)-algebras with ideals \(I\subset A\), \(J\subset B\). Let \(\lambda,\mu\) be lengths on the discrete \(I\)-power torsion \(A\)-modules and the discrete \(J\)-power torsion \(B\)-modules, respectively. Assume that for each \(b\ge1\) both \(A/I^b\) and \(B/J^b\), with the respective restricted lengths, belong to \(\mathscr L\) of Definition~\ref{0RNG}.
+
+Let \(C\) be an Artinian local \(O\)-algebra with residue field \(k\). Let \(X,Y\) belong to the respective torsion categories, with finite respective lengths. Give \(X\) an \(A\)-linear and \(Y\) a \(B\)-linear action of \(C\), both compatible with \(O\). On finite discrete \(C\)-modules put
+\[
+ f_X^\lambda(M)=\lambda(X\otimes_C M),\qquad
+ f_Y^\mu(M)=\mu(Y\otimes_C M).
+\]
+Both functions belong to the cone \(\PC\) of Definition~\ref{0CNE}. There is a unique length \(\nu\) on discrete \(A\otimes_O B\)-modules which are power torsion for both \(I\) and \(J\) satisfying
+\begin{equation}\label{1TPR}
+      \nu(X\otimes_C Y)=\pair{f_X^\lambda}{f_Y^\mu}
+\end{equation}
+for every such \(C,X,Y\). Here the pairing is that of Lemma~\ref{0PAR}.
+
+\proof{proof}{Proof}
+For each \(b\), Theorem~\ref{0PRD} gives the product on
+\((A/I^b)\otimes_O(B/J^b)\). Restricting a product to a smaller quotient preserves its formula. Hence these products are compatible by uniqueness. Lemma~\ref{0BND} gives a unique length \(\nu\) with these restrictions.
+
+Put \(X_b=X[I^b]\), \(Y_b=Y[J^b]\) and
+\[
+    a_b=\lambda(X/X_b),\qquad d_b=\mu(Y/Y_b).
+\]
+These numbers tend to zero. The functions of \(X_b,Y_b\) belong to \(\PC\) by Proposition~\ref{0APP}.
+For a finite discrete \(C\)-module \(M\), the kernel and cokernel of
+\(X_b\otimes_C M\to X\otimes_C M\) are respectively a quotient of \(\Tor_1^C(X/X_b,M)\) and the tensor product \((X/X_b)\otimes_C M\).
+The composition series argument of Lemma~\ref{0EST} uses only additivity on discrete torsion modules. It gives
+\[
+     \norm{f_{X_b}^\lambda-f_X^\lambda}
+         \le (1+\edim C)a_b .
+\]
+The same argument applies to \(Y\). The cone is closed.
+
+For the products, let \(c\ge b\) and factor the map from stage \(b\) to stage \(c\) as
+\[
+ X_b\otimes_C Y_b\longrightarrow X_c\otimes_C Y_b
+                  \longrightarrow X_c\otimes_C Y_c .
+\]
+Apply the bound for first Tor in Lemma~\ref{0EXT} to each arrow. The kernel of the composite has length at most
+\[
+   (\edim C)\big(a_b\mu(Y)+\lambda(X)d_b\big).
+\]
+The bound is independent of \(c\). It therefore holds for the kernel of the map to \(X\otimes_C Y\). The images in this colimit increase to the whole module. Consequently
+\[
+ \nu(X\otimes_C Y)=\lim_b\nu(X_b\otimes_C Y_b).
+\]
+Apply the product formula at stage \(b\) and continuity of the pairing.
+\endentry

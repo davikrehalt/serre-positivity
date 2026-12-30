@@ -1,0 +1,337 @@
+\section{construction}{Construction of the length}
+
+\entry{0TWR}{Construction}{A generically separable regular subring}
+\related{0SCL 0EMB 0DEG 0EXI}
+\keywords{J_F regular Cohen Gabber parameters tower}
+Let \(F\) be a positive-dimensional complete Noetherian local domain with algebraically closed residue field \(k\) of characteristic \(p>0\). Write \(O=W(k)\).
+
+For \(s=\dim F>0\), choose a finite generically separable inclusion
+\(J_F\subset F\) inducing the identity on residue fields, with
+\begin{equation}\label{1REG}
+ J_F=\begin{cases}
+     O[[x_2,\ldots,x_s]],\quad x_1=p&\text{in mixed characteristic},\\
+     k[[x_1,\ldots,x_s]]&\text{in characteristic }p .
+ \end{cases}
+\end{equation}
+This is Cohen normalization in mixed characteristic and Cohen--Gabber
+normalization in characteristic \(p\) \cite[Thm.~1.1]{KS}.
+
+Write \(J=J_F\), \(\n=\m_J=(x_1,\ldots,x_s)\), and put
+\[
+       K=\Frac J,\qquad \Omega=\overline K,\qquad
+       A=J^+=F^+,\qquad G=\operatorname{Aut}_K(\Omega).
+\]
+\endentry
+
+\entry{0SCL}{Construction}{Parameter roots and normalized length}
+\uses{0FLT 0RNG}
+\related{0TWR 0ORD 0EMB 0GAM}
+\keywords{P_0 roots Faltings lambda valuation order parameter tower}
+Let \(J\) be a regular local ring of dimension \(s>0\) with parameters \(x_1,\ldots,x_s\) as in Construction~\ref{0TWR}. Put \(\n=\m_J\), \(\Omega=\overline{\Frac J}\) and \(A=J^+\subset\Omega\). Choose compatible roots in \(A\) and put
+\[
+ J_j=J[x_1^{1/p^j},\ldots,x_s^{1/p^j}],\qquad
+ P_0=\bigcup_j J_j,\qquad
+ \Gamma=\operatorname{Aut}_{\Frac P_0}(\Omega).
+\]
+The stages \(J_j\) are regular local, finite free of rank \(p^{js}\)
+over \(J\), with finite free transitions. Since they are normal,
+\(P_0\cap p^b A=p^bP_0\) for every \(b\).
+The residue fields agree, so \(\ell_{J_j}(J_j/\n J_j)=p^{js}\). Proposition~\ref{0FLT} gives Faltings' normalized length \(\lambda_{P_0}\) on discrete \(\n\)-power torsion \(P_0\)-modules \cite{Faltings,CLMST}. For every finite-length discrete \(J_j\)-module \(M\),
+\[
+             \lambda_{P_0}(P_0\otimes_{J_j} M)=p^{-js}\ell_{J_j}(M).
+\]
+At each exponent \(b\geq 1\) the restriction to discrete \(P_0/\n^b P_0\)-modules belongs to \(\mathscr L_J\) of Definition~\ref{0RNG}. Indeed it is the directed colimit of the lengths \(p^{-js}\ell_J\) on discrete \(J_j/\n^b J_j\)-modules.
+\endentry
+
+\entry{0ORD}{Lemma}{The order bound for normalized colength}
+\uses{0SCL}
+\related{0ITP 0EXI 0SEP}
+Let \(J\) be a regular local ring of dimension \(s>0\) with parameters \(x_1,\ldots,x_s\) as in Construction~\ref{0TWR}. Put \(\n=\m_J\), \(\Omega=\overline{\Frac J}\) and \(A=J^+\subset\Omega\). Let \(P_0=\bigcup_{j\ge0}J[x_i^{1/p^j}:1\le i\le s]\subset A\) for compatible roots. Write \(\lambda_{P_0}\) for the normalized length of Construction~\ref{0SCL}. At stage \(J_j=J[x_i^{1/p^j}:1\le i\le s]\), divide the maximal ideal order by \(p^j\). These valuations agree on overlaps. Write \(v\) for an extension to \(\Omega\). For \(u\in P_0\) with \(v(u)<1\) and every integer \(b\ge1\),
+\begin{equation}\label{1ORD}
+     \lambda_{P_0}\big(P_0/(\n^b,u)P_0\big)\le\ell_J(J/\n^b)\,v(u).
+\end{equation}
+
+\proof{proof}{Proof}
+Compatibility follows from the monomial description of the associated graded rings. Modulo \(\n\) take a representative in \(J_j\), with
+\(q=p^j\). The quotient \(J_j/\n J_j\) is the truncated polynomial ring
+on \(s\) variables with \(q\)-th powers zero. If the first monomial
+in a graded monomial order has exponents \(a_i\), then
+\(\sum a_i=qv(u)\). The translates of this monomial inside the box
+give \(\prod_i(q-a_i)\) independent multiples of \(u\).
+Thus the normalized colength is at most
+\(1-\prod_i(1-a_i/q)\le\sum_i a_i/q=v(u)\).
+A composition series of \(J/\n^b\) and right exactness give the general case.
+\endentry
+
+\entry{0EMB}{Definition}{Functions on the set of embeddings}
+\related{0TWR 0SCL 0FIX 0SEP}
+\keywords{B_{S,b} equivariant embeddings I_S extra precision}
+Let \(J\) be a regular local ring of dimension \(s>0\) with parameters \(x_1,\ldots,x_s\) as in Construction~\ref{0TWR}. Put \(\n=\m_J\), \(\Omega=\overline{\Frac J}\) and \(A=J^+\subset\Omega\). Let \(P_0=\bigcup_{j\ge0}J[x_i^{1/p^j}:1\le i\le s]\subset A\) for compatible roots, and put \(\Gamma=\operatorname{Aut}_{\Frac P_0}(\Omega)\). For a finite generically separable \(J\)-subalgebra \(S\subset A\),
+put \(I_S=\operatorname{Hom}_{J\text{-alg}}(S,A)\), with \(\Gamma\)
+acting by postcomposition. For each integer \(b\ge1\) set
+\[
+ B_{S,b}=\im\!\left(
+    \operatorname{Map}_\Gamma(I_S,A/p^{b+1}A)
+         \longrightarrow \operatorname{Map}_\Gamma(I_S,A/p^b A)\right).
+\]
+No compatibility of lifts as \(b\) varies
+is imposed. In characteristic \(p\) the two coefficient rings are \(A\). By Lemma~\ref{0FIX}, \(B_{J,b}=P_0/p^bP_0\), since Frobenius on \(P_0/p\) is onto by passage to the next stage.
+Evaluation gives \(S\to B_{S,b}\) by
+\(t\mapsto(\sigma\mapsto\sigma(t))\). For finite generically separable \(J\)-subalgebras \(S\subset T\), pullback
+along \(I_T\to I_S\) gives \(B_{S,b}\to B_{T,b}\). Each fiber has
+\([T:S]\) elements.
+\endentry
+
+\entry{0FIX}{Lemma}{Fixed elements after completion}
+\related{0EMB 0SCL 0GSE}
+\keywords{fixed points constants extra precision roots}
+Let \(P\) be an integrally closed local domain of residue characteristic \(p>0\). Suppose \(P\) contains compatible \(p\)-power roots of \(p\) and Frobenius on \(P/pP\) is onto. Write \(A=P^+\) and \(\Gamma=\operatorname{Aut}_P(A)\). Then
+\[
+               (\widehat A_p)^\Gamma=\widehat P_p .
+\]
+More precisely, for each \(b\ge1\),
+\[
+   \im\big((A/p^{b+1}A)^\Gamma\longrightarrow A/p^bA\big)
+                   =P/p^bP .
+\]
+
+\proof{proof}{Proof}
+In characteristic \(p\), the fraction field of \(P\) is perfect. The assertion follows from the fixed field theorem and normality.
+
+In mixed characteristic let \(t\in A\) have all its conjugates congruent modulo \(p^{b+1}\). Write \(d\) for their number and \(q\) for the largest power of \(p\) dividing \(d\).
+
+If \(z\in A\) has \(d\) conjugates congruent modulo \(p\), their \(q\)-th elementary symmetric function divided by the unit \(\binom dq\) belongs to \(P\) by normality and is congruent to \(z^q\) modulo \(p\). Surjectivity of Frobenius gives \(a\in P\) with \((z-a)^q\in pA\). Hence \(z-a\in p^{1/q}A\) by integral closedness.
+
+Starting with \(z=t\), replace \(z\) by \((z-a)/p^{1/q}\) successively \(bq\) times. The orbit size stays \(d\), and before each division the conjugates are still congruent modulo \(p\). Thus \(t\in P+p^bA\). Since \(P\cap p^bA=p^bP\) by normality, this proves the second assertion. Taking inverse limits proves the first.
+\endentry
+
+\entry{0ITP}{Lemma}{Comparison by maps with small scalar composites}
+\uses{0ORD}
+\related{0DEG 0EMB}
+\keywords{small order scalar comparison}
+Let \(J\) be a regular local ring of dimension \(s>0\) with parameters \(x_1,\ldots,x_s\) as in Construction~\ref{0TWR}. Put \(\n=\m_J\), \(\Omega=\overline{\Frac J}\) and \(A=J^+\subset\Omega\). Let \(P_0=\bigcup_{j\ge0}J[x_i^{1/p^j}:1\le i\le s]\subset A\) for compatible roots.  Let \(\lambda_{P_0}\) be as in Construction~\ref{0SCL}, \(v\) as in Lemma~\ref{0ORD} and \(b\ge1\). Suppose \(M,N\) are discrete \(P_0\)-modules killed by \(\n^b\). For each \(\epsilon>0\) suppose there exist a scalar \(u\in P_0\) with \(v(u)<\epsilon\) and \(P_0\)-linear maps \(M\to N\) and \(N\to M\) whose two composites are multiplication by \(u\). Then
+\begin{equation}\label{1ITP}
+                         \lambda_{P_0}(M)=\lambda_{P_0}(N).
+\end{equation}
+
+\proof{proof}{Proof}
+For \(W\subset M\) generated by \(l\) elements, \(uW\) lies in
+the image of \(N\), and \(W/uW\) is a quotient of \(l\) copies of
+\(P_0/(\n^b,u)\). By Lemma~\ref{0ORD}, for \(v(u)<1\)
+\[
+         \lambda_{P_0}(W)\le\lambda_{P_0}(N)+l\,\ell_J(J/\n^b)v(u).
+\]
+Let \(v(u)\) tend to zero before taking the supremum over \(W\).
+Interchange \(M,N\) for the reverse inequality.
+\endentry
+
+\entry{0LIN}{Lemma}{Interpolation on the fibers of the restriction of embeddings}
+\uses{0SEP 0FIX}
+\related{0REL 0DEG 0ITP}
+\keywords{Lagrange interpolation discriminant scalar compositions}
+Let \(J\) be a regular local ring of dimension \(s>0\) with parameters \(x_1,\ldots,x_s\) as in Construction~\ref{0TWR}. Put \(\n=\m_J\), \(\Omega=\overline{\Frac J}\) and \(A=J^+\subset\Omega\). Let \(P_0=\bigcup_{j\ge0}J[x_i^{1/p^j}:1\le i\le s]\subset A\) for compatible roots, and put \(\Gamma=\operatorname{Aut}_{\Frac P_0}(\Omega)\). Let \(S\subset T\subset A\) be finite generically separable \(J\)-subalgebras. For \(b\ge1\) use the rings \(B_{S,b}, B_{T,b}\) of Definition~\ref{0EMB}. For every \(0<\epsilon<1\) there exists a scalar \(\Delta\in P_0\) of order \(v(\Delta)<\epsilon\) in the notation of Lemma~\ref{0ORD}, and \(B_{S,b}\)-linear maps
+\begin{equation}\label{1MAP}
+        B_{S,b}^{\oplus [T:S]}\xrightarrow{\alpha} B_{T,b}
+                         \xrightarrow{\beta} B_{S,b}^{\oplus [T:S]}
+\end{equation}
+with both composites multiplication by \(\Delta\). The maps commute with reduction of the chosen interpolation data to lower precision.
+
+\proof{proof}{Proof}
+Put \(r=[T:S]\). Choose \(y\in B_{T,b}\) by Lemma~\ref{0SEP} and lift its discriminant to \(\Delta\in P_0\) using Lemma~\ref{0FIX}. The map \(\alpha\) evaluates polynomials of degree \(<r\) at \(y\) on each
+fiber of \(I_T\to I_S\). The map \(\beta\) is interpolation multiplied by
+\(\Delta\). On a fiber \(I\) it takes \(x\) to the coefficients of
+\[
+       \sum_{\sigma\in I} x(\sigma)
+         \frac{\Delta}{\prod_{\tau\in I-\{\sigma\}}(y(\sigma)-y(\tau))}
+             \prod_{\tau\in I-\{\sigma\}}(X-y(\tau)).
+\]
+Cancel polynomial factors before evaluation. The identities are then
+polynomial identities. Applying the formulas to equivariant lifts
+shows that the coefficients lie in \(B_{S,b}\).
+The polynomial formulas commute with reduction.
+\endentry
+
+\entry{0DEG}{Proposition}{Degree and independence of precision}
+\uses{0LIN 0ITP 0FIX}
+\related{0EMB 0SCL 0EXI}
+\keywords{degree formula precision interpolation}
+Let \(J\) be a regular local ring of dimension \(s>0\) with parameters \(x_1,\ldots,x_s\) as in Construction~\ref{0TWR}. Put \(\n=\m_J\), \(\Omega=\overline{\Frac J}\) and \(A=J^+\subset\Omega\). Let \(P_0=\bigcup_{j\ge0}J[x_i^{1/p^j}:1\le i\le s]\subset A\) for compatible roots, and put \(\Gamma=\operatorname{Aut}_{\Frac P_0}(\Omega)\). For a finite generically separable \(J\)-subalgebra \(S\subset A\) and \(b\ge1\) use \(I_S,B_{S,b}\) of Definition~\ref{0EMB}. Write \(\lambda_{P_0}\) for the normalized length of Construction~\ref{0SCL}. Let \(S\subset T\) be finite generically separable \(J\)-subalgebras
+of \(A\). For every discrete \(B_{S,b}\)-module \(V\) killed by \(\n^b\),
+\begin{equation}\label{1DEG}
+         \lambda_{P_0}(B_{T,b}\otimes_{B_{S,b}} V)=[T:S]\,\lambda_{P_0}(V).
+\end{equation}
+For \(c\ge b\) and every discrete \(S\)-module \(M\) killed by \(\n^b\),
+\begin{equation}\label{1PCS}
+         \lambda_{P_0}(B_{S,c}\otimes_S M)=\lambda_{P_0}(B_{S,b}\otimes_S M).
+\end{equation}
+
+\proof{proof}{Proof}
+Use the maps of Lemma~\ref{0LIN}, with \(v(\Delta)\) arbitrarily small.
+Tensor over \(B_{S,b}\) with \(V\) and use Lemma~\ref{0ITP}.
+
+For \eqref{1PCS} apply Lemma~\ref{0LIN} to \(J\subset S\) at precision \(c\) with interpolation element \(y\). Reduce the resulting maps modulo \(p^b\), writing
+\(\alpha_c,\beta_c\) for these reductions. Write \(\alpha_b,\beta_b\)
+for the maps constructed from the image of \(y\) in \(B_{S,b}\).
+The natural map
+\[
+                i:B_{S,c}/p^b B_{S,c}\longrightarrow B_{S,b}
+\]
+satisfies \(i\alpha_c=\alpha_b\) and \(\beta_b i=\beta_c\)
+by the polynomial formulas. Both free discrete modules are
+\((P_0/p^bP_0)^{\oplus[S:J]}\) by Lemma~\ref{0FIX}.
+Thus \(h=\alpha_c\beta_b\) is a reverse map
+with \(ih=\Delta\) and \(hi=\Delta\). Although \(h\) is a priori
+only \(P_0\)-linear, \(\Delta h\) is \(S\)-linear. Indeed
+\(h(tx)-t h(x)\) lies in \(\ker i\), which is killed by \(\Delta\).
+Tensor \(i,\Delta h\) over \(S\) with \(M\) and apply
+Lemma~\ref{0ITP} with \(u=\Delta^2\).
+\endentry
+
+\entry{0LOC}{Lemma}{Locally constant functions on the coset space}
+\related{0EMB 0ITP 0REL 0MEM}
+\keywords{G Γ cosets faithfully flat}
+Let \(J\) be a regular local ring of dimension \(s>0\) with parameters \(x_1,\ldots,x_s\) as in Construction~\ref{0TWR}. Put \(\n=\m_J\), \(\Omega=\overline{\Frac J}\) and \(A=J^+\subset\Omega\). Let \(P_0=\bigcup_{j\ge0}J[x_i^{1/p^j}:1\le i\le s]\subset A\) for compatible roots, and put \(\Gamma=\operatorname{Aut}_{\Frac P_0}(\Omega)\). For a finite generically separable \(J\)-subalgebra \(S\subset A\) and \(b\ge1\) use \(I_S,B_{S,b}\) of Definition~\ref{0EMB}. Give \(G=\operatorname{Aut}_{\Frac J}(\Omega)\) its profinite topology. Put \(B_b=\colim_S B_{S,b}\), using pullback under restriction of embeddings. Regard an element of \(B_{S,b}\) as a function on \(G\) by restricting each \(\sigma\in G\) to \(S\). Use the map \(A/p^bA\to B_b\) defined by \(t\mapsto(\sigma\mapsto\sigma(t))\). In characteristic \(p\), for inseparable
+\(t\) this factors through \(I_{J[t^q]}\) for a suitable \(p\)-power
+\(q\), by uniqueness of \(q\)-th roots. The map \(A/p^b A\to B_b\) identifies with the inclusion of constants in
+the ring of locally constant functions
+\[
+                      \Gamma\backslash G\longrightarrow A/p^b A.
+\]
+In particular it is faithfully flat.
+
+\proof{proof}{Proof}
+Send \(x\in B_b\) to \(\sigma\mapsto\sigma^{-1}x(\sigma)\).
+This is constant on left \(\Gamma\)-cosets and locally constant,
+since \(x\) has finite image and its values admit algebraic lifts.
+The assignment is injective. Its image includes all constants via
+\(A/p^b A\). It also contains every characteristic function of a clopen
+subset, since the pullback to \(G\) factors through a finite Galois
+quotient and lifts with values \(0,1\). Finally the ring of locally
+constant functions is a filtered colimit of finite free discrete modules over
+the constants, and evaluation at a point splits their inclusion.
+\endentry
+
+\entry{0REL}{Proposition}{Extending a length to a parameter fiber}
+\uses{0GRC 0GUN}
+\related{0TWR 0LNG 0EMB 0EUL 0SWP 0EXI}
+\keywords{one closed fiber length coefficients relative positive extension arbitrary k-algebra Galois}
+Let \(F\) be a positive-dimensional complete Noetherian local domain with algebraically closed residue field \(k\) of characteristic \(p>0\). Choose \(J\subset F\) as in Lemma~\ref{0PRM}. Put
+\[
+      C=F^+/\m_JF^+ .
+\]
+Let \(B\) be a commutative \(k\)-algebra with a length \(\lambda\) on its discrete modules, finite on \(B\). There is a unique length \(\nu\) on discrete \(B\otimes_k C\)-modules satisfying
+\begin{enumerate}
+\item the action of \(\operatorname{Aut}_J(F^+)\) on the second factor preserves \(\nu\),
+\item for every discrete \(B\)-module \(M\),
+\begin{equation}\label{1REL}
+              \nu(M\otimes_k C)=[F:J]\lambda(M).
+\end{equation}
+\end{enumerate}
+
+\proof{proof}{Proof}
+Apply Corollary~\ref{0GRC} to \(J\) with coefficient length \([F:J]\lambda\). The absolute integral closures of \(J\) and \(F\) agree. Uniqueness follows from Proposition~\ref{0GUN}.
+\endentry
+
+\entry{0EXI}{Proposition}{Existence from a single parameter quotient}
+\uses{0LAM 0TRN}
+\related{0LEN 0NOR 0CRI 0MEM 0LYR 0BND}
+\keywords{existence absolute integral closure length one closed fiber}
+Let \(F\) be a positive-dimensional complete Noetherian local domain with algebraically closed residue field \(k\) of characteristic \(p>0\). Fix an absolute integral closure \(F^+\) and a complete regular local subring \(J_F\subseteq F\) with residue field \(k\) such that \(F\) is finite over \(J_F\) and \(J_F/pJ_F\) is regular. The length \(\lambda_F\) on discrete \(F^+/\m_{J_F}F^+\)-modules of Construction~\ref{0LAM} extends uniquely to a length on discrete \(\m_F\)-power torsion \(F^+\)-modules. This extension is normalized relative to \(F\) in the sense of Definition~\ref{0NOR}.
+
+\proof{proof}{Proof}
+The powers of \(\m_{J_F}F\) and \(\m_F\) are cofinal. Lemmas~\ref{0LYR} and~\ref{0BND} give the unique extension. By Construction~\ref{0LAM}, the original length is preserved by \(\operatorname{Aut}_{J_F}(F^+)\) and gives the ring value \([F:J_F]\). Proposition~\ref{0TRN} gives the normalization.
+\endentry
+
+\entry{0SWP}{Lemma}{Commuting two extensions of length}
+\uses{0REL 0CRT 0CLM 0DET}
+\related{0BOX 0EXI 0BCP 0ASC}
+\keywords{Fubini symmetry interchange coefficients lengths tensor product}
+Let \(k\) be an algebraically closed field of characteristic \(p>0\). For a positive-dimensional complete Noetherian local domain \(F\) with residue field \(k\), choose \(J\subset F\) as in Lemma~\ref{0PRM}. Take \(C\) to be either \(F^+/\m_J F^+\) or \(F^+/\m_F F^+\).
+
+Let \(B\) be a commutative \(k\)-algebra with a length \(\lambda\) finite on \(B\). Write \(\Phi_F(\lambda)\) for the length on discrete \(B\otimes_k C\)-modules of Proposition~\ref{0REL}, restricting to discrete modules over the smaller quotient in the second case.
+
+For two such domains \(D,E\), with either choice of quotient in each variable, interchanging tensor factors identifies the lengths
+\begin{equation}\label{1SWP}
+             \Phi_E(\Phi_D(\lambda))
+                     =\Phi_D(\Phi_E(\lambda)).
+\end{equation}
+
+The construction also commutes with the following change of coefficients. Let \(B'\) be a commutative \(k\)-algebra and \(U\) a \(k\)-linear discrete \((B,B')\)-bimodule of finite \(\lambda\)-length. Suppose that \(\lambda'(V)=c\lambda(U\otimes_{B'}V)\) is a length on discrete \(B'\)-modules, with \(c>0\). Then for every discrete \(B'\otimes_k C\)-module \(W\),
+\[
+      \Phi_F(\lambda')(W)=
+             c\,\Phi_F(\lambda)(U\otimes_{B'} W).
+\]
+
+\proof{proof}{Proof}
+\para{Changing the coefficients}
+Use the construction of Theorem~\ref{0GSP} in Proposition~\ref{0REL}. The second identity holds at every stage. Here the action of the ring adjoined in that stage is the one on \(W\).
+
+Restriction of scalars in the adjoined ring commutes with tensoring by \(U\). Extension of scalars in that ring commutes with it by associativity. This proves the identity for these operations and for rescaling.
+
+At a directed colimit, first take \(W\) finitely presented. Descend a presentation to a stage. Tensoring its cokernel with \(U\) commutes with passage to the final ring. Extension from the stage preserves lengths on all discrete modules by Corollary~\ref{0CLM}, even when \(U\) is infinitely generated. Thus the identity holds for \(W\), in particular for the free discrete module of rank one.
+
+For a finitely generated discrete module, exhaust the relations in a finite free cover by finitely generated submodules. On both sides the values decrease to the required value by continuity on the images of these relations. Thus the right side is additive on finite discrete modules. By right exactness the kernels in Lemma~\ref{0CRT} have length zero. That lemma, applied to the discrete bimodule obtained from \(U\) by adjoining the same scalar ring on both sides, makes the right side a length. Lemma~\ref{0DET} gives the identity on all discrete modules.
+
+\para{Interchange}
+The identity with \(U=B\) for a map \(B'\to B\) preserving length under scalar extension shows that \(\Phi_F\) preserves such maps. Hence it preserves directed colimits of such diagrams by Corollary~\ref{0CLM}.
+
+The construction for \(D\) uses only rescaling, restriction and flat extension of scalars, and directed colimits with length preserved by scalar extension. For a ring map \(B\to B'\), restriction uses \(B'\) as a discrete \((B,B')\)-bimodule and extension uses it as a discrete \((B',B)\)-bimodule. Hence \(\Phi_E\) commutes with each operation. Applying this successively to the construction for \(D\) proves the assertion.
+\endentry
+
+\entry{0MEM}{Proposition}{The normalized length at bounded exponents}
+\uses{0PRM 0FLT 0GAM 0GFL 0GSP 0SML 0COL 0TRN 0UNQ 0RNG 0BCH 0STG}
+\related{0EXI 0LEN 0PNT 0BAL 0MTR}
+\keywords{bounded membership generated class ring length}
+Let \(F\) be a positive-dimensional complete Noetherian local domain with algebraically closed residue field \(k\) of characteristic \(p>0\). For \(a\ge1\), the ring \(F^+/\m_F^a F^+\) with the restricted length of Theorem~\ref{0LEN} belongs to \(\mathscr L\) of Definition~\ref{0RNG} over \(F\), and over every Noetherian local ring mapping locally to \(F\) with unchanged residue field. For \(a=1\) it also belongs to \(\mathscr L\) over \(k\).
+
+\proof{proof}{Proof}
+Take \(J\subset F\) as in Lemma~\ref{0PRM}, put \(\n=\m_J\) and choose \(P\) as in Lemma~\ref{0FRM}. We give the single-factor construction of Theorem~\ref{0GSP} over \(J/\n^a\).
+
+For every open normal subgroup \(H\) of \(\Gamma=\operatorname{Aut}_P(J^+)\) take \(P_H=(\widehat{J^+}_p)^H\) as in Lemma~\ref{0STG}. That lemma gives
+\[
+                 J^+/\n^a J^+=\colim_H P_H/\n^a P_H .
+\]
+Apply Proposition~\ref{0FLT} to the regular stages \(P'\) of \(P\). Write \(\eta\) for the restriction to discrete \(P/\n^aP\)-modules. At stage \(P'\) this uses ordinary \(J\)-length divided by \([P':J]\), so the resulting length belongs to \(\mathscr L_J\). Its restriction to discrete \(P/\n P\)-modules is the length of Lemma~\ref{0GAM}.
+
+For \(0<\epsilon<1\) take a discriminant \(u\) as in Lemma~\ref{0GSE}, reduced modulo \(\n^a\). Lemma~\ref{0GAM} gives \(\eta(P/(\n,u))<\epsilon\). A composition series and right exactness of tensor product then give, for every finite discrete \(J/\n^a\)-module \(X\),
+\[
+    \eta((P/(\n^a,u))\otimes_J X)\le\epsilon\,\ell_J(X).
+\]
+The maps of Lemma~\ref{0GFL} exist before reduction. Apply Lemma~\ref{0SML} with \(O=J/\n^a\), \(S=P/\n^a P\) and coefficient length \(\ell_J\). As in Theorem~\ref{0GSP} this gives compatible lengths \(\eta/[\Gamma:H]\) on \(P_H/\n^a P_H\) by restriction. Apply Lemma~\ref{0COL} to pass to the colimit. These operations preserve membership in \(\mathscr L_J\) by Definition~\ref{0RNG}.
+
+This length is invariant over \(J\) and takes value one on \(J^+/\n J^+\), by the calculation at the initial stage. Multiply it by \([F:J]\). Proposition~\ref{0TRN} and uniqueness in Proposition~\ref{0UNQ} identify the result with the restriction of \(\Lambda_F\). Restriction to \(F^+/\m_F^a F^+\) preserves membership by Definition~\ref{0RNG}, using the quotient as discrete bimodule. Apply Lemma~\ref{0BCH} to \(J\to F\) and to each of the stated local maps to \(F\). For \(a=1\) apply it also to \(F\to k\).
+\endentry
+
+\entry{0MTR}{Proposition}{Evaluation on a tower of parameter roots}
+\uses{0SCL 0DEG 0COL 0LOC 0CRI 0LYR 0BND}
+\related{0MEM 0HKM}
+\keywords{bounded approximation explicit normalized length precision perfectoid Hilbert Kunz}
+Let \(F\) be a positive-dimensional complete Noetherian local domain with algebraically closed residue field \(k\) of characteristic \(p>0\). Choose a generically separable regular subring \(J\) as in Construction~\ref{0TWR}, with parameter-root ring \(P_0\) and length \(\lambda_{P_0}\) as in Construction~\ref{0SCL}. Put \(A=F^+\), \(\n=\m_J\), \(\mu_b=\Lambda_F/[F:J]\) on discrete \(A/\n^b A\)-modules for \(b\ge1\). For any generically separable finite \(J\)-subalgebra \(S\subset A\), use \(B_{S,b}\) of Definition~\ref{0EMB}. For every finite discrete \(S\)-module \(M\) killed by \(\n^b\),
+\begin{equation}\label{1NUB}
+     [S:J]\,\mu_b(A\otimes_S M)=\lambda_{P_0}(B_{S,b}\otimes_S M).
+\end{equation}
+
+\proof{proof}{Proof}
+Put \(G=\operatorname{Aut}_{\Frac J}(\Frac A)\). Use the rings \(B_{S,b}\) with \(S\) ranging over the finite generically separable \(J\)-subalgebras of \(A\). Write \(B_b=\colim_S B_{S,b}\).
+
+On \(B_{S,b}/\n^b B_{S,b}\) take \(\lambda_{P_0}/[S:J]\) by restriction
+of scalars. By Proposition~\ref{0DEG} this is finite on the ring, and
+the lengths are compatible under extension in \(S\).
+Lemma~\ref{0COL} gives a length \(\nu_b\) on \(B_b/\n^b B_b\)
+satisfying
+\[
+    \nu_b(B_b\otimes_{B_{S,b}}V)=\lambda_{P_0}(V)/[S:J]
+\]
+for finite discrete \(B_{S,b}\)-modules \(V\) killed by \(\n^b\).
+Set \(\mu'_b(M)=\nu_b(B_b\otimes_A M)\) on discrete \(A/\n^b A\)-modules.
+By Lemma~\ref{0LOC} this is a length.
+Right translations on \(G\) permute the rings \(B_{S,b}\), fix the
+scalars \(P_0/p^bP_0\) and induce the given action on \(A/p^b A\).
+Thus \(\mu'_b\) is \(G\)-invariant.
+
+For a finite discrete \(S\)-module \(M\) killed by \(\n^b\) we have
+\[
+     [S:J]\,\mu'_b(A\otimes_S M)=\lambda_{P_0}(B_{S,b}\otimes_S M).
+\]
+Taking \(S=J\) and \(M=k\) gives \(\mu'_b(A/\n A)=1\). Extend \(\mu'_b\) uniquely to discrete \(\n\)-power torsion modules by Lemmas~\ref{0LYR} and~\ref{0BND}. This extension is still preserved by \(G\). Theorem~\ref{0CRI} identifies \([F:J]\mu'_b\) with \(\Lambda_F\).
+\endentry

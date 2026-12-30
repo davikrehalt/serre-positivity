@@ -1,0 +1,436 @@
+\section{galois}{Galois invariant lengths}
+
+\entry{0PCT}{Lemma}{A perfectoid completion criterion}
+\uses{0PAD}
+\related{0FRM 0GSE 0LFT}
+\keywords{perfectoid completion Witt vectors Frobenius p torsion integral closedness}
+Let \(B\) be an integrally closed domain with \(p\) a nonunit. Suppose that Frobenius on \(B/p\) is surjective and that \(B\) contains a sequence \(\pi_0=p,\ \pi_{n+1}^p=\pi_n\). Then \(\widehat B_p\) is perfectoid. For
+\[
+      B^\flat=\varprojlim_{x\mapsto x^p} B/p,\qquad
+      \pi^\flat=(\pi_n\bmod p)_n ,
+\]
+Fontaine's map induces an isomorphism
+\[
+               W(B^\flat)/([\pi^\flat]-p)\simeq\widehat B_p.
+\]
+
+\proof{proof}{Proof}
+If \(p=0\) in \(B\), the domain \(B\) is perfect, and the assertion is \(W(B)/p=B\).
+
+Suppose \(p\ne0\) in \(B\). The map
+\[
+       B/\pi_1 B\longrightarrow B/pB,\qquad x\longmapsto x^p
+\]
+is surjective by hypothesis. It is injective since \(x^p\in pB\) implies that \(x/\pi_1\) is integral over \(B\). The two adic topologies agree. Completion preserves both quotients and \(\pi_1\) remains a nonzerodivisor by the cancellation argument in Lemma~\ref{0PAD}. Apply \cite[Lemmas~3.9 and~3.10(ii)]{BMS}. With the chosen roots, the generator of the kernel constructed in the proof of Lemma~3.10 is \(p-[\pi^\flat]\).
+\endentry
+
+\entry{0FRM}{Lemma}{A union of regular subrings preserved by Galois}
+\uses{0PCT}
+\related{0TWR 0GSE 0GEL 0SCL}
+\keywords{Frobenius perfection regular finite flat perfectoid auxiliary extension}
+Let \(J\) be a complete regular local ring with algebraically closed residue field \(k\) of characteristic \(p>0\). Suppose \(J/pJ\) is regular. Write \(G=\operatorname{Aut}_J(J^+)\). Inside \(J^+\) there exists an integrally closed subring \(P\) containing \(J\) with the following properties.
+\begin{enumerate}
+\item \(P\) is a directed union of \(G\)-stable regular local rings finite over \(J\).
+\item Frobenius on \(P/pP\) is surjective.
+\item \(P\) contains compatible \(p\)-power roots of \(p\).
+\end{enumerate}
+The stages in \(\textup{(i)}\) are finite free over \(J\) and have finite free transitions. The ring \(\widehat P_p\) is perfectoid.
+
+\proof{proof}{Proof}
+In characteristic \(p\) take the perfection \(P=\bigcup_{j\ge0}J^{1/p^j}\). Its stages are regular and finite free by the power series description of \(J\) over \(k\).
+
+In mixed characteristic write \(J=W(k)[[\mathbf x]]\), using regularity of \(J/pJ\). For \(q=p^j\) let \(V\) run through the rings of integers of finite Galois extensions of \(\Frac W(k)\) containing the \(q\)-th roots of unity. Inside \(J^+\) set
+\[
+                P=\bigcup_{q,V}V[[\mathbf x^{1/q}]] .
+\]
+Each stage is generated over \(J\) by \(V\) and roots of the variables. It is \(G\)-stable since all choices of these roots differ by units in \(V\). The power series description gives regularity and finite freeness, also for the transitions. The union is integrally closed.
+
+Modulo \(p\), the coefficients of a series in one stage have \(p\)-th roots in a single finite extension. Indeed it suffices to take roots of a \(k\)-basis of \(V/pV\). Adjoining also the next roots of the variables gives surjectivity of Frobenius. The union contains compatible roots of \(p\). Apply Lemma~\ref{0PCT}.
+\endentry
+
+\entry{0GEL}{Lemma}{The normalized colength of a scalar}
+\related{0FRM 0GSE 0GSP}
+\keywords{determinant discriminant field norm maximal ideal order}
+Let \((J,\n,k)\) be a complete regular local domain of positive dimension, \(v\) an extension of its maximal ideal order to an algebraic closure of \(\Frac J\) and \(P'\subset J^+\) a finite free domain over \(J\). If \(u\in P'\) satisfies \(v(\sigma u)<\epsilon\) for every \(J\)-embedding \(\sigma\) of \(P'\), then
+\[
+ \frac{\dim_k P'/(\n,u)P'}{[P':J]}<\epsilon.
+\]
+
+\proof{proof}{Proof}
+If multiplication by \(u\) modulo \(\n\) has corank \(l\), base changes over \(J\) make \(l\) columns zero modulo \(\n\). Its determinant belongs to \(\n^l\). This determinant is the field norm of \(u\). Its order is the sum of the orders of the conjugates counted with inseparable multiplicity, strictly less than \([P':J]\epsilon\).
+\endentry
+
+\entry{0STG}{Lemma}{The closed fiber as a colimit of fixed rings}
+\uses{0FRM 0FIX 0PAD}
+\related{0GSE 0GSP 0MEM}
+\keywords{open normal subgroups invariants Galois closed fiber colimit}
+Let \((J,\n,k)\) be complete regular local with \(k\) algebraically closed of characteristic \(p>0\) and \(J/pJ\) regular. Choose \(P\subset J^+\) as in Lemma~\ref{0FRM}. Give the group
+\[
+            \Gamma=\operatorname{Aut}_P(J^+)
+\]
+its profinite topology. For every open normal subgroup \(H\) of \(\Gamma\) put
+\[
+        P_H=(\widehat{J^+}_p)^H .
+\]
+Then \(P_\Gamma=\widehat P_p\). For every \(b\ge1\) the canonical maps give
+\[
+  P_\Gamma/\n^bP_\Gamma=P/\n^bP,\qquad
+  \colim_H P_H/\n^bP_H\simeq J^+/\n^bJ^+ .
+\]
+The transition maps are induced by inclusion of fixed rings as \(H\) decreases.
+
+\proof{proof}{Proof}
+The absolute integral closure of \(P\) is \(J^+\). Apply Lemma~\ref{0FIX}. In characteristic \(p\) each element of \(J^+\) has open stabilizer and the assertion follows.
+
+In mixed characteristic first reduce modulo \(p^b\). The inclusion of \(P_H\) in \(\widehat{J^+}_p\) stays injective after this reduction, since the quotient by the fixed submodule is \(p\)-torsion-free. Indeed division by \(p\), when possible, is unique by Lemma~\ref{0PAD}. Every class lifts to an element of \(J^+\), whose stabilizer contains an open normal subgroup. This proves the colimit assertion modulo \(p^b\). Quotient further by \(\n^b\) and use \(p^b\in\n^b\).
+\endentry
+
+\entry{0GSE}{Lemma}{Discriminants in a fixed ring}
+\uses{0STG 0PFD}
+\related{0GEL 0GFL 0SEP 0FIX}
+\keywords{perfectoidization fixed elements Galois embeddings small discriminant}
+Let \(J,P,\Gamma\) be as in Lemma~\ref{0STG}, with \(\dim J>0\). Put \(G=\operatorname{Aut}_J(J^+)\). Let \(v\) extend the maximal ideal order of \(J\) to \(\Omega=\Frac J^+\), and evaluate elements of \(\widehat{J^+}_p\) in the completion of this valued field. For every open normal subgroup \(H\subseteq\Gamma\) and every \(\epsilon>0\) there exists \(y\in P_H=(\widehat{J^+}_p)^H\) with
+\[
+ \Delta(y)=\prod_{\{\sigma,\tau\}\subset\Gamma/H,\ \sigma\ne\tau}
+                 (\sigma y-\tau y)^2\in \widehat P_p,
+ \qquad v(g\Delta(y))<\epsilon\quad(g\in G).
+\]
+
+\proof{proof}{Proof}
+The discriminant is fixed by \(\Gamma\). Since \(\Frac P\) is perfect, \(\Omega^H/\Frac P\) is finite Galois with group \(\Gamma/H\). Choose a primitive element \(t\), scaling it into \(J^+\) by a nonzero element of \(J\).
+
+\para{Characteristic \(p\)}
+Take \(y=t^{1/q}\) for \(q=p^j\). The root is unique, hence fixed by \(H\). The values \(v(g\Delta(t))\) are finite and form a finite set by algebraicity. Taking the root divides them all by \(q\).
+
+\para{Mixed characteristic}
+Evaluate the perfectoidization of \(\widehat P_p\otimes_J J[t]\) at \(t\), as in Construction~\ref{0PFD}. Its image lies in \(P_H\) by uniqueness. For fixed \(g\in G\) and distinct \(\sigma,\tau\in\Gamma/H\), take
+\[
+              a=\inf_x v\big(g(\sigma x-\tau x)\big)
+\]
+over this image. The value at \(t\) is finite. Writing \(x=z^p+pw\) in the image gives \(a\ge\min(pa,1+a)\), hence \(a=0\).
+
+Choose \(0<\delta<1\) with \([\Gamma:H]^2\delta<\epsilon\). For fixed \(x,\sigma,\tau\), the inequality \(v(g(\sigma x-\tau x))<\delta\) depends only on reduction modulo \(p\), hence is locally constant in \(g\). Compactness gives a finite list of \(x\)'s attaining this bound for every test. Their reductions have finite orbits. A linear combination with coefficients in \(J\) attains the minimum order at all tests simultaneously, since cancellation excludes only finitely many proper linear subspaces over the infinite field \(k\). Take this combination for \(y\).
+\endentry
+
+\entry{0GFL}{Lemma}{Interpolation for a finite group action}
+\related{0GSE 0EVA 0GSP 0LIN}
+\keywords{Lagrange interpolation action of a finite group discriminant fixed rings}
+Let a finite group \(Q\) act on a commutative ring \(A\). Given \(y\in A\), put
+\[
+          u=\prod_{\{\sigma,\tau\}\subset Q,\ \sigma\ne\tau}
+                           (\sigma y-\tau y)^2.
+\]
+For each subgroup \(U\subseteq Q\) of order \(r\) there are \(A^U\)-linear maps
+\[
+       (A^U)^{\oplus r}\longrightarrow A
+                    \longrightarrow (A^U)^{\oplus r}
+\]
+whose two composites are multiplication by \(u\).
+
+\proof{proof}{Proof}
+The first map evaluates polynomials of degree \(<r\) at \(y\). The second sends \(a\in A\) to the coefficients of
+\[
+   \sum_{\sigma\in U}\sigma(a)
+     \frac{u}{\prod_{\tau\in U-\{\sigma\}}(\sigma y-\tau y)}
+     \prod_{\tau\in U-\{\sigma\}}(X-\tau y).
+\]
+Cancel the denominators in the polynomial ring on independent variables before substituting the \(\sigma y\). The coefficients are fixed by \(U\), which permutes the summands. Evaluation at \(y\) gives \(ua\). The reverse composite is multiplication by \(u\) by the polynomial identity for Lagrange interpolation.
+\endentry
+
+\entry{0SIM}{Theorem}{A length on a tensor product of closed fibers}
+\uses{0FRM 0STG 0NRM 0GSE 0GFL 0GEL 0DET}
+\related{0NUM 0SEC 0JNT 0PUN 0GSP 0PRM}
+\keywords{simultaneous invariant length independent actions normalized dimension tensor finite family Galois}
+Let \(k\) be an algebraically closed field of characteristic \(p>0\). For \(1\le i\le n\) let \((J_i,\n_i,k)\) be a positive-dimensional complete regular local ring with \(J_i/pJ_i\) regular. Choose absolute integral closures \(J_i^+\) and set \(C_i=J_i^+/\n_i J_i^+\). All tensor products in the statement are over \(k\).
+
+There are lengths \(\lambda_{J_i}\) on discrete \(C_i\)-modules and a length \(\nu\) on discrete \(\bigotimes_i C_i\)-modules, each with value one on its ring. They are preserved by the actions of \(\operatorname{Aut}_{J_i}(J_i^+)\) in the respective factors. For any discrete \(C_i\)-modules \(M_i\),
+\[
+             \nu\left(\bigotimes_i M_i\right)=\prod_i\lambda_{J_i}(M_i),
+             \qquad 0\cdot\infty=0.
+\]
+
+\proof{proof}{Proof}
+For each \(i\in\{1,\ldots,n\}\), let \(P_i\subseteq J_i^+\) be the ring given by Lemma~\ref{0FRM} applied to \(J_i\). By \(\textup{(i)}\) of that lemma, \(P_i\) is a directed union of regular local subrings finite over \(J_i\).
+
+Let \(I_i\) be a directed set indexing this union. For \(\alpha\in I_i\), let \(P_{i,\alpha}\) be the corresponding subring. Thus
+\[
+                   P_i=\bigcup_{\alpha\in I_i}P_{i,\alpha}.
+\]
+For \(\alpha\le\beta\) the inclusion \(P_{i,\alpha}\subseteq P_{i,\beta}\) is finite free by Lemma~\ref{0FRM}. Each \(P_{i,\alpha}\) is also finite free over \(J_i\), so we may include \(P_{i,0}=J_i\) as the initial stage.
+
+Let \(\boldsymbol\alpha=(\alpha_1,\ldots,\alpha_n)\) be an element of \(\prod_i I_i\). Taking the stage \(\alpha_i\) in the \(i\)-th factor, form the tensor product of the closed fibers
+\[
+      B_{\boldsymbol\alpha}
+          =\bigotimes_{i=1}^n(P_{i,\alpha_i}/\n_iP_{i,\alpha_i}).
+\]
+Order the tuples coordinatewise. The rings \(B_{\boldsymbol\alpha}\) form a directed system with finite free transition maps. Its colimit is
+\[
+      B=\bigotimes_{i=1}^n(P_i/\n_iP_i).
+\]
+Lemma~\ref{0NRM} with initial ring \(k\) and \(u=1\) gives a length \(\eta\) on discrete \(B\)-modules satisfying, for every discrete \(B_{\boldsymbol\alpha}\)-module \(M\),
+\[
+           \eta(B\otimes_{B_{\boldsymbol\alpha}}M)=
+              \frac{\dim_k M}{\prod_i[P_{i,\alpha_i}:J_i]} .
+\]
+
+Write \(\Gamma_i=\operatorname{Aut}_{P_i}(J_i^+)\). For an open normal subgroup \(H_i\subseteq\Gamma_i\), put \(P_i(H_i)=(\widehat{J_i^+}_p)^{H_i}\). For \(H=(H_i)_i\) set
+\[
+     S_H=\bigotimes_i(P_i(H_i)/\n_i P_i(H_i)),
+     \qquad r_H=\prod_i[\Gamma_i:H_i].
+\]
+By Lemma~\ref{0STG} the initial ring is \(B\) and the colimit as the \(H_i\) decrease is the asserted tensor product.
+
+It suffices to check Lemma~\ref{0NRM} when a single subgroup \(H_i\) decreases to \(H'_i\). For \(0<\epsilon<1\), take the discriminant of Lemma~\ref{0GSE} for \(H'_i\) with bound \(\epsilon\). Apply Lemma~\ref{0GFL} to \(\Gamma_i/H'_i\) and its subgroup \(H_i/H'_i\). Reduce the maps modulo \(\n_i\) and tensor with the identities in all other factors. This gives the required maps of degree \([H_i:H'_i]\) with scalar the image \(u\in B\) of the discriminant.
+
+Choose \(\alpha\in I_i\) and \(a\in P_{i,\alpha}\) lifting the discriminant modulo \(p\). All conjugates of \(a\) still have order less than \(\epsilon\), since the error is divisible by \(p\). In characteristic \(p\) take the discriminant itself. Use the stage \(P_{i,\alpha}\) in factor \(i\) and the initial stage \(J_j\) in each factor \(j\ne i\). The formula for \(\eta\) and Lemma~\ref{0GEL} give
+\[
+          \eta(B/uB)=
+          \frac{\dim_k P_{i,\alpha}/(\n_i,a)P_{i,\alpha}}{[P_{i,\alpha}:J_i]}<\epsilon .
+\]
+Lemma~\ref{0NRM} now gives \(\nu\). Each automorphism over \(J_i\) preserves the regular stages and permutes the fixed rings by conjugation, preserving their indices. Thus uniqueness in Lemma~\ref{0NRM} gives invariance at both steps.
+
+Apply the same construction separately to each \(J_i\), using the same stages. Write \(\eta_i\) for the first length on discrete \(P_i/\n_iP_i\)-modules and \(\lambda_{J_i}\) for the second on discrete \(C_i\)-modules.
+
+At either step it suffices to check the product formula on finitely presented modules in all variables. Indeed, with the other modules finitely generated, each side is a length in the remaining variable, finite on its ring. Apply Lemma~\ref{0DET} in one variable at a time to obtain the formula for finitely generated modules. Directed unions give the general case.
+
+At the first step descend the finite presentations to the stages \(P_{i,\alpha_i}/\n_iP_{i,\alpha_i}\). Both the dimensions over \(k\) and the denominators in the formula for \(\eta\) multiply. At the second step descend \(M_i\) to a discrete \(P_i(H_i)/\n_iP_i(H_i)\)-module \(V_i\). Restricting scalars when evaluating \(\eta\) and \(\eta_i\), Lemma~\ref{0NRM} gives
+\[
+ \begin{aligned}
+       \nu\left(\bigotimes_i M_i\right)
+        &=\frac{\eta(\bigotimes_i V_i)}{r_H}\\
+        &=\prod_i\frac{\eta_i(V_i)}{[\Gamma_i:H_i]}
+         =\prod_i\lambda_{J_i}(M_i).
+ \end{aligned}
+\]
+\endentry
+
+\entry{0GAM}{Lemma}{The product over the initial fixed ring}
+\uses{0STG 0GEL 0FUB}
+\related{0FLT 0GSE 0GSP 0GUN 0SPN 0SML 0PME}
+\keywords{length eta initial fixed ring regular stages normalization discriminant scalar product}
+Let \((J,\n,k)\) be a positive-dimensional complete regular local ring with \(k\) algebraically closed of characteristic \(p>0\) and \(J/pJ\) regular. Choose \(P\) with the regular stages \(P'\) of Lemma~\ref{0FRM}. For \(\Gamma=\operatorname{Aut}_P(J^+)\) put \(C_\Gamma=P/\n P\), the initial closed fiber of Lemma~\ref{0STG}.
+
+Let \(\mathcal A\) be a \(k\)-linear Grothendieck abelian category with a length \(\mu\). Suppose each object is a directed union of subobjects of finite \(\mu\)-length. There is a unique length \(\eta_\mu\) on \(\operatorname{Mod}_{C_\Gamma}^\heartsuit(\mathcal A)\) satisfying, for every \(P'\) and every \(P'/\n P'\)-object \(V\),
+\[
+          \eta_\mu(C_\Gamma\otimes_{P'/\n P'}V)
+                    =\frac{\mu(V)}{[P':J]} .
+\]
+Here \(\mu(V)\) is evaluated after forgetting the action. Write \(\eta\) for the case of ordinary dimension on \(k\)-vector spaces. Then \(\eta(C_\Gamma)=1\) and for every discrete \(C_\Gamma\)-module \(M\) and \(X\in\mathcal A\),
+\[
+             \eta_\mu(M\otimes_k X)=\eta(M)\mu(X)
+                      \qquad(0\cdot\infty=0).
+\]
+
+For the image \(u\) of a discriminant in Lemma~\ref{0GSE} with bound \(0<\epsilon<1\),
+\[
+                   \eta(C_\Gamma/uC_\Gamma)<\epsilon .
+\]
+
+\proof{proof}{Proof}
+Apply Lemma~\ref{0FUB} with \(B=k\), \(\lambda=\dim_k\), \(d=\mu\) and \(S_i=P'/\n P'\) of degree \(r_i=[P':J]\). Adjoin \(J\) as the initial stage. The transitions are finite free of the indicated ranks, so the two maps may be chosen inverse to one another. Lemma~\ref{0STG} identifies the colimit with \(C_\Gamma\).
+
+Lift the discriminant modulo \(p\) to \(a\in P'\) for some finite stage \(P'\). Since \(\epsilon<1\), all conjugates of \(a\) still have order less than \(\epsilon\). In characteristic \(p\) take the discriminant itself. By the formula for \(\eta\) and Lemma~\ref{0GEL},
+\[
+          \eta(C_\Gamma/uC_\Gamma)
+             =\frac{\dim_k P'/(\n,a)P'}{[P':J]}<\epsilon .
+\]
+
+\para{Remark}
+For ordinary \(k\)-vector spaces, \(\eta\) is the restriction to discrete \(P/\n P\)-modules of the normalized length on the tower \(J\subseteq P'\subseteq P\) in Proposition~\ref{0FLT}. Indeed \(\ell_{P'}(P'/\n P')=[P':J]\), since the residue fields agree and \(P'\) is free over \(J\).
+\endentry
+
+\entry{0GSP}{Theorem}{Product with the closed fiber of an absolute integral closure}
+\uses{0GAM 0GSE 0GFL 0FUB 0STG}
+\related{0SIM 0PME 0GRC 0MOB 0GUN 0PUN 0GEX 0NUN 0LAM 0JNT 0WIT 0GAL 0REL 0LNG}
+\keywords{regular closed fiber Galois invariant product length normalized length fixed rings abelian coefficients Grothendieck module objects scalar extension}
+Let \((J,\n,k)\) be a positive-dimensional complete regular local ring with \(k\) algebraically closed of characteristic \(p>0\) and \(J/pJ\) regular. Choose an absolute integral closure \(J^+\) and put \(C=J^+/\n J^+\).
+
+There is a length \(\lambda_J\) on discrete \(C\)-modules with \(\lambda_J(C)=1\) having the following property. Let \(\mathcal A\) be any \(k\)-linear Grothendieck abelian category with a length \(\mu\) for which every object is a directed union of subobjects of finite \(\mu\)-length. There is a product length \(\nu_\mu\) on \(\operatorname{Mod}_C^\heartsuit(\mathcal A)\) satisfying
+\[
+              \nu_\mu(M\otimes_k X)=\lambda_J(M)\mu(X)
+\]
+for every discrete \(C\)-module \(M\) and every \(X\in\mathcal A\). Here \(\operatorname{Mod}_C^\heartsuit(\mathcal A)\) consists of objects of \(\mathcal A\) with a \(C\)-action. In \(M\otimes_k X\) the action is through \(M\) (Definition~\ref{0MOB}). We use \(0\cdot\infty=0\).
+
+Twisting the \(C\)-action by any element of \(\operatorname{Aut}_J(J^+)\) preserves \(\nu_\mu\). The construction commutes with pullback along exact \(k\)-linear colimit-preserving functors between such categories.
+
+\proof{proof}{Proof}
+Choose \(P\) as in Lemma~\ref{0FRM} and let \(\Gamma=\operatorname{Aut}_P(J^+)\). For each open normal subgroup \(H\subseteq\Gamma\) put
+\[
+       P_H=(\widehat{J^+}_p)^H,\qquad C_H=P_H/\n P_H .
+\]
+By Lemma~\ref{0STG}, \(C_\Gamma=P/\n P\) and \(C=\colim_H C_H\). Take the product \(\eta_\mu\) of \(\mu\) and \(\eta\) on \(C_\Gamma\)-objects from Lemma~\ref{0GAM}.
+
+We verify the hypotheses of Lemma~\ref{0FUB} with initial algebra \(C_\Gamma\) and degrees \([\Gamma:H]\). For \(H'\subseteq H\), apply Lemma~\ref{0GFL} to \(\Gamma/H'\) acting on \(P_{H'}\) and the subgroup \(H/H'\), whose fixed ring is \(P_H\). Reduction modulo \(\n\) gives \(C_H\)-linear maps
+\[
+                C_H^{\oplus[H:H']}\longrightarrow C_{H'}
+                         \longrightarrow C_H^{\oplus[H:H']}.
+\]
+Their composites are multiplication by the image \(u\in C_\Gamma\) of the discriminant. Lemmas~\ref{0GSE} and~\ref{0GAM} make \(\eta(C_\Gamma/uC_\Gamma)\) arbitrarily small.
+
+Lemma~\ref{0FUB} gives the product \(\nu_\mu\), uniquely specified by the values
+\[
+             \nu_\mu(C\otimes_{C_H}V)
+                =\frac{\eta_\mu(V|_{C_\Gamma})}{[\Gamma:H]}
+\]
+on extensions of \(C_H\)-objects. Taking \(\mu=\dim_k\) gives \(\lambda_J\).
+
+Each automorphism over \(J\) preserves the regular stages, hence preserves \(\eta_\mu\) by uniqueness in Lemma~\ref{0GAM}. It normalizes \(\Gamma\) and permutes the fixed rings preserving indices. The twisted length therefore has the same displayed values, so it equals \(\nu_\mu\).
+
+Let \(F\colon\mathcal A'\to\mathcal A\) be exact, \(k\)-linear and colimit-preserving, with \(\mu\circ F\) satisfying the exhaustion hypothesis. It commutes with restriction and extension of scalars. Pullback consequently gives the prescribed values first at the regular stages and then at the fixed rings. The two uniqueness assertions give \(\nu_{\mu\circ F}=\nu_\mu\circ F_C\), where \(F_C\) applies \(F\) to objects and their actions.
+
+\para{Remark}
+For ring coefficients see Corollary~\ref{0GRC}. Proposition~\ref{0GUN} shows that symmetry and the values on free objects alone determine this product. For a length without the exhaustion hypothesis see Theorem~\ref{0GEX} and Example~\ref{0NUN}.
+\endentry
+
+\entry{0GRC}{Corollary}{Product lengths for ring coefficients}
+\uses{0GSP 0MOB}
+\related{0LAM 0JNT 0GUN 0PUN 0REL 0EXI 0GEX 0PME}
+\keywords{ring coefficients associative algebra B module category quotient automorphism Galois invariant product length extension regular closed fiber}
+Let \((J,\n,k)\) be a positive-dimensional complete regular local ring with \(k\) algebraically closed of characteristic \(p>0\) and \(J/pJ\) regular. Choose an absolute integral closure \(J^+\), put \(C=J^+/\n J^+\), and let \(\lambda_J\) be the length of Theorem~\ref{0GSP} with \(\lambda_J(C)=1\).
+
+Let \(B\) be an associative \(k\)-algebra with a length \(\mu\) on discrete left \(B\)-modules satisfying \(\mu(B)<\infty\). There is a length \(\nu\) on discrete left \(B\otimes_k C\)-modules preserved by \(\operatorname{Aut}_J(J^+)\) acting on the second factor, with
+\[
+              \nu(M\otimes_k N)=\mu(M)\lambda_J(N)
+\]
+for every discrete left \(B\)-module \(M\) and every discrete \(C\)-module \(N\).
+
+The construction commutes with restriction to discrete modules over any quotient \(B'\) of \(B\). Every \(k\)-automorphism of \(B'\) preserving the restricted length preserves the resulting length on discrete \(B'\otimes_k C\)-modules.
+
+\proof{proof}{Proof}
+Each discrete \(B\)-module is a directed union of quotients of finite sums of copies of \(B\), all of finite \(\mu\)-length. Apply Theorem~\ref{0GSP} to \(\operatorname{Mod}(B)^\heartsuit\), using Definition~\ref{0MOB} to identify
+\[
+        \operatorname{Mod}_C^\heartsuit(\operatorname{Mod}(B)^\heartsuit)
+                    \simeq \operatorname{Mod}(B\otimes_k C)^\heartsuit.
+\]
+Restriction along \(B\to B'\) is exact, \(k\)-linear and preserves colimits. The restricted length is finite on \(B'\) since \(B'\) is a quotient of \(B\). Apply the pullback assertion first to restriction and then to twisting by an automorphism of \(B'\).
+\endentry
+
+\entry{0EVA}{Lemma}{Evaluation along a finite group}
+\uses{0GFL}
+\related{0GSE 0GUN}
+\keywords{reverse maps interpolation embeddings Vandermonde bimodule}
+Let a finite group \(Q\) act on a commutative ring \(A\). For \(y\in A\) put \(u=\prod_{\{\sigma,\tau\}\subset Q,\ \sigma\ne\tau}(\sigma y-\tau y)^2\). The evaluation homomorphism
+\[
+ e\colon A\otimes_{A^Q}A\longrightarrow \prod_{\sigma\in Q} A,
+       \qquad a\otimes b\longmapsto (a\,\sigma(b))_\sigma
+\]
+admits an \(A\)-bimodule map in the reverse direction with both composites multiplication by \(u^2\). The right action on the \(\sigma\)-factor uses \(\sigma\).
+
+\proof{proof}{Proof}
+For a tuple \((a_\sigma)\), use the interpolation polynomial of Lemma~\ref{0GFL} with \(U=Q\) and entries \(a_\sigma\) in place of \(\sigma(a)\). Put its coefficients in the first tensor factor and evaluate at \(1\otimes y\). The resulting left linear map \(w\) satisfies \(ew=u\). On the tuple \((\sigma(b))\) the coefficients lie in \(A^Q\), so they can be moved into the second factor, giving \(we(1\otimes b)=1\otimes ub\).
+
+Thus \(we=u\) as well. For right multiplication by \(b\), one has
+\[
+             u b w=w e b w=w b e w=u w b .
+\]
+Consequently \(uw\) is a bimodule map with the required composites.
+\endentry
+
+\entry{0GUN}{Proposition}{Uniqueness of the invariant extension}
+\uses{0GSP 0GAM 0KRG 0DCL 0EVA 0GSE 0SML}
+\related{0PUN 0GEX 0NUN 0GAL 0IND 0REL 0MOB}
+\keywords{relative uniqueness Galois invariance evaluation embeddings abelian coefficients}
+Let \((J,\n,k)\) be a positive-dimensional complete regular local ring with algebraically closed residue field of characteristic \(p>0\) and \(J/pJ\) regular. Choose an absolute integral closure \(J^+\) and put \(C=J^+/\n J^+\). Let \(\mathcal A\) be a \(k\)-linear Grothendieck abelian category with a length \(\mu\). Suppose every object is a directed union of subobjects of finite \(\mu\)-length.
+
+The length of Theorem~\ref{0GSP} is the unique \(\operatorname{Aut}_J(J^+)\)-invariant length on \(\operatorname{Mod}_C^\heartsuit(\mathcal A)\) with
+\[
+                 \nu(C\otimes_k X)=\mu(X)
+                   \qquad(X\in\mathcal A).
+\]
+
+\proof{proof}{Proof}
+Let \(\nu\) be such a length. Choose \(P\) as in Lemma~\ref{0FRM}. For \(\Gamma=\operatorname{Aut}_P(J^+)\) use the closed fibers \(C_H\) of Lemma~\ref{0STG}. Write \(\eta_\mu\) for the length on \(C_\Gamma\)-objects of Lemma~\ref{0GAM}.
+
+\para{Exactness over the initial ring}
+For each finite regular stage \(P'\) put \(D=P'/\n P'\). The derived tensor \(k\Lot_{P'}J^+\) is discrete by Theorem~\ref{0KRG}, since \(J^+\) is an absolute integral closure of \(P'\). A composition series gives the same assertion with any finite-length discrete \(P'\)-module in place of \(k\). In particular \(D\Lot_{P'}J^+=C\) and \(k\Lot_D C\) is discrete.
+
+Thus \(C\) is free over \(D\). Indeed lift a basis of \(C/\m_D C\) to obtain a map from a free discrete \(D\)-module. Its cokernel vanishes by nilpotence of \(\m_D\). Its kernel vanishes by the same argument since \(\Tor_1^D(k,C)=0\). Consequently \(C\otimes_D(-)\) is exact on module objects in \(\mathcal A\). On \(C_\Gamma\)-objects, \(C\otimes_{C_\Gamma}(-)\) is the directed colimit of these functors after restriction to \(D\), hence exact.
+
+\para{Values over the initial ring}
+Take a composition series of the discrete regular \(D\)-module. Each factor is \(k\). For \(X\in\mathcal A\), tensor the series over \(k\) with \(X\), then extend from \(D\) to \(C\). All factors are copies of \(C\otimes_D X\), where \(D\) acts on \(X\) through \(k\). Thus
+\[
+      \mu(X)=(\dim_k D)\,\nu(C\otimes_D X).
+\]
+Filter an arbitrary \(D\)-object \(V\) by powers of \(\m_D\). It follows that
+\[
+             \nu(C\otimes_D V)=\frac{\mu(V)}{[P':J]}.
+\]
+The pullback of \(\nu\) along \(C\otimes_{C_\Gamma}(-)\) is a length since the functor is exact and preserves colimits. By Lemma~\ref{0GAM} this length is \(\eta_\mu\).
+
+\para{Values over the fixed rings}
+For an open normal subgroup \(H\subseteq\Gamma\), apply Lemma~\ref{0EVA} to \(P_H\) with group \(\Gamma/H\). Reduce modulo \(\n\), extend the left factor to \(C\), and tensor the right factor with a \(C_H\)-object \(V\). This gives maps in both directions between
+\[
+       C\otimes_{C_\Gamma}V
+           \quad\text{and}\quad
+       \bigoplus_{\sigma\in\Gamma/H} C\otimes_{C_H,\sigma}V.
+\]
+In the \(\sigma\)-summand the right \(C_H\)-action on \(C\) is through \(\sigma\). The two composites are multiplication by \(u^2\) for the discriminant \(u\) of Lemma~\ref{0GSE}. The calculation of the pullback to \(C_\Gamma\) and Lemma~\ref{0GAM} give
+\[
+       \nu((C/u^2 C)\otimes_k X)\le 2\epsilon\mu(X)
+\]
+for \(\mu(X)<\infty\), by the two layers for \(u\). Since \(\epsilon\) can be arbitrarily small, Lemma~\ref{0SML} gives equality of lengths. Invariance gives equal lengths for the summands. Hence
+\[
+         \eta_\mu(V)=[\Gamma:H]\,\nu(C\otimes_{C_H}V).
+\]
+The uniqueness assertion of Lemma~\ref{0DCL} now determines \(\nu\) on all \(C\)-objects.
+\endentry
+
+\entry{0PUN}{Corollary}{The invariant product of closed fibers}
+\uses{0GRC 0GUN}
+\related{0SIM 0PME 0GSP 0JNT 0GAL 0IND}
+\keywords{product measure unique mass normalization finite family independent Galois actions closed fibers symmetry marginals}
+Let \(k\) be algebraically closed of characteristic \(p>0\). For \(1\le i\le n\) let \((J_i,\n_i,k)\) be a positive-dimensional complete regular local ring with \(J_i/pJ_i\) regular. Choose \(J_i^+\) and put \(C_i=J_i^+/\n_iJ_i^+\).
+
+There is exactly one length on discrete modules over \(\bigotimes_{i=1}^n C_i\) that takes value one on the ring and is preserved by the independent actions of the groups \(\operatorname{Aut}_{J_i}(J_i^+)\). All tensor products are over \(k\). For arbitrary discrete \(C_i\)-modules \(M_i\) its value is
+\[
+             \nu\left(\bigotimes_{i=1}^n M_i\right)
+                         =\prod_{i=1}^n\lambda_{J_i}(M_i),
+\]
+where \(\lambda_{J_i}\) denotes the unique length in the single-factor case and \(0\cdot\infty=0\). Iterating Corollary~\ref{0GRC} in any order gives this length.
+
+\proof{proof}{Proof}
+Begin with dimension on \(k\)-vector spaces. At each step Corollary~\ref{0GRC} gives the product formula and preserves the previous symmetries.
+
+Conversely let \(\nu\) be an invariant length of mass one. The rule \(M\mapsto\nu(M\otimes_k C_n)\) is an invariant length of mass one on discrete modules over the product of the first \(n-1\) rings, since the functor is exact and preserves colimits. Induction determines this length, starting with the empty product \(k\). These are exactly the values of \(\nu\) on free \(C_n\)-objects. The coefficient ring has length one, so its discrete modules are exhausted by submodules of finite length. Proposition~\ref{0GUN} determines \(\nu\).
+\endentry
+
+\entry{0GEX}{Theorem}{Invariant extension of an arbitrary length}
+\uses{0SFM 0GSP 0GUN 0TRF}
+\related{0NUN 0MOB 0LNG 0GAM}
+\keywords{arbitrary abelian coefficients greatest extension Galois length no finiteness Grothendieck}
+Let \((J,\n,k)\) be a positive-dimensional complete regular local ring with \(k\) algebraically closed of characteristic \(p>0\) and \(J/pJ\) regular. Choose an absolute integral closure \(J^+\) and put \(C=J^+/\n J^+\). Let \(\mathcal A\) be a \(k\)-linear Grothendieck abelian category with any length \(\mu\) in the sense of Definition~\ref{0LNG}.
+
+There is a pointwise greatest \(\operatorname{Aut}_J(J^+)\)-invariant length \(\nu\) on \(\operatorname{Mod}_C^\heartsuit(\mathcal A)\) satisfying
+\[
+              \nu(C\otimes_k X)=\mu(X)
+                 \qquad (X\in\mathcal A).
+\]
+Here \(C\otimes_k X\) is the free \(C\)-object of Definition~\ref{0MOB}. The greatest extension commutes with restriction to full subcategories closed under subobjects, quotients and arbitrary sums.
+
+\proof{proof}{Proof}
+Let \(\mathcal U\subseteq\mathcal A\) consist of the directed unions of subobjects of finite \(\mu\)-length. By Lemma~\ref{0SFM} it is Grothendieck abelian. Theorem~\ref{0GSP} and Proposition~\ref{0GUN} give a unique invariant length with the required values on \(\operatorname{Mod}_C^\heartsuit(\mathcal U)\).
+
+Take its greatest extension to \(\operatorname{Mod}_C^\heartsuit(\mathcal A)\) by Lemma~\ref{0TRF}. Twisting the action preserves the subcategory and its length, hence also this extension.
+
+If \(X\) has a filtration as in Lemma~\ref{0TRF} with factors in \(\mathcal U\), apply the free functor \(C\otimes_k(-)\) to the filtration. This functor is exact since \(k\) is a field, and preserves colimits. Summing over the factors gives the normalization.
+
+Otherwise \(C\otimes_k X\) has no filtration with factors in \(\operatorname{Mod}_C^\heartsuit(\mathcal U)\). Such a filtration would give one on its underlying object and hence on the subobject \(X\) via \(1\otimes(-)\). Both sides of the normalization are then infinite.
+
+Every candidate restricts to the same length on \(\operatorname{Mod}_C^\heartsuit(\mathcal U)\), proving maximality. In a full subcategory closed under subobjects, quotients and arbitrary sums, the restriction to the objects exhausted by subobjects of finite length is determined by Proposition~\ref{0GUN}. The available filtrations in Lemma~\ref{0TRF} are unchanged, proving compatibility.
+\endentry
+
+\entry{0NUN}{Example}{Two invariant extensions of the same length}
+\uses{0GSP}
+\related{0GEX 0GUN 0SFM 0LNG}
+\keywords{uniqueness fails infinite length residue field vector spaces counterexample}
+Let \(k\) be algebraically closed of characteristic \(p>0\), put \(J=k[[t]]\), and take \(C=J^+/tJ^+\). On \(k\)-vector spaces let \(\mu\) vanish at zero and take value \(\infty\) on every nonzero space. There are two distinct \(\operatorname{Aut}_J(J^+)\)-invariant lengths on discrete \(C\)-modules satisfying
+\[
+               \nu(C\otimes_k X)=\mu(X)
+                     \qquad (X\in\operatorname{Vect}_k).
+\]
+
+\proof{proof}{Proof}
+One length is infinite on every nonzero discrete \(C\)-module. For the other take the invariant length on discrete \(C\)-modules extending ordinary dimension by Theorem~\ref{0GSP}, and replace every positive value by \(\infty\). This preserves additivity and continuity on directed unions.
+
+For each integer \(q\ge1\), choose \(a\in J^+\) with \(a^q=t\). The filtration of \(C\) by powers of \(a\) has \(q\) successive quotients isomorphic to \(C/aC\), by cancellation in \(J^+\). Thus \(C/aC\) has length \(1/q\) for the extension of ordinary dimension. The residue field is a quotient for every \(q\), so its length is zero. The two extensions of \(\mu\) therefore give the residue field values \(\infty\) and \(0\), respectively.
+\endentry

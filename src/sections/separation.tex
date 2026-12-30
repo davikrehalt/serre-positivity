@@ -1,0 +1,157 @@
+\section{separation}{Separation of embeddings}
+
+\entry{0PFD}{Construction}{Perfectoidization and evaluation}
+\uses{0PCT}
+\related{0SEP 0SCL 0HKM 0VAL 0PRI 0GSE}
+\keywords{W_T Bhatt Scholze almost purity}
+Let \(J\) be a local domain of residue characteristic \(p>0\) and fix an absolute integral closure \(J^+\). Let \(P_0\) be an integrally closed intermediate ring containing compatible \(p\)-power roots of \(p\), with Frobenius surjective on \(P_0/pP_0\). Put \(P=\widehat{P_0}_p\) and \(\Gamma=\operatorname{Aut}_{P_0}(J^+)\).
+
+For each finite \(J\)-subalgebra \(T\subset J^+\), write \(I_T=\operatorname{Hom}_J(T,J^+)\). Lemma~\ref{0PCT} applies to \(P_0\) and \(J^+\). By \cite[Thm.~1.17(1)]{BS}, the integral \(P\)-algebra \(P\otimes_J T\) has a perfectoidization \(W_T=(P\otimes_J T)_{\pfd}\). Evaluation at the embeddings extends uniquely to a homomorphism
+\[
+      W_T\longrightarrow\prod_{\sigma\in I_T}\widehat{J^+}_p,\qquad
+      a\otimes t\longmapsto(a\sigma(t))_\sigma .
+\]
+Uniqueness makes the values \(\Gamma\)-equivariant. The existence theorem in \cite[Thm.~10.11]{BS} uses almost purity \cite[Thm.~10.9]{BS}.
+\endentry
+
+\entry{0PRI}{Remark}{A primitive element suffices}
+\related{0SEP 0PFD}
+Let \(J,T,P\) be as in Construction~\ref{0PFD}. Suppose that \(J\) is normal and \(T/J\) generically separable. In the proof of Lemma~\ref{0SEP} by perfectoidization one may replace \(T\) by \(J[t]\)
+for a primitive element \(t\in T\). The embeddings are unchanged,
+and \(P\otimes_J J[t]\) is the quotient of \(P[X]\) by one monic
+polynomial.
+\endentry
+
+\entry{0SEP}{Lemma}{Separation at finite precision}
+\uses{0FIX 0PFD 0DSC 0PWR 0BDY}
+\related{0ORD 0EMB 0VAL 0DEG}
+\keywords{finite precision discriminants mixed characteristic perfectoidization integral closure}
+Let \(J\) be a regular local ring of dimension \(s>0\) with parameters \(x_1,\ldots,x_s\) as in Construction~\ref{0TWR}. Put \(\n=\m_J\), \(\Omega=\overline{\Frac J}\) and \(A=J^+\subset\Omega\). Let \(P_0=\bigcup_{j\ge0}J[x_i^{1/p^j}:1\le i\le s]\subset A\) for compatible roots, and put \(\Gamma=\operatorname{Aut}_{\Frac P_0}(\Omega)\). For a finite generically separable \(J\)-subalgebra \(S\subset A\) and \(b\ge1\) use \(I_S,B_{S,b}\) of Definition~\ref{0EMB}. Let \(v\) be as in Lemma~\ref{0ORD}. Let \(T\subset A\) be a finite generically separable \(J\)-subalgebra. For \(y\in B_{T,b}\) put
+\[
+ \Delta(y)=\prod_{\{\sigma,\tau\}\subset I_T,\ \sigma\ne\tau}
+                  (y(\sigma)-y(\tau))^2.
+\]
+By Lemma~\ref{0FIX}, \(\Delta(y)\in P_0/p^bP_0\), since the product can also be formed on a lift.
+For a class modulo \(p^b\), the condition \(v(-)<\epsilon\) with \(0<\epsilon<1\) is independent of the choice of representative. For every integer \(b\ge1\) and every \(0<\epsilon<1\), there is a
+\(\Gamma\)-equivariant function \(I_T\to J^+/p^{b+1}J^+\) whose
+reduction \(y\in B_{T,b}\) satisfies \(v(\Delta(y))<\epsilon\).
+
+\proof{char-p}{Proof in characteristic p}
+In characteristic \(p\), choose \(t\in T\) primitive for \(\Frac T/\Frac J\).
+The function \(\sigma\mapsto\sigma(t)\) has nonzero discriminant.
+Taking its unique \(q\)-th root pointwise, for \(q=p^j\), preserves
+equivariance and divides the order of the discriminant by \(q\).
+
+\proof{perfectoid}{Proof in mixed characteristic by perfectoidization}
+Assume \(J\) has mixed characteristic. Use the evaluation \(W_T\to(\widehat{J^+}_p)^{I_T}\) of Construction~\ref{0PFD}. For distinct \(\sigma,\tau\in I_T\) let
+\[
+       a=\inf_{x\in W_T} v\bigl(x(\sigma)-x(\tau)\bigr),
+\]
+using evaluation and the extension of \(v\) to the completed valued
+field. The infimum is finite since elements of \(T\) distinguish the
+two embeddings. Write \(x=z^p+pu\) in \(W_T\). Expanding the difference
+at the two embeddings gives \(a\ge\min(pa,1+a)\), so \(a=0\).
+For each pair take a function with difference of arbitrarily small
+order. A linear combination over lifts of \(k\) attains the minimum
+of these orders at every pair simultaneously, by avoidance of
+finitely many proper linear subspaces. This gives a function with
+arbitrarily small discriminant order. Reduce modulo \(p^{b+1}\).
+
+\proof{integral}{Proof in mixed characteristic by integral elements}
+Assume \(J\) has mixed characteristic. Set \(K=\Frac J\), \(L=\Frac T\), \(r=[L:K]\). Use the charts of Definition~\ref{0CHT}. Recall the order \(v\) on \(\Omega\) extending the normalized orders
+on the parameter tower. Fix \(b\ge1\) and \(0<\epsilon<1\).
+For \(r=1\) the discriminant is \(1\). Otherwise put
+\(\xi=\epsilon/(2r(r-1))\). Choose a \(K\)-basis of \(L\) in \(T\)
+with discriminant \(p^h g\), \(g\notin pJ\).
+
+Put \(m=b+1\), choose \(q=p^j>1\) with \(v(g)/q<\xi\) and take
+\(N=(m+1)q\). On the chart
+\[
+             U=\{w(g)\le N\},\qquad \partial U=\{w(g)=N\},
+\]
+the discriminant divides \(p^{N+h}\). By Lemma~\ref{0PWR} applied to
+\(g\) with cutoff \(N\), there is \(u\in P_0\) such that
+\[
+              v(u)<\xi,\qquad w(u)\ge m+1\quad(w\in\partial U).
+\]
+Theorem~\ref{0DSC} gives a tuple over \(S_U\) with discriminant
+of order \(<\xi\) at \(v\). Otherwise every element of \(\mathfrak d_U\)
+would have order at least \(\xi\). By approximation take its entries
+in \(S_U^0\). The discriminant is the square of the determinant of
+the matrix of evaluations on \(I_T\). Subtracting any two rows shows
+that some entry distinguishes those embeddings to order \(<\xi\).
+A single linear combination \(a\) of the tuple over lifts of \(k\)
+has this property for every pair. Indeed cancellation of the initial
+terms excludes a proper \(k\)-linear subspace for each pair, and \(k\)
+is infinite.
+
+The evaluations of \(ua\) are permuted by \(\Gamma\). They lie in
+\(J^+[1/g]\) by integrality over \(P_0[p^N/g]\), and have order
+at least \(m+1\) on the boundary. Lemma~\ref{0BDY} gives
+an equivariant tuple modulo \(p^{b+1}\) agreeing with these evaluations
+to order at least \(b+1\) at \(v\). Thus each pairwise difference
+still has order \(<2\xi\), and the discriminant has order
+\(<2r(r-1)\xi=\epsilon\).
+\endentry
+
+\entry{0HKM}{Corollary}{Comparison with perfectoid base change}
+\uses{0ORB 0SEP 0FIX 0DEG 0MTR 0LEN}
+\related{0PFD 0SCL 0CST}
+\keywords{Hilbert Kunz parameter independence Dai Yang finite formula}
+Let \(J\) be a regular local ring as in Construction~\ref{0TWR}, with \(\dim J=s\). With the compatible roots of
+Construction~\ref{0SCL}, put
+\[
+    P_0=\bigcup_{j\ge0}J[x_1^{1/p^j},\ldots,x_s^{1/p^j}],\qquad
+    P=\widehat{P_0}_p .
+\]
+Write \(\n=\m_J\). We denote by \(\lambda_P\) the normalized length
+of Construction~\ref{0SCL} transported along
+\(P_0/\n^bP_0\simeq P/\n^bP\) for every \(b\).
+
+Fix a finite generically separable \(J\)-subalgebra \(F\subset J^+\). Write
+\(I_F=\operatorname{Hom}_{J\text{-alg}}(F,J^+)\),
+\(\Gamma=\operatorname{Aut}_{\Frac P_0}(\Frac J^+)\) and
+\(W_F=(P\otimes_J F)_{\pfd}\) as in Construction~\ref{0PFD}. Use Theorem~\ref{0LEN} to define \(\Lambda_F\) and \(h_F\). For every
+finite-length discrete \(F\)-module \(M\),
+\begin{equation}\label{1HKM}
+  \lambda_P\bigl((P\otimes_J F)_{\pfd}\otimes_F M\bigr)
+       =\Lambda_F(F^+\otimes_F M)=h_F(M).
+\end{equation}
+In particular the left side is independent of \(J\) and the chosen
+parameter roots.
+
+\proof{proof}{Proof}
+First observe that the evaluation map
+\[
+          W_F\longrightarrow\operatorname{Map}_\Gamma(I_F,\widehat{J^+}_p)
+\]
+is injective. Maps from a perfectoid ring to \(p\)-complete valuation
+rings of rank at most one with algebraically closed fraction fields
+jointly detect elements \cite[Rem.~8.9 and Prop.~8.10]{BS}.
+Given \(W_F\to V\) of this kind, extend \(P_0\to V\) to \(J^+\to V\)
+by lying over and integral closedness of \(V\), and then to
+\(\widehat{J^+}_p\to V\). The specified map \(F\to V\) is the restriction of
+this extension after some embedding in \(I_F\). Indeed extend the
+two maps to a finite normal Galois cover of \(J\) containing \(F\)
+and use transitivity on geometric fibers by Lemma~\ref{0ORB}.
+By the universal property, \(W_F\to V\) factors through the corresponding
+evaluation.
+
+Write \(B_{F,b}\) for the function ring in Definition~\ref{0EMB}, and use \(\mu_b\) as defined in Proposition~\ref{0MTR}. In mixed characteristic choose \(y\in W_F\) as in the perfectoid proof of Lemma~\ref{0SEP}. In characteristic \(p\), the element \(t^{1/q}\) of the first proof lies in the perfection \(W_F\).
+Evaluation and interpolation give maps
+\[
+       P^{\oplus [F:J]}\longrightarrow W_F
+                          \longrightarrow P^{\oplus [F:J]}
+\]
+with composites \(\Delta(y)\). Indeed the interpolation coefficients
+belong to \((\widehat{J^+}_p)^\Gamma=P\) by Lemma~\ref{0FIX} at all precisions,
+and the two identities can be tested on the evaluations by injectivity.
+For \(\n^b M=0\), apply the precision argument of Proposition~\ref{0DEG} to
+\(W_F/p^bW_F\to B_{F,b}\). Thus
+\[
+ \lambda_P(W_F\otimes_F M)=\lambda_{P_0}(B_{F,b}\otimes_F M)
+                     =[F:J]\,\mu_b(J^+\otimes_F M)
+\]
+by the finite-stage computation of Proposition~\ref{0MTR}. This gives the first equality. The second is
+Theorem~\ref{0LEN}.
+\endentry
